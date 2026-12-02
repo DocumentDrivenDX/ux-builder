@@ -1,10 +1,10 @@
 {
   "suite": "ux-builder-full",
   "tool_versions": [
-    "v22.19.0",
-    "11.6.0"
+    "v24.17.0",
+    "11.13.0"
   ],
-  "content_hash": "12bdc16aebd53f3f68758008dff6dfcb49676ac56b51d1acad204f2a20fdf973",
-  "timestamp": "2026-11-20T19:37:20Z",
+  "content_hash": "120b873f52a7b2a7c5c56af7988e4f5968f817662648256864032fab9fe3cfb8",
+  "timestamp": "2026-11-25T17:31:25Z",
   "command": "npm ci && npx playwright install chromium && npm run check && git checkout -- . && npm run e2e --workspace @ux-builder/theme-builder && npm run build-storybook --workspace @ux-builder/ui && node tools/build-pages.mjs _site && npm run test:storybook --workspace @ux-builder/ui && git checkout -- ."
 }
