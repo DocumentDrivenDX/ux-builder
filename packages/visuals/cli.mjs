@@ -2,7 +2,7 @@
 /* ux-builder-visuals (CONTRACT-009 Command): render a batch of umf.visual documents in one process.
 
      ux-builder-visuals render <doc.json>… --theme <name> [--appearance light|dark|both]
-         [--output svg|mermaid|plate|presentation|all] [--width <px>] [--out <dir>] [--check] [--report]
+         [--output svg|mermaid|plate|presentation|all] [--width <px>] [--legend] [--out <dir>] [--check] [--report]
 
    Writes <out>/<visual id>.{svg,mmd,plate.html,presentation.html} (and .layout.json with --report);
    the portable form is <id>.md, a Markdown table, for the kinds Mermaid has no diagram for,
@@ -14,7 +14,7 @@ import { parseArgs } from "node:util";
 import { check, loadTheme, render } from "./node.mjs";
 import { createTheme } from "./src/theme/theme.mjs";
 
-const USAGE = "usage: ux-builder-visuals render <doc.json>… --theme <name> [--appearance light|dark|both] [--output svg|mermaid|plate|presentation|all] [--width <px>] [--out <dir>] [--check] [--report]";
+const USAGE = "usage: ux-builder-visuals render <doc.json>… --theme <name> [--appearance light|dark|both] [--output svg|mermaid|plate|presentation|all] [--width <px>] [--legend] [--out <dir>] [--check] [--report]";
 const EXT = { svg: "svg", mermaid: "mmd", plate: "plate.html", presentation: "presentation.html" };
 
 export async function main(argv) {
@@ -22,7 +22,7 @@ export async function main(argv) {
   try { parsed = parseArgs({ args: argv, allowPositionals: true, options: {
     theme: { type: "string" }, appearance: { type: "string", default: "light" }, output: { type: "string", default: "svg" },
     width: { type: "string" }, out: { type: "string", default: "." }, check: { type: "boolean", default: false },
-    report: { type: "boolean", default: false }, help: { type: "boolean", short: "h", default: false },
+    report: { type: "boolean", default: false }, legend: { type: "boolean", default: false }, help: { type: "boolean", short: "h", default: false },
   } }); }
   catch (error) { return { code: 2, stdout: "", stderr: `${error.message}\n${USAGE}\n` }; }
   const { values, positionals } = parsed;
@@ -51,7 +51,7 @@ export async function main(argv) {
       for (const output of outputs) {
         // "all" writes the plate and the presentation only where they apply.
         if (values.output === "all" && output === "presentation" && !document.extensions["umf.visual"].steps?.length) continue;
-        const r = await render(document, { theme: resolved, appearance: values.appearance, output, width });
+        const r = await render(document, { theme: resolved, appearance: values.appearance, output, width, legend: values.legend });
         const target = join(values.out, `${id}.${output === "mermaid" && r.format === "markdown" ? "md" : EXT[output]}`);
         writeFileSync(target, r.content);
         entry.files.push(target);

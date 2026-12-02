@@ -56,8 +56,28 @@ function lifelines(v, { theme, m }) {
     const lines = m.wrap(msg.label, TYPE.label, WEIGHT.regular, hi - lo - 20);
     return { lo, hi, lines, h: Math.max(28, lines.length * m.lineHeight(TYPE.label) + 12) };
   };
+  // A phase's title sits in the first row of its band, at its left. Where lifelines or that row's
+  // first message are in the way and no gap between them holds it, the band gets a row of its own for it.
+  const titleOf = (g) => `${g.role === "phase" ? "" : `${g.role} · `}${g.label}`;
+  const titleW = new Map(groups.map((g) => [g.id, m.width(titleOf(g), TYPE.group, WEIGHT.bold)]));
+  const firstOf = new Map();
+  for (const msg of messages) if (msg.group && !firstOf.has(msg.group)) firstOf.set(msg.group, msg);
+  const chipOf = (msg) => {
+    if (msg.kind === "note" || msg.from === msg.to) return null;
+    const a = x[index.get(msg.from)], b = x[index.get(msg.to)], tw = m.width(msg.label, TYPE.label, WEIGHT.regular), cx = (a + b) / 2 - tw / 2 + BADGE_R;
+    return [cx - 2 * BADGE_R - 12, cx + tw + 4];
+  };
+  const titleX = (g, chip) => {
+    const w = titleW.get(g.id);
+    const clear = (lx) => x.every((cx) => cx < lx - 6 || cx > lx + w + 6) && (!chip || chip[1] < lx - 4 || chip[0] > lx + w + 4);
+    const right = x.at(-1) + sizes.at(-1).w / 2 + Math.max(MARGIN, tail) - 16;
+    return [18, ...x.map((cx) => cx + 10)].find((lx) => lx + w <= right && clear(lx));
+  };
+  const ownRow = new Set(groups.filter((g) => firstOf.has(g.id) && titleX(g, chipOf(firstOf.get(g.id))) === undefined).map((g) => g.id));
+  const ROOM = 20;
   const rows = messages.map((msg) => {
     const note = msg.kind === "note" ? noteOf(msg) : null;
+    if (msg.group && firstOf.get(msg.group) === msg && ownRow.has(msg.group)) y += ROOM;
     const rowY = y;
     y += note ? note.h + 16 : msg.from === msg.to ? ROW + 16 : ROW;
     return { msg, y: rowY, noteH: note?.h ?? 0, note };
@@ -65,15 +85,21 @@ function lifelines(v, { theme, m }) {
   const bottom = y + 8;
   const width = Math.ceil(Math.max(x.at(-1) + sizes.at(-1).w / 2 + Math.max(MARGIN, tail), ...rows.filter((r) => r.note).map((r) => r.note.hi + MARGIN)));
   // Phase bands first, behind everything.
+  const plates = [];
   for (const g of groups) {
     const mine = rows.filter((r) => r.msg.group === g.id);
     if (!mine.length) continue;
-    const y0 = Math.min(...mine.map((r) => r.y)) - 30, y1 = Math.max(...mine.map((r) => r.y + (r.noteH || 0))) + 14;
-    const label = `${g.role === "phase" ? "" : `${g.role} · `}${g.label}`;
+    const y1 = Math.max(...mine.map((r) => r.y + (r.noteH || 0))) + 14;
+    const label = titleOf(g), w = titleW.get(g.id);
+    const lift = ownRow.has(g.id) ? ROOM : 0;
+    const y0 = Math.min(...mine.map((r) => r.y)) - 30 - lift;
+    const lx = titleX(g, lift ? null : chipOf(firstOf.get(g.id)));
+    const title = { t: "text", x: lx ?? 18, y: y0 + 16, text: label, size: TYPE.group, weight: WEIGHT.bold, fill: TOKENS.text, on: TOKENS.region(1), w, owner: g.id };
     items.push({ id: g.id, cls: "uxb-group", data: { role: g.role }, steps: stepIds.get(g.id), box: { kind: "band", x: 8, y: y0, w: width - 16, h: y1 - y0 }, shapes: [
-      { t: "rect", x: 8, y: y0, w: width - 16, h: y1 - y0, r: 6, fill: TOKENS.region(1) },
-      { t: "text", x: 18, y: y0 + 16, text: label, size: TYPE.group, weight: WEIGHT.bold, fill: TOKENS.text, on: TOKENS.region(1), w: m.width(label, TYPE.group, WEIGHT.bold), owner: g.id },
+      { t: "rect", x: 8, y: y0, w: width - 16, h: y1 - y0, r: 6, fill: TOKENS.region(1) }, ...(lx === undefined ? [] : [title]),
     ] });
+    // No gap between lifelines holds the title: it keeps the corner on a plate drawn over them.
+    if (lx === undefined) plates.push({ id: null, cls: "uxb-label", data: {}, steps: stepIds.get(g.id), shapes: [{ t: "rect", x: 14, y: y0 + 3, w: w + 8, h: 18, r: 3, fill: TOKENS.region(1) }, title] });
   }
   // Participants and their lifelines.
   participants.forEach((p, i) => {
@@ -81,8 +107,11 @@ function lifelines(v, { theme, m }) {
     const head = drawNode(theme, m, p, s, x[i] - s.w / 2, top + (headerH - s.h), { cls: "uxb-participant" });
     head.box.kind = "participant";
     head.shapes.unshift({ t: "path", d: `M${x[i]} ${top + headerH} L${x[i]} ${bottom}`, fill: "none", stroke: TOKENS.edgeMuted, sw: theme.px("piq-size-diagram-stroke"), dash: "3 4", on: TOKENS.ground });
+    // The layout report holds the lifeline too, so check can keep text clear of it.
+    head.alsoBoxes = [{ id: `${p.id}#lifeline`, kind: "lifeline", x: x[i] - 0.5, y: top + headerH, w: 1, h: bottom - top - headerH }];
     items.push({ ...head, steps: stepIds.get(p.id) });
   });
+  items.push(...plates);
   // Messages, numbered in order.
   rows.forEach(({ msg, y: rowY, noteH, note }, n) => {
     const a = x[index.get(msg.from)], b = x[index.get(msg.to)];

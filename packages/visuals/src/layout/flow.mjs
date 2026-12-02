@@ -46,7 +46,18 @@ export async function layoutFlow(v, ctx) {
   // open a gap in the row for it; the chip is placed on the line afterwards, like any other.
   const back = form === "pipeline" ? backEdges(v) : new Set();
   const edges = (v.edges ?? []).map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: e.label && !back.has(e.id) ? [{ text: e.label, ...dims(labelSize(m, e.label)) }] : [] }));
-  const out = await layout({ id: "root", layoutOptions: options, children: top, edges });
+  let out = await layout({ id: "root", layoutOptions: options, children: top, edges });
+  // Given a width the drawing is wider than, a pipeline wraps: ELK cuts the row into two rows, then
+  // three, … that snake back, aiming at the shape of that width, and the first that fits is drawn. When
+  // none fits the narrowest is drawn, and draw() warns that the width is exceeded.
+  if (form === "pipeline" && ctx.width && out.width > ctx.width) {
+    const row = out.height;
+    for (let rows = 2; rows <= Math.min(6, v.nodes.length); rows++) {
+      const wrapped = await layout({ id: "root", layoutOptions: { ...options, "elk.layered.wrapping.strategy": "MULTI_EDGE", "elk.aspectRatio": String(ctx.width / (row * rows)), "elk.layered.wrapping.correctionFactor": "1" }, children: top, edges });
+      if (wrapped.width < out.width && !runsThroughNode(wrapped, v)) out = wrapped;
+      if (out.width <= ctx.width) break;
+    }
+  }
   const placed = boxes(out), routed = routes(out);
 
   const items = [];
@@ -115,6 +126,22 @@ function backEdges(v) {
   };
   for (const n of v.nodes) if (!state.has(n.id)) walk(n.id);
   return found;
+}
+
+/* Whether any line of a laid-out graph passes through a node that is not one of its ends. */
+function runsThroughNode(out, v) {
+  const at = boxes(out), ends = new Map((v.edges ?? []).map((e) => [e.id, new Set([e.from, e.to])]));
+  for (const [id, { points }] of routes(out)) {
+    for (const n of v.nodes) {
+      if (ends.get(id)?.has(n.id)) continue;
+      const b = at.get(n.id);
+      for (let i = 1; i < points.length; i++) {
+        const [[x1, y1], [x2, y2]] = [points[i - 1], points[i]];
+        if (Math.max(x1, x2) > b.x + 1 && Math.min(x1, x2) < b.x + b.w - 1 && Math.max(y1, y2) > b.y + 1 && Math.min(y1, y2) < b.y + b.h - 1) return true;
+      }
+    }
+  }
+  return false;
 }
 
 const dims = ({ w, h }) => ({ width: w, height: h });
