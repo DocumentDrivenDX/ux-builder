@@ -1,5 +1,12 @@
 # @ux-builder/tokens
 
+## 2.3.0
+
+### Minor Changes
+
+- 4740800: The original Praxis, Praxis v2 and Synaptiq themes stop using red for links, selection, focus and kickers, as color.red-reserved asks, taking the accents their vk- copies already have: the praxis brand (praxis, praxis-carbon, praxis-fluentui, praxis-material) #255FB1 in light and #578EDB in dark, praxis-v2 (praxis-v2-databricks) #2969C2 and #5F94DD, and synaptiq's light appearance Arctic, deepened to #4D728F. Each clears 4.7:1 on every ground and surface. Red stays for errors, destructive actions, the Praxis logo and Synaptiq's critical status.
+- cca905d: The original themes are back: databricks, plain, praxis, praxis-carbon, praxis-fluentui, praxis-material, praxis-v2-databricks, synaptiq, ux-builder-databricks and img-8593-databricks, with the brands only they use (databricks, plain, praxis, praxis-v2, synaptiq, ux-builder, img-8593). 2.0.0 removed them when the vk- themes reached main; they return exactly as they were in 1.9.0, beside the vk- themes, which stay the SDK's defaults.
+
 ## 2.2.0
 
 ### Minor Changes
