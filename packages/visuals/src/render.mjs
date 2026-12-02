@@ -16,6 +16,7 @@ import { emitMermaid, portableIsTable } from "./mermaid/emit.mjs";
 import { writePlate } from "./plate.mjs";
 import { writePresentation } from "./presentation.mjs";
 import { report } from "./report.mjs";
+import { withLegend } from "./legend.mjs";
 import { textEquivalent } from "./text.mjs";
 
 const LAYOUTS = {
@@ -36,7 +37,11 @@ export async function draw(document, options = {}) {
   const warnings = [];
   if (m.standIn) warnings.push({ code: "FONT_STAND_IN", message: `${m.intended} is not shipped; text is measured with ${m.family}` });
   if (unknown.length) warnings.push({ code: "INCOMPLETE", message: `Not drawn: ${unknown.join(", ")}` });
-  const scene = await LAYOUTS[visual.kind](visual, { theme, m, width: options.width, warnings });
+  let scene = await LAYOUTS[visual.kind](visual, { theme, m, width: options.width, warnings });
+  if (options.legend) scene = withLegend(scene, m, theme);
+  // A form with no narrower layout of its own says so when the drawing is wider than the width it was given.
+  if (options.width && scene.width > options.width && !warnings.some((w) => w.code === "NARROW_FALLBACK"))
+    warnings.push({ code: "WIDTH_EXCEEDED", message: `Drawn ${scene.width}px wide; ${options.width}px was asked for` });
   return { visual, theme, m, scene, warnings, layout: report(scene, visual, m) };
 }
 

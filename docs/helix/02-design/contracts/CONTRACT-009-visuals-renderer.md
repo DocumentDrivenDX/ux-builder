@@ -66,6 +66,7 @@ const { content, format, warnings, layout, text } = await render(document, {
   appearance: "light",   // "light" | "dark" | "both"
   output: "svg",         // "svg" | "mermaid" | "plate" | "presentation"
   width: 1280,           // the column it must fit; below a form's minimum it falls back (sequence → ladder; milestones, roadmap → history)
+  legend: false,         // true draws a legend under the visual for the statuses it uses (when it uses any but built)
   allowIncomplete: false,
 });
 const findings = check(layout, { theme });   // [] when the drawing meets the quality bar
@@ -107,7 +108,7 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 
 ```json
 { "width": 0, "height": 0, "form": "flow/network", "font": { "family": "DM Sans", "standIn": false, "intended": "Segoe UI" },
-  "boxes": [{ "id": "", "kind": "node|group|band|participant|note|row|state|entity|label", "x": 0, "y": 0, "width": 0, "height": 0 }],
+  "boxes": [{ "id": "", "z": 0, "kind": "node|group|band|participant|lifeline|note|row|state|entity|label", "x": 0, "y": 0, "width": 0, "height": 0 }],
   "texts": [{ "id": "", "z": 0, "text": "", "box": "", "x": 0, "y": 0, "width": 0, "height": 0, "size": 14 }],
   "edges": [{ "id": "", "z": 0, "from": "", "to": "", "points": [[0, 0]], "label": "" }],
   "colors": [{ "id": "", "kind": "text|line", "fg": "piq-…", "bg": "piq-…" }] }
@@ -121,9 +122,10 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 |---|---|
 | `TEXT_OVERFLOW` | A text's box extends outside the box that owns it |
 | `EDGE_THROUGH_NODE` | An edge segment crosses a node box other than its own ends |
-| `EDGE_THROUGH_LABEL` | An edge segment is drawn over another edge's label or a region's header (a line painted beneath an opaque label, as zoned tags are, hides nothing and passes) |
+| `EDGE_THROUGH_LABEL` | An edge segment is drawn over another edge's label (a line painted beneath an opaque label, as zoned tags are, hides nothing and passes), or runs through, or within 3 px of, a group's or band's title, whichever is on top |
+| `TEXT_OVER_LINE` | A group's or band's title is crossed by a lifeline drawn over it (a title on its own plate, drawn after the lifelines, passes) |
 | `LABEL_OVERLAP` | Two edge labels overlap |
-| `CROSSINGS` | Edge crossings exceed the form's budget (`network` 2, `pipeline` 0, `lanes` 0) |
+| `CROSSINGS` | Edge crossings exceed the form's budget (`network` 2, `pipeline` 0, `lanes` 0, `zoned` 0) |
 | `TEXT_TOO_SMALL` | Text is under 12 px at native size (24 px on a 1920-wide presentation) |
 | `CONTRAST` | A text pair is under 4.5:1 or a line under 3:1 in the theme |
 
@@ -131,7 +133,7 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 
 ```
 ux-builder-visuals render <doc.json>… --theme <name> [--appearance light|dark|both]
-    [--output svg|mermaid|plate|presentation|all] [--width <px>] [--out <dir>] [--check] [--report]
+    [--output svg|mermaid|plate|presentation|all] [--width <px>] [--legend] [--out <dir>] [--check] [--report]
 ```
 
 One process renders every document. A second document with an id already rendered is refused
@@ -174,7 +176,7 @@ a report field is a major version: pages and checks depend on them.
 
 `render` rejects with an `Error` whose `code` is `VISUAL_VERSION`, `VISUAL_INVALID`,
 `VISUAL_INCOMPLETE`, `VISUAL_UNSUPPORTED` or `VISUAL_NO_STEPS`, and whose `diagnostics` list
-the problems. Warnings never reject: `FONT_STAND_IN`, `NARROW_FALLBACK`, `INCOMPLETE`.
+the problems. Warnings never reject: `FONT_STAND_IN`, `NARROW_FALLBACK`, `WIDTH_EXCEEDED` (a drawing wider than the `width` it was given, after any narrower layout the form has), `INCOMPLETE`.
 
 ## Examples
 
