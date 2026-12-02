@@ -1,5 +1,27 @@
 # @ux-builder/ui
 
+## 0.19.0
+
+### Minor Changes
+
+- 83040d1: Optional colour roles `color.selected` (default `color.structure`) and `color.stance-recommended`, `-conditional`,
+  `-watch` and `-avoid` (defaults: the positive, info, caution and negative statuses), and the component token
+  `button.height-small` (default 26px). A theme that sets none looks as before. vk-synaptiq takes the Synaptiq Figma
+  library's decisions: a darkened-Arctic selection (#527693) for checks, radios and switches with a white thumb, 8px
+  control, notice and menu corners, a 2px invalid-field edge, a brighter dark card outline (#616161), 32px small buttons,
+  and its stance colours (Agave, darkened Arctic, deepened Stone, Lava).
+
+### Patch Changes
+
+- 83040d1: Two optional colour roles, `color.destructive` and `color.on-destructive`: the body of a destructive action's button
+  (a delete confirmation) and the words on it. A brand that sets neither looks as before (they equal
+  `color.status-negative` and `color.on-accent`). vk-synaptiq sets Lava #DB1F26 with white in both appearances, so its
+  destructive buttons stay Lava in dark while its red text keeps the lighter, readable tint.
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+  - @ux-builder/tokens@2.2.0
+
 ## 0.18.0
 
 ### Minor Changes
