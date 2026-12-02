@@ -7,7 +7,7 @@ import { TOKENS, TYPE, WEIGHT, badges, drawEdge, drawGroup, drawNode, labelSize,
 import { fit, placeLabels } from "./route.mjs";
 
 const elkSize = ({ w, h }) => ({ width: w, height: h });
-const DOT = 7, MARGIN = 32, GAP = 72, LANE = 30;
+const DOT = 7, MARGIN = 32, GAP = 72, LANE = 30, LOOP = 24;
 
 const labelOf = (t) => `${t.event}${t.guard ? ` [${t.guard}]` : ""}${t.action ? ` / ${t.action}` : ""}`;
 const edgeOf = (t) => ({ id: t.id, from: t.from, to: t.to, label: labelOf(t), status: t.status, emphasis: t.emphasis,
@@ -46,8 +46,14 @@ async function machine(v, { theme, m }) {
     return kids.length ? { id: n.id, layoutOptions: { "elk.padding": "[top=40,left=16,bottom=16,right=16]" }, children: kids }
       : { id: n.id, width: sizes.get(n.id).w, height: sizes.get(n.id).h };
   });
-  const out = await layout({ id: "root", layoutOptions: { ...BASE, "elk.direction": "RIGHT", "elk.padding": "[top=32,left=72,bottom=32,right=32]" }, children: children(null),
+  // A self-transition loops over its state with its label above the loop; where that would run off the
+  // top of the drawing, the top margin grows to hold it and the layout runs again.
+  const loops = edges.filter((e) => e.from === e.to);
+  const run = (topPad) => layout({ id: "root", layoutOptions: { ...BASE, "elk.direction": "RIGHT", "elk.layered.cycleBreaking.strategy": "MODEL_ORDER", "elk.padding": `[top=${topPad},left=72,bottom=32,right=32]` }, children: children(null),
     edges: edges.map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: [{ text: e.label, ...elkSize(labelSize(m, e.label)) }] })) });
+  let out = await run(32);
+  const need = loops.length ? Math.max(...loops.map((e) => LOOP + labelSize(m, e.label).h + 6 - boxes(out).get(e.from).y)) : 0;
+  if (need > 0) out = await run(32 + Math.ceil(need));
   const placed = boxes(out), routed = routes(out);
   const items = [];
   const stepIds = stepsOf(v.steps);
@@ -55,7 +61,14 @@ async function machine(v, { theme, m }) {
   const composite = new Set(v.nodes.filter((n) => v.nodes.some((c) => c.parent === n.id)).map((n) => n.id));
   const depthOf = (n) => (n.parent ? 1 + depthOf(v.nodes.find((x) => x.id === n.parent)) : 1);
   const leaves = v.nodes.filter((n) => !composite.has(n.id));
-  const chips = placeLabels(edges.map((e) => ({ id: e.id, points: routed.get(e.id).points, size: labelSize(m, e.label), wrapped: wrappedLabelSize(m, e.label) })),
+  // ELK draws a self-loop a few pixels tall, under its own label chip. Draw a loop with room, the chip above it.
+  const loopChips = new Map();
+  for (const e of loops) {
+    const b = placed.get(e.from), x0 = b.x + b.w * 0.35, x1 = b.x + b.w * 0.65, size = labelSize(m, e.label);
+    routed.set(e.id, { points: [[x0, b.y], [x0, b.y - LOOP], [x1, b.y - LOOP], [x1, b.y]] });
+    loopChips.set(e.id, { x: Math.round((x0 + x1) / 2 - size.w / 2), y: Math.round(b.y - LOOP - size.h - 2), w: size.w, h: size.h, ...(size.lines ? { lines: size.lines } : {}) });
+  }
+  const chips = placeLabels(edges.filter((e) => e.from !== e.to).map((e) => ({ id: e.id, points: routed.get(e.id).points, size: labelSize(m, e.label), wrapped: wrappedLabelSize(m, e.label) })),
     [...leaves.map((n) => placed.get(n.id)), ...[...composite].map((id) => { const b = placed.get(id); return { x: b.x, y: b.y, w: b.w, h: 36 }; })]);
   for (const n of v.nodes.filter((x) => composite.has(x.id)).sort((a, b) => depthOf(a) - depthOf(b))) {
     const b = placed.get(n.id);
@@ -66,6 +79,7 @@ async function machine(v, { theme, m }) {
     region.shapes[0].r = theme.px("piq-radius-diagram-node") + 4;
     items.push({ ...region, steps: stepIds.get(n.id) });
   }
+  for (const [id, box] of loopChips) chips.set(id, box);
   for (const e of edges) items.push({ ...drawEdge(theme, m, e, routed.get(e.id).points, chips.get(e.id), { cls: "uxb-transition" }), steps: stepIds.get(e.id) });
   for (const n of leaves) {
     const b = placed.get(n.id);
