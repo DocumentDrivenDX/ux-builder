@@ -191,6 +191,7 @@ export const NOTES = {
   "@ux-builder/tokens ./package.json": "The package's own metadata",
   "@ux-builder/ui .": "The React widgets, ThemeProvider and hooks",
   "@ux-builder/ui ./icons": "Every icon as an import, following the theme's design system",
+  "@ux-builder/ui ./icons/synaptiq": "The Synaptiq brand icon library (581 icons) by number, syn-NN-MMM; Icon also loads it on first use",
   "@ux-builder/ui ./patterns": "The screen patterns and layout primitives",
   "@ux-builder/ui ./assistant": "Conversation, generative UI and agent components on the SDK's own widgets",
   "@ux-builder/ui ./assistant/ai-sdk": "The assistant adapter for the Vercel AI SDK's messages",
@@ -206,6 +207,8 @@ export const NOTES = {
   "@ux-builder/ui ./blueprint/model": "A blueprint's screens, journey walks and state models, for tools that generate from it (screensOf, walkJourney, stateModels)",
   "@ux-builder/ui ./blueprint/paths": "Where an app's design work lives: the docs/ux-builder/ layout and the old one, layoutOf, alternativeFile and the write fence (FEAT-018)",
   "@ux-builder/ui ./blueprint/prototype": "Exploratory prototypes of a blueprint: writePrototype, prototypePages, archivePrototype and themeFor (FEAT-018)",
+  "@ux-builder/ui ./blueprint/wireframes": "Wireframes of a blueprint, every screen in every state at its size classes, light or dark: wireframes and writeWireframes (FEAT-018)",
+  "@ux-builder/ui ./blueprint/samples": "Sample values and form fields from a screen's content labels, so wireframes and prototypes show the design's own content: sampleValue and fieldFor (FEAT-018)",
   "@ux-builder/ui ./blueprint/propose": "HELIX proposals drafted from a blueprint as patches: propose and writeProposals",
   "@ux-builder/ui ./catalogue.json": "The machine-readable catalogue: widgets, patterns, tokens, icons, rules and recipes",
   "@ux-builder/ui ./AGENTS.md": "Guidance for AI coding agents, generated from the catalogue",
@@ -275,6 +278,12 @@ export const LICENCES = {
   "CC-BY-NC-SA-4.0": { name: "Creative Commons Attribution-NonCommercial-ShareAlike 4.0", meaning: "Non-commercial and share-alike, so the rules paraphrase it and do not adapt it.", quote: false },
   "CC-BY-NC-ND-4.0": { name: "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0", meaning: "No derivatives, so the rules paraphrase it and never quote or adapt it.", quote: false },
   W3C: { name: "W3C Document License", meaning: "Open: a short quotation is allowed with attribution, credited in the notices.", quote: true },
+  "OGL-3.0": { name: "Open Government Licence v3.0", meaning: "UK government guidance (GOV.UK, the GOV.UK Design System, NCSC, legislation.gov.uk). Open, but the rules paraphrase it until the notices credit it.", quote: false },
+  "public-domain": { name: "US government work", meaning: "US federal guidance (FTC, plainlanguage.gov, NIST), not under copyright. The rules paraphrase it and link it.", quote: false },
+  "CC-BY-SA-2.5": { name: "Creative Commons Attribution-ShareAlike 2.5", meaning: "MDN Web Docs. Share-alike, so the rules paraphrase it and do not adapt it.", quote: false },
+  "CC-BY-SA-4.0": { name: "Creative Commons Attribution-ShareAlike 4.0", meaning: "OWASP. Share-alike, so the rules paraphrase it and do not adapt it.", quote: false },
+  "Apache-2.0": { name: "Apache License 2.0", meaning: "IBM's Carbon Design System. The rules paraphrase its guidance and link it.", quote: false },
+  "publisher-terms": { name: "The publisher's terms", meaning: "Research papers, books' publishers, standards bodies, regulators and other sites with no open licence shown. Paraphrased and linked, never quoted.", quote: false },
 };
 
 export function rules() {

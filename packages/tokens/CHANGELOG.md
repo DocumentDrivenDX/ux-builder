@@ -1,5 +1,49 @@
 # @ux-builder/tokens
 
+## 2.1.1
+
+### Patch Changes
+
+- 7fe3c62: vk-synaptiq keeps Atlas's sizes at the browser's 16px root: button and segmented-control words, table text and cell
+  padding, card, button and field padding, badge text, menu padding, the side navigation's width and bar height, the
+  content widths and the touch target are each 12.5% larger than the SDK's defaults, as Atlas drew them at its former
+  18px root. The gap under a page title is 16px, on the spacing scale.
+
+## 2.1.0
+
+### Minor Changes
+
+- fd2a663: vk-synaptiq takes Atlas's look: neutral greys and Iron text in light; Blackwood, Shadow and Iron with Sky in dark; Lava
+  for errors; Sky primary fills, Arctic highlights and titles, and an Agave scale; a spacing scale of 8, 8, 16, 24,
+  32, 48, 64 and 80px; pill controls; a major-second type scale from a 20px body; 20px card corners; edgeless fields; and
+  32px checkboxes with 8px corners, checked in Arctic with a white check.
+  
+  Four optional brand colour roles, each defaulting to what the SDK drew before, so other brands look the same:
+  color.primary-fill and color.on-primary-fill (the primary button and a chosen segment), color.highlight and
+  color.sequential; and page-header.title-fg, the page title's colour.
+  
+  A "synaptiq" icon set: on a theme whose icon.set is "synaptiq" (vk-synaptiq), the shared names draw in the Synaptiq
+  brand's icons, filled in the text colour. Every icon of the brand library (581, brand/synaptiq/icons) draws by its
+  number, <Icon name="syn-60-031" />, in any theme; Icon loads the library on first use. @ux-builder/ui/icons/synaptiq
+  exports it for apps that want it in the bundle from the start.
+
+## 2.0.0
+
+### Major Changes
+
+- 7d833cd: On the vk/adjustments branch, only the vk- themes remain: vk-databricks, vk-plain, vk-praxis, vk-praxis-carbon, vk-praxis-fluentui, vk-praxis-material and vk-synaptiq. The original themes, vk-ux-builder-databricks, vk-praxis-v2-databricks, vk-img-8593-databricks and the brands only they used are removed; the SDK's defaults (wireframes, prototypes, create-app, lint, Storybook, the site) now name vk- themes. The vk- themes on a shared design system sit on vk- copies of it (vk-databricks, vk-material, vk-fluent, vk-carbon), so their shape and spacing can change without touching the shared ones. A theme's icon set now comes from its design system's icon.set token (manifest iconSet), so a renamed copy keeps its set.
+
+### Minor Changes
+
+- b4678d0: The vk- themes stop using red for links, selection, focus and kickers, as color.red-reserved asks: the vk-praxis brand (vk-praxis, vk-praxis-carbon, vk-praxis-fluentui, vk-praxis-material) and vk-praxis-v2 take a blue accent, and vk-synaptiq's light appearance takes Arctic, deepened to read as text. Each new accent clears 4.7:1 on every ground and surface in its appearance. Red stays for errors, destructive actions, the Praxis logo and Synaptiq's critical status. The original themes are unchanged.
+- 3383d93: Adds a vk- copy of every theme (10) and of the brand each one uses (7), so they can be adjusted on the vk/adjustments branch without changing the originals. Each copy starts identical to its original.
+
+## 1.9.0
+
+### Minor Changes
+
+- 569c525: The `plain` theme has a dark appearance (ADR-043), so a guided prototype for a product used in dark rooms can show dark before any brand theme exists. It inverts plain's grays and blue and clears 4.5:1 in every pairing.
+
 ## 1.8.0
 
 ### Minor Changes

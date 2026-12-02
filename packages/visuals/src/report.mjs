@@ -11,7 +11,8 @@ export function report(scene, visual, m) {
     if (fg && bg && fg !== "none" && !pairs.has(key)) { pairs.add(key); colors.push({ id, kind, fg, bg }); }
   };
   for (const [z, item] of scene.items.entries()) {
-    if (item.box) boxes.push({ id: item.id, kind: item.box.kind, x: r2(item.box.x), y: r2(item.box.y), width: r2(item.box.w), height: r2(item.box.h) });
+    if (item.box) boxes.push({ id: item.id, z, kind: item.box.kind, x: r2(item.box.x), y: r2(item.box.y), width: r2(item.box.w), height: r2(item.box.h) });
+    for (const b of item.alsoBoxes ?? []) boxes.push({ id: b.id, z, kind: b.kind, x: r2(b.x), y: r2(b.y), width: r2(b.w), height: r2(b.h) });
     if (item.edge) {
       edges.push({ id: item.id, z, from: item.edge.from, to: item.edge.to, points: item.edge.points.map(([x, y]) => [r2(x), r2(y)]), label: item.edge.label ? `${item.id}#label` : item.edge.bundle ? `${item.edge.bundle}#label` : null });
       if (item.edge.label) boxes.push({ id: `${item.id}#label`, kind: "label", x: r2(item.edge.label.x), y: r2(item.edge.label.y), width: r2(item.edge.label.w), height: r2(item.edge.label.h) });

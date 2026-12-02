@@ -3,7 +3,7 @@
 
 import { contrast, parse } from "./theme/color.mjs";
 
-const BUDGET = { "flow/network": 2, "flow/pipeline": 0, "flow/lanes": 0 };
+const BUDGET = { "flow/network": 2, "flow/pipeline": 0, "flow/lanes": 0, "flow/zoned": 0 };
 const EPS = 0.5;
 
 const segments = (points) => points.slice(1).map((p, i) => [points[i], p]);
@@ -38,7 +38,7 @@ export function check(layout, { theme, scale = 1, minText = 12 } = {}) {
       add("TEXT_OVERFLOW", [t.id], `"${t.text}" runs outside ${t.box}`);
     if (t.size * scale < minText - EPS) add("TEXT_TOO_SMALL", [t.id], `"${t.text}" is ${Math.round(t.size * scale * 10) / 10}px`);
   }
-  const solids = layout.boxes.filter((b) => b.kind !== "group" && b.kind !== "label" && b.kind !== "band");
+  const solids = layout.boxes.filter((b) => b.kind !== "group" && b.kind !== "label" && b.kind !== "band" && b.kind !== "lifeline");
   // Paint order: a line drawn before a label's opaque chip runs under it and hides nothing.
   const textZ = new Map(layout.texts.filter((t) => t.box).map((t) => [t.box, t.z ?? 0]));
   const labels = layout.boxes.filter((b) => b.kind === "label");
@@ -48,9 +48,14 @@ export function check(layout, { theme, scale = 1, minText = 12 } = {}) {
     for (const s of segments(e.points)) {
       for (const b of solids) if (!ends.has(b.id) && through(s, b)) add("EDGE_THROUGH_NODE", [e.id, b.id], `${e.id} passes through ${b.id}`);
       for (const l of labels) if (l.id !== e.label && through(s, l, 0) && (e.z ?? 1) > (textZ.get(l.id) ?? 0)) add("EDGE_THROUGH_LABEL", [e.id, l.id], `${e.id} is drawn over the label of ${l.id.replace(/#label$/, "")}`);
-      for (const t of groupTexts) if (through(s, t, 0) && (e.z ?? 1) > (t.z ?? 0)) add("EDGE_THROUGH_LABEL", [e.id, t.box], `${e.id} is drawn over the label of ${t.box}`);
+      // A group's title is not a chip a line may sit under: a line that meets it, or comes within
+      // 3px of it, looks cut or points at the title, whichever is on top.
+      for (const t of groupTexts) if (through(s, t, -3)) add("EDGE_THROUGH_LABEL", [e.id, t.box], `${e.id} is drawn over the label of ${t.box}`);
     }
   }
+  // A lifeline is drawn over a phase band, so a phase's title must stand clear of it.
+  for (const l of layout.boxes.filter((b) => b.kind === "lifeline"))
+    for (const t of groupTexts) if (overlap(l, t) && (l.z ?? 0) > (t.z ?? 0)) add("TEXT_OVER_LINE", [t.box, l.id], `${t.box} is titled over ${l.id.replace(/#lifeline$/, "")}'s lifeline`);
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) if (overlap(labels[i], labels[j])) add("LABEL_OVERLAP", [labels[i].id, labels[j].id], `${labels[i].id} overlaps ${labels[j].id}`);
     for (const b of solids) if (overlap(labels[i], b)) add("LABEL_OVERLAP", [labels[i].id, b.id], `${labels[i].id} covers ${b.id}`);

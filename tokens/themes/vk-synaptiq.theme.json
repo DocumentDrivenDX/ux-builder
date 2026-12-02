@@ -1,0 +1,701 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, Jasper links and 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library.",
+  "name": "vk-synaptiq",
+  "title": "vk-Synaptiq",
+  "brand": "vk-synaptiq",
+  "default": "light",
+  "anatomy": {
+    "source": {
+      "system": "Synaptiq (synaptiq.ai and the Synaptiq Design System)",
+      "url": "https://www.synaptiq.ai"
+    },
+    "fonts": {
+      "display": {
+        "family": "Abril Fatface",
+        "fallback": [
+          "Georgia",
+          "serif"
+        ],
+        "source": "bundled",
+        "weights": [
+          400
+        ],
+        "license": "OFL-1.1"
+      },
+      "heading": {
+        "family": "Zilla Slab",
+        "fallback": [
+          "Georgia",
+          "serif"
+        ],
+        "source": "bundled",
+        "weights": [
+          300,
+          500
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Quicksand",
+        "fallback": [
+          "Helvetica Neue",
+          "Helvetica",
+          "sans-serif"
+        ],
+        "source": "bundled",
+        "weights": [
+          400,
+          600
+        ],
+        "license": "OFL-1.1"
+      },
+      "mono": {
+        "family": "ui-monospace",
+        "fallback": [
+          "SF Mono",
+          "Menlo",
+          "monospace"
+        ],
+        "source": "system"
+      }
+    },
+    "tokens": {
+      "font-size": {
+        "display": {
+          "$value": "2.5rem",
+          "$description": "40px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "title": {
+          "$value": "2rem",
+          "$description": "32px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "heading": {
+          "$value": "1.5625rem",
+          "$description": "25px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "lead": {
+          "$value": "1.375rem",
+          "$description": "22px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "body": {
+          "$value": "1.25rem",
+          "$description": "20px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "small": {
+          "$value": "1.125rem",
+          "$description": "18px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        },
+        "label": {
+          "$value": "0.875rem",
+          "$description": "14px at a 16px root: a major-second scale (1.125) from a 20px body (Atlas, 2026-11-18)."
+        }
+      },
+      "font-weight": {
+        "regular": {
+          "$value": "400"
+        },
+        "strong": {
+          "$value": "600",
+          "$description": "Quicksand 600: the site's button labels."
+        }
+      },
+      "line-height": {
+        "tight": {
+          "$value": "1.2",
+          "$description": "1.2 for titles that wrap to two lines (was 1.1)."
+        },
+        "body": {
+          "$value": "1.5",
+          "$description": "1.5 for the 20px body (was 1.45)."
+        }
+      },
+      "letter-spacing": {
+        "label": {
+          "$value": "0.08em",
+          "$description": "ALL CAPS is tracked +0.08em in the design system."
+        },
+        "eyebrow": {
+          "$value": "0.08em"
+        }
+      },
+      "space": {
+        "1": {
+          "$value": "8px",
+          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "2": {
+          "$value": "8px",
+          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "3": {
+          "$value": "16px",
+          "$description": "Atlas: 16px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "4": {
+          "$value": "24px",
+          "$description": "Atlas: 24px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "5": {
+          "$value": "32px",
+          "$description": "Atlas: 32px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "6": {
+          "$value": "48px",
+          "$description": "Atlas: 48px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "7": {
+          "$value": "64px",
+          "$description": "Atlas: 64px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        },
+        "8": {
+          "$value": "80px",
+          "$description": "Atlas: 80px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+        }
+      },
+      "size": {
+        "measure": {
+          "$value": "65ch"
+        },
+        "content-form": {
+          "$value": "45rem",
+          "$description": "Atlas: 40rem at Atlas's former 18px root, kept at the 16px root (720px)."
+        },
+        "content-page": {
+          "$value": "101.25rem",
+          "$description": "Atlas: 90rem at Atlas's former 18px root, kept at the 16px root (1620px)."
+        },
+        "target-touch": {
+          "$value": "3.0938rem",
+          "$description": "Atlas: 2.75rem at Atlas's former 18px root, kept at the 16px root (49.5px)."
+        }
+      },
+      "radius": {
+        "control": {
+          "$value": "8px",
+          "$description": "8px (Figma library, 2026-11-19); was 3px."
+        },
+        "card": {
+          "$value": "20px",
+          "$description": "20px corners on cards and panels (Atlas, 2026-11-18); was 4px."
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "1px solid {color.border}",
+          "$description": "A hairline in Soil 20."
+        }
+      },
+      "shadow": {
+        "card": {
+          "$value": "0 1px 2px rgba(49, 42, 41, 0.06), 0 2px 8px rgba(49, 42, 41, 0.06)",
+          "$description": "The design system's shadow-card: soft and Soil-tinted, never black."
+        },
+        "overlay": {
+          "$value": "0 2px 4px rgba(49, 42, 41, 0.08), 0 8px 24px rgba(49, 42, 41, 0.1)",
+          "$description": "The design system's shadow-raised."
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "2px solid {color.accent}",
+          "$description": "The design system's 2px focus ring."
+        },
+        "offset": {
+          "$value": "2px"
+        }
+      },
+      "state-layer": {
+        "hover": {
+          "$value": "8%"
+        },
+        "press": {
+          "$value": "14%"
+        }
+      },
+      "button": {
+        "radius": {
+          "$value": "{pill.radius}",
+          "$description": "Pill-shaped buttons, every variant (Atlas, 2026-11-18); was 3px."
+        },
+        "height": {
+          "$value": "max(48px, 3rem)",
+          "$description": "48px, growing with the text size."
+        },
+        "height-small": {
+          "$value": "32px",
+          "$description": "Small buttons are 32px high (Figma library, 2026-11-19); the SDK default is 26px."
+        },
+        "padding-x": {
+          "$value": "1.6875rem",
+          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+        },
+        "font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "font-size": {
+          "$value": "1.125rem",
+          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+        },
+        "shadow": {
+          "$value": "none",
+          "$description": "Flat buttons, as on the site."
+        },
+        "shadow-hover": {
+          "$value": "none"
+        },
+        "shadow-press": {
+          "$value": "none"
+        },
+        "offset-hover": {
+          "$value": "0px"
+        },
+        "offset-press": {
+          "$value": "0px"
+        },
+        "shadow-flat": {
+          "$value": "none"
+        },
+        "secondary-bg": {
+          "$value": "{color.surface}",
+          "$description": "The site's white button with a Jasper label."
+        },
+        "secondary-fg": {
+          "$value": "{color.accent}"
+        },
+        "secondary-border": {
+          "$value": "1px solid {color.highlight}",
+          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the Jasper label names the button."
+        },
+        "ghost-fg": {
+          "$value": "{color.accent}",
+          "$description": "Links are Jasper on the site."
+        }
+      },
+      "pill": {
+        "radius": {
+          "$value": "999px"
+        },
+        "border": {
+          "$value": "0 solid transparent"
+        },
+        "bg": {
+          "$value": "{color.surface-sunken}"
+        },
+        "padding": {
+          "$value": "0.3em 0.8em"
+        },
+        "gap": {
+          "$value": "0.45em"
+        },
+        "dot-size": {
+          "$value": "0.55em",
+          "$description": "A status dot, as in the decks' RAG grids."
+        },
+        "font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "font-size": {
+          "$value": "{font-size.label}"
+        },
+        "text-transform": {
+          "$value": "uppercase",
+          "$description": "ALL-CAPS captions are a typographic level in the design system."
+        },
+        "letter-spacing": {
+          "$value": "0.08em"
+        }
+      },
+      "badge": {
+        "bg": {
+          "$value": "{color.accent}"
+        },
+        "fg": {
+          "$value": "{color.on-accent}"
+        },
+        "radius": {
+          "$value": "999px"
+        },
+        "font-size": {
+          "$value": "0.7734rem",
+          "$description": "Atlas: 0.6875rem at Atlas's former 18px root, kept at the 16px root (12.375px)."
+        }
+      },
+      "field": {
+        "height": {
+          "$value": "44px"
+        },
+        "padding-x": {
+          "$value": "0.9844rem",
+          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+        },
+        "bg": {
+          "$value": "{color.surface-sunken}",
+          "$description": "The site's form fields sit on #F7F6F7."
+        },
+        "border": {
+          "$value": "0 solid transparent",
+          "$description": "No edge (Atlas, 2026-11-19): the darker bottom edge read as a drop shadow; the grey fill marks the field."
+        },
+        "border-bottom": {
+          "$value": "0 solid transparent",
+          "$description": "No edge (Atlas)."
+        },
+        "radius": {
+          "$value": "{pill.radius}",
+          "$description": "One-line inputs are pills (Atlas); multi-line inputs keep 20px corners in the app."
+        },
+        "border-hover": {
+          "$value": "{color.text-muted}"
+        },
+        "focus-outline": {
+          "$value": "2px solid {color.accent}"
+        },
+        "focus-offset": {
+          "$value": "0px"
+        },
+        "focus-shadow": {
+          "$value": "none"
+        },
+        "invalid-shadow": {
+          "$value": "inset 0 0 0 2px {state.closed}",
+          "$description": "A 2px red edge on an invalid field (Figma library, 2026-11-19); was 1px."
+        },
+        "label-fg": {
+          "$value": "{color.text-muted}"
+        },
+        "label-font-size": {
+          "$value": "{font-size.label}"
+        },
+        "label-font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "label-letter-spacing": {
+          "$value": "0.08em"
+        },
+        "label-text-transform": {
+          "$value": "uppercase",
+          "$description": "Field labels as ALL-CAPS captions."
+        }
+      },
+      "check": {
+        "size": {
+          "$value": "32px",
+          "$description": "Atlas: 32px boxes; radio buttons read the same size."
+        },
+        "radius": {
+          "$value": "8px",
+          "$description": "Atlas: rounded corners, 8px on the spacing scale."
+        },
+        "border": {
+          "$value": "1.5px solid {color.text-muted}"
+        },
+        "checked-bg": {
+          "$value": "{color.selected}",
+          "$description": "Arctic darkened #527693 with a white check, 4.9:1 (Figma library, 2026-11-19)."
+        },
+        "checked-fg": {
+          "$value": "{color.surface}",
+          "$description": "Atlas: a white check on Arctic."
+        }
+      },
+      "switch": {
+        "width": {
+          "$value": "40px"
+        },
+        "height": {
+          "$value": "22px"
+        },
+        "radius": {
+          "$value": "999px"
+        },
+        "thumb-inset": {
+          "$value": "3px"
+        },
+        "track-bg": {
+          "$value": "{color.border}"
+        },
+        "track-border": {
+          "$value": "0 solid transparent"
+        },
+        "thumb-size": {
+          "$value": "16px"
+        },
+        "thumb-bg": {
+          "$value": "{color.surface}"
+        },
+        "checked-track-bg": {
+          "$value": "{color.selected}",
+          "$description": "On: Arctic darkened #527693 (Figma library, 2026-11-19)."
+        },
+        "checked-thumb-bg": {
+          "$value": "{color.surface}",
+          "$description": "A white thumb when on."
+        }
+      },
+      "menu": {
+        "radius": {
+          "$value": "8px",
+          "$description": "8px (Figma library, 2026-11-19); was 4px."
+        },
+        "shadow": {
+          "$value": "0 2px 4px rgba(49, 42, 41, 0.08), 0 8px 24px rgba(49, 42, 41, 0.1)"
+        },
+        "border": {
+          "$value": "1px solid {color.border}"
+        },
+        "bg": {
+          "$value": "{color.surface}"
+        },
+        "padding-y": {
+          "$value": "0.2813rem",
+          "$description": "Atlas: 0.25rem at Atlas's former 18px root, kept at the 16px root (4.5px)."
+        },
+        "item-height": {
+          "$value": "40px"
+        },
+        "item-hover-bg": {
+          "$value": "color-mix(in srgb, {color.text-strong} 6%, transparent)"
+        },
+        "item-selected-bg": {
+          "$value": "{color.surface-sunken}"
+        },
+        "item-selected-fg": {
+          "$value": "{color.text-strong}"
+        },
+        "item-selected-font-weight": {
+          "$value": "{font-weight.strong}"
+        }
+      },
+      "choice-picker": {
+        "height": {
+          "$value": "max(40px, 2.5rem)",
+          "$description": "40px, growing with the text size."
+        },
+        "radius": {
+          "$value": "{pill.radius}",
+          "$description": "A pill-shaped segmented control (Atlas); was 3px."
+        },
+        "option-radius": {
+          "$value": "{pill.radius}",
+          "$description": "The chosen segment is a pill inside the pill."
+        },
+        "gap": {
+          "$value": "0"
+        },
+        "border": {
+          "$value": "1px solid {color.structure}"
+        },
+        "divider": {
+          "$value": "none",
+          "$description": "None: the chosen segment's pill is the only division (Atlas)."
+        },
+        "padding-x": {
+          "$value": "1.125rem",
+          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+        },
+        "option-bg": {
+          "$value": "transparent"
+        },
+        "option-fg": {
+          "$value": "{color.structure}"
+        },
+        "option-hover-bg": {
+          "$value": "transparent"
+        },
+        "option-selected-bg": {
+          "$value": "{color.primary-fill}",
+          "$description": "Sky with Iron words, as a primary button (Atlas)."
+        },
+        "option-selected-fg": {
+          "$value": "{color.on-primary-fill}",
+          "$description": "Iron on Sky."
+        },
+        "font-size": {
+          "$value": "0.9844rem",
+          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+        },
+        "font-weight": {
+          "$value": "{font-weight.strong}"
+        }
+      },
+      "card": {
+        "bg": {
+          "$value": "{color.surface}"
+        },
+        "border": {
+          "$value": "1px solid {color.border}"
+        },
+        "padding": {
+          "$value": "1.6875rem",
+          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+        }
+      },
+      "notice": {
+        "radius": {
+          "$value": "8px",
+          "$description": "8px (Figma library, 2026-11-19); was 4px."
+        },
+        "stripe-width": {
+          "$value": "4px",
+          "$description": "The design system's border-heavy."
+        },
+        "border-width": {
+          "$value": "0"
+        },
+        "border-tone-mix": {
+          "$value": "0%"
+        },
+        "bg": {
+          "$value": "{color.surface-sunken}"
+        },
+        "tone-mix": {
+          "$value": "10%"
+        }
+      },
+      "toast": {
+        "bg": {
+          "$value": "{color.text-strong}",
+          "$description": "Soil: the design system's inverse surface."
+        },
+        "fg": {
+          "$value": "{color.ground}"
+        },
+        "action-fg": {
+          "$value": "{color.ground}"
+        },
+        "radius": {
+          "$value": "4px"
+        },
+        "shadow": {
+          "$value": "0 2px 4px rgba(49, 42, 41, 0.08), 0 8px 24px rgba(49, 42, 41, 0.1)"
+        },
+        "stripe-width": {
+          "$value": "0"
+        }
+      },
+      "table": {
+        "font-size": {
+          "$value": "0.9844rem",
+          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+        },
+        "row-height": {
+          "$value": "48px"
+        },
+        "header-height": {
+          "$value": "44px"
+        },
+        "cell-padding-x": {
+          "$value": "1.125rem",
+          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+        },
+        "cell-padding-y": {
+          "$value": "0"
+        },
+        "header-bg": {
+          "$value": "{color.surface-sunken}"
+        },
+        "header-fg": {
+          "$value": "{color.text-muted}"
+        },
+        "header-font-size": {
+          "$value": "{font-size.label}"
+        },
+        "header-font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "header-letter-spacing": {
+          "$value": "0.08em"
+        },
+        "header-text-transform": {
+          "$value": "uppercase"
+        },
+        "header-border": {
+          "$value": "2px solid {color.border}",
+          "$description": "The design system's 2px rule."
+        },
+        "row-hover-bg": {
+          "$value": "color-mix(in srgb, {color.text-strong} 2.5%, color-mix(in srgb, {color.surface-sunken} 75%, {color.surface}))",
+          "$description": "One hover colour for every row, a little darker than the grey rows (Atlas)."
+        },
+        "row-stripe-bg": {
+          "$value": "color-mix(in srgb, {color.surface-sunken} 75%, {color.surface})",
+          "$description": "Alternate rows a grey 25% lighter than the header row's (Atlas)."
+        }
+      },
+      "progress": {
+        "height": {
+          "$value": "12px",
+          "$description": "A 12px bar (Atlas, 2026-11-19)."
+        },
+        "fill-bg": {
+          "$value": "{color.highlight}",
+          "$description": "Arctic (Atlas)."
+        }
+      },
+      "page-header": {
+        "title-fg": {
+          "$value": "{color.accent}",
+          "$description": "Page titles in Arctic, deepened to read as text in light (#4D728F, 4.7:1 on the 4% grey); Arctic itself in dark (Atlas)."
+        },
+        "gap": {
+          "$value": "{space.3}",
+          "$description": "Atlas: 16px under a page title, on the 8-16-24-32-48-64-80 scale (was 20px, off the scale)."
+        }
+      },
+      "icon": {
+        "set": {
+          "$value": "synaptiq",
+          "$description": "The Synaptiq brand icon library (581 icons; brand/synaptiq/icons): filled shapes in the text colour, Lucide for any name it lacks."
+        }
+      },
+      "nav": {
+        "width": {
+          "$value": "18rem",
+          "$description": "Atlas: 16rem at Atlas's former 18px root, kept at the 16px root (288px)."
+        },
+        "bar-height": {
+          "$value": "4.5rem",
+          "$description": "Atlas: 4rem at Atlas's former 18px root, kept at the 16px root (72px)."
+        }
+      }
+    },
+    "appearances": {
+      "dark": {
+        "shadow": {
+          "card": {
+            "$value": "0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.3)",
+            "$description": "Derived for dark: Soil shadows vanish on Soil grounds."
+          },
+          "overlay": {
+            "$value": "0 2px 4px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45)"
+          }
+        },
+        "switch": {
+          "checked-thumb-bg": {
+            "$value": "{color.text-strong}",
+            "$description": "A white thumb when on, in dark too (the dark surface is Iron, so white comes from text-strong)."
+          }
+        },
+        "page-header": {
+          "title-fg": {
+            "$value": "{color.highlight}",
+            "$description": "Arctic #A1B8CA in dark: 9.5:1 on Blackwood."
+          }
+        },
+        "check": {
+          "checked-fg": {
+            "$value": "{color.text-strong}",
+            "$description": "Atlas: a white check on Arctic (the dark surface is Iron, so white comes from text-strong)."
+          }
+        },
+        "card": {
+          "border": {
+            "$value": "1px solid color-mix(in srgb, {color.text-subtle} 32.5%, {color.border})",
+            "$description": "A brighter card outline in dark, #616161 (Figma library, 2026-11-19); was #3E3E3E."
+          }
+        }
+      }
+    }
+  }
+}
