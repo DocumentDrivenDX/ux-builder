@@ -42,7 +42,10 @@ export async function layoutFlow(v, ctx) {
   if (form === "pipeline") options["elk.layered.cycleBreaking.strategy"] = "MODEL_ORDER";
   if (form === "pipeline") options["elk.layered.thoroughness"] = "40";
 
-  const edges = (v.edges ?? []).map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: e.label ? [{ text: e.label, ...dims(labelSize(m, e.label)) }] : [] }));
+  // A pipeline's return line loops under or over the row. Its label is not given to ELK, which would
+  // open a gap in the row for it; the chip is placed on the line afterwards, like any other.
+  const back = form === "pipeline" ? backEdges(v) : new Set();
+  const edges = (v.edges ?? []).map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: e.label && !back.has(e.id) ? [{ text: e.label, ...dims(labelSize(m, e.label)) }] : [] }));
   const out = await layout({ id: "root", layoutOptions: options, children: top, edges });
   const placed = boxes(out), routed = routes(out);
 
@@ -95,6 +98,23 @@ export async function layoutFlow(v, ctx) {
   }
   items.push(...badges(v.steps, anchors, m));
   return fit({ width: out.width, height: out.height, items });
+}
+
+/* The edges that close a cycle, found as a depth-first walk in the order the nodes are given. */
+function backEdges(v) {
+  const out = new Map(v.nodes.map((n) => [n.id, []]));
+  for (const e of v.edges ?? []) if (e.from !== e.to) out.get(e.from)?.push(e);
+  const state = new Map(), found = new Set();
+  const walk = (id) => {
+    state.set(id, 1);
+    for (const e of out.get(id) ?? []) {
+      if (state.get(e.to) === 1) found.add(e.id);
+      else if (!state.has(e.to)) walk(e.to);
+    }
+    state.set(id, 2);
+  };
+  for (const n of v.nodes) if (!state.has(n.id)) walk(n.id);
+  return found;
 }
 
 const dims = ({ w, h }) => ({ width: w, height: h });
