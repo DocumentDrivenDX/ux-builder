@@ -1064,17 +1064,27 @@
     {
       "id": "vk-synaptiq.light: theme-small-text: field label size",
       "rule": "theme.small-text-floor",
-      "message": "field labels are 12 px; the small size (at least 14 px) or larger"
+      "message": "field labels are 14 px; the small size (at least 14 px) or larger"
     },
     {
-      "id": "vk-synaptiq.light: theme-small-text: piq-badge-font-size",
-      "rule": "theme.small-text-floor",
-      "message": "--piq-badge-font-size is 11 px; nothing people read is set below 12 px"
+      "id": "vk-synaptiq.light: theme-contrast-margin: --piq-color-accent on --piq-color-ground",
+      "rule": "theme.contrast-margin",
+      "message": "accent #4D728F on --piq-color-ground #F5F5F5 is 4.68:1; at least 4.7:1"
+    },
+    {
+      "id": "vk-synaptiq.light: theme-contrast-margin: --piq-color-status-negative on --piq-color-ground",
+      "rule": "theme.contrast-margin",
+      "message": "negative status #DB1F26 on --piq-color-ground #F5F5F5 is 4.55:1; at least 4.7:1"
     },
     {
       "id": "vk-synaptiq.light: theme-text-tiers: text-strong/text",
       "rule": "theme.text-tiers",
-      "message": "--piq-color-text-strong #312A29 and --piq-color-text #312A29 are 1.00:1 apart; neighbouring tiers at least 1.1:1, or retire one"
+      "message": "--piq-color-text-strong #282828 and --piq-color-text #282828 are 1.00:1 apart; neighbouring tiers at least 1.1:1, or retire one"
+    },
+    {
+      "id": "vk-synaptiq.light: theme-text-tiers: text/text-muted",
+      "rule": "theme.text-tiers",
+      "message": "--piq-color-text #282828 and --piq-color-text-muted #282828 are 1.00:1 apart; neighbouring tiers at least 1.1:1, or retire one"
     },
     {
       "id": "vk-synaptiq.light: theme-families: families",
@@ -1084,32 +1094,17 @@
     {
       "id": "vk-synaptiq.dark: theme-small-text: field label size",
       "rule": "theme.small-text-floor",
-      "message": "field labels are 12 px; the small size (at least 14 px) or larger"
-    },
-    {
-      "id": "vk-synaptiq.dark: theme-small-text: piq-badge-font-size",
-      "rule": "theme.small-text-floor",
-      "message": "--piq-badge-font-size is 11 px; nothing people read is set below 12 px"
-    },
-    {
-      "id": "vk-synaptiq.dark: theme-contrast-margin: --piq-color-status-positive on --piq-color-surface",
-      "rule": "theme.contrast-margin",
-      "message": "positive status #1FAB1D on --piq-color-surface #312A29 is 4.62:1; at least 4.7:1"
+      "message": "field labels are 14 px; the small size (at least 14 px) or larger"
     },
     {
       "id": "vk-synaptiq.dark: theme-contrast-margin: --piq-color-status-negative on --piq-color-surface",
       "rule": "theme.contrast-margin",
-      "message": "negative status #F7615B on --piq-color-surface #312A29 is 4.56:1; at least 4.7:1"
-    },
-    {
-      "id": "vk-synaptiq.dark: theme-contrast-margin: --piq-color-status-info on --piq-color-surface",
-      "rule": "theme.contrast-margin",
-      "message": "info status #4895F4 on --piq-color-surface #312A29 is 4.61:1; at least 4.7:1"
+      "message": "negative status #E7676B on --piq-color-surface #282828 is 4.60:1; at least 4.7:1"
     },
     {
       "id": "vk-synaptiq.dark: theme-structure-accent: structure/accent",
       "rule": "theme.structure-accent-distinct",
-      "message": "structure #F7CFA5 and accent #F7CFA5 are ΔE 0.0 apart; at least 15"
+      "message": "structure #B5DCEC and accent #B5DCEC are ΔE 0.0 apart; at least 15"
     },
     {
       "id": "vk-synaptiq.dark: theme-families: families",
