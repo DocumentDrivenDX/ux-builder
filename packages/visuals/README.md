@@ -37,6 +37,9 @@ npx ux-builder-visuals render docs/visuals/*.json --theme praxis --appearance bo
   --output all --out site/visuals --check --report
 ```
 
+`--width <px>` wraps a pipeline into rows to fit and warns (`WIDTH_EXCEEDED`) when a drawing is still wider; `--legend` draws a key under a
+drawing for the statuses it uses.
+
 It writes `<id>.svg`, `<id>.mmd`, `<id>.plate.html` and `<id>.presentation.html` (for visuals with
 steps), plus `<id>.layout.json` with `--report`. For a stack, nested, comparison or metric visual,
 which Mermaid has no diagram for, the portable form is a Markdown table, `<id>.md`. It prints a JSON summary and exits 1 when a
