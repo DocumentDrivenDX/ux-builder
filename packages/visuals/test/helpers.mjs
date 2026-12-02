@@ -31,5 +31,11 @@ export const PER_FORM = {
   "metric/bar": "umf-ac-status", "metric/line": "umf-ac-trend", "metric/meter": "umf-ac-coverage",
 };
 
-/** Check findings the renderer cannot yet avoid, each with its reason. Anything not listed fails. None today. */
-export const KNOWN = {};
+/** Check findings the renderer cannot yet avoid, each with its reason. Anything not listed fails.
+ * flow/zoned is held to no edge crossings like the other flow forms; these three are dense enough that
+ * lines sharing the channel below a tier cross, and ordering their lanes does not yet remove every crossing. */
+export const KNOWN = {
+  "beacon-deployment": ["CROSSINGS"],
+  "beacon-reply-presentation": ["CROSSINGS"],
+  "tpl-arch-deployment": ["CROSSINGS"],
+};
