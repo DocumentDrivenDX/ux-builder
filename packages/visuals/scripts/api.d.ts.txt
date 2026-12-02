@@ -37,7 +37,7 @@ export interface LayoutReport {
   height: number;
   form: string;
   font: { family: string; standIn: boolean; intended?: string };
-  boxes: { id: string; kind: string; x: number; y: number; width: number; height: number }[];
+  boxes: { id: string; z?: number; kind: string; x: number; y: number; width: number; height: number }[];
   texts: { id: string; text: string; box: string | null; x: number; y: number; width: number; height: number; size: number }[];
   edges: { id: string; from: string; to: string; points: [number, number][]; label: string | null }[];
   colors: { id: string; kind: "text" | "line"; fg: string; bg: string }[];
@@ -55,7 +55,7 @@ export interface RenderResult {
 }
 
 export interface Finding {
-  code: "TEXT_OVERFLOW" | "EDGE_THROUGH_NODE" | "EDGE_THROUGH_LABEL" | "LABEL_OVERLAP" | "CROSSINGS" | "TEXT_TOO_SMALL" | "CONTRAST";
+  code: "TEXT_OVERFLOW" | "EDGE_THROUGH_NODE" | "EDGE_THROUGH_LABEL" | "TEXT_OVER_LINE" | "LABEL_OVERLAP" | "CROSSINGS" | "TEXT_TOO_SMALL" | "CONTRAST";
   ids: string[];
   message: string;
 }

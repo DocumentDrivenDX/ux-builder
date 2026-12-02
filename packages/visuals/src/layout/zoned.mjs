@@ -304,11 +304,16 @@ export function layoutZoned(v, { theme, m }) {
   const stepIds = stepsOf(v.steps);
   for (const { zones: list } of tiers) for (const { zone } of list) {
     const z = at(zones.get(zone.id)), text = header(zone), w = headerWidth(zone);
-    // The header slides along the zone's top to the first spot no line crosses.
+    // The header slides along the zone's top to the first spot no line crosses, keeping 10px clear of
+    // each line; failing that, to the first spot that is clear with a hairline to spare; failing that,
+    // to the spot fewest lines cross, rather than stay put under a line.
+    const crossedAt = (x, room) => verticals.filter(([vx, y0, y1]) => y0 + oy < z.y + 26 && z.y + 6 < y1 + oy && x - room < vx + ox && vx + ox < x + w + room).length;
+    const spotsBy = (step) => { const xs = []; for (let x = z.x + PAD; x <= z.x + z.w - PAD - w; x += step) xs.push(x); return xs; };
+    const spots = spotsBy(2);
     let hx = z.x + PAD;
-    for (let x = z.x + PAD; x <= z.x + z.w - PAD - w; x += 6) {
-      if (!verticals.some(([vx, y0, y1]) => y0 + oy < z.y + 26 && z.y + 6 < y1 + oy && x - 10 < vx + ox && vx + ox < x + w + 10)) { hx = x; break; }
-    }
+    const clear = [[10, 6], [3, 2]].map(([room, step]) => spotsBy(step).find((x) => crossedAt(x, room) === 0)).find((x) => x !== undefined);
+    if (clear !== undefined) hx = clear;
+    else if (spots.length) hx = spots.reduce((best, x) => (crossedAt(x, 0) < crossedAt(best, 0) ? x : best), spots[0]);
     items.push({ id: zone.id, cls: "uxb-group", data: { role: zone.role }, steps: stepIds.get(zone.id), box: { kind: "group", ...z }, shapes: [{ t: "rect", ...z, r: 6, fill: TOKENS.region(1) }] });
     headers.push({ id: null, cls: "uxb-label", data: {}, shapes: [
       { t: "rect", x: hx - 4, y: z.y + 8, w: w + 8, h: 18, r: 3, fill: TOKENS.region(1) },

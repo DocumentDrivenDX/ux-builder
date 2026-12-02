@@ -107,7 +107,7 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 
 ```json
 { "width": 0, "height": 0, "form": "flow/network", "font": { "family": "DM Sans", "standIn": false, "intended": "Segoe UI" },
-  "boxes": [{ "id": "", "kind": "node|group|band|participant|note|row|state|entity|label", "x": 0, "y": 0, "width": 0, "height": 0 }],
+  "boxes": [{ "id": "", "z": 0, "kind": "node|group|band|participant|lifeline|note|row|state|entity|label", "x": 0, "y": 0, "width": 0, "height": 0 }],
   "texts": [{ "id": "", "z": 0, "text": "", "box": "", "x": 0, "y": 0, "width": 0, "height": 0, "size": 14 }],
   "edges": [{ "id": "", "z": 0, "from": "", "to": "", "points": [[0, 0]], "label": "" }],
   "colors": [{ "id": "", "kind": "text|line", "fg": "piq-…", "bg": "piq-…" }] }
@@ -121,9 +121,10 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 |---|---|
 | `TEXT_OVERFLOW` | A text's box extends outside the box that owns it |
 | `EDGE_THROUGH_NODE` | An edge segment crosses a node box other than its own ends |
-| `EDGE_THROUGH_LABEL` | An edge segment is drawn over another edge's label or a region's header (a line painted beneath an opaque label, as zoned tags are, hides nothing and passes) |
+| `EDGE_THROUGH_LABEL` | An edge segment is drawn over another edge's label (a line painted beneath an opaque label, as zoned tags are, hides nothing and passes), or runs through, or within 3 px of, a group's or band's title, whichever is on top |
+| `TEXT_OVER_LINE` | A group's or band's title is crossed by a lifeline drawn over it (a title on its own plate, drawn after the lifelines, passes) |
 | `LABEL_OVERLAP` | Two edge labels overlap |
-| `CROSSINGS` | Edge crossings exceed the form's budget (`network` 2, `pipeline` 0, `lanes` 0) |
+| `CROSSINGS` | Edge crossings exceed the form's budget (`network` 2, `pipeline` 0, `lanes` 0, `zoned` 0) |
 | `TEXT_TOO_SMALL` | Text is under 12 px at native size (24 px on a 1920-wide presentation) |
 | `CONTRAST` | A text pair is under 4.5:1 or a line under 3:1 in the theme |
 
