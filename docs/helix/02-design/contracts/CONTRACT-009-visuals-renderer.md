@@ -66,6 +66,7 @@ const { content, format, warnings, layout, text } = await render(document, {
   appearance: "light",   // "light" | "dark" | "both"
   output: "svg",         // "svg" | "mermaid" | "plate" | "presentation"
   width: 1280,           // the column it must fit; below a form's minimum it falls back (sequence → ladder; milestones, roadmap → history)
+  legend: false,         // true draws a legend under the visual for the statuses it uses (when it uses any but built)
   allowIncomplete: false,
 });
 const findings = check(layout, { theme });   // [] when the drawing meets the quality bar
@@ -132,7 +133,7 @@ follows the page. `light` and `dark` write resolved hex values for a standalone 
 
 ```
 ux-builder-visuals render <doc.json>… --theme <name> [--appearance light|dark|both]
-    [--output svg|mermaid|plate|presentation|all] [--width <px>] [--out <dir>] [--check] [--report]
+    [--output svg|mermaid|plate|presentation|all] [--width <px>] [--legend] [--out <dir>] [--check] [--report]
 ```
 
 One process renders every document. A second document with an id already rendered is refused
@@ -175,7 +176,7 @@ a report field is a major version: pages and checks depend on them.
 
 `render` rejects with an `Error` whose `code` is `VISUAL_VERSION`, `VISUAL_INVALID`,
 `VISUAL_INCOMPLETE`, `VISUAL_UNSUPPORTED` or `VISUAL_NO_STEPS`, and whose `diagnostics` list
-the problems. Warnings never reject: `FONT_STAND_IN`, `NARROW_FALLBACK`, `INCOMPLETE`.
+the problems. Warnings never reject: `FONT_STAND_IN`, `NARROW_FALLBACK`, `WIDTH_EXCEEDED` (a drawing wider than the `width` it was given, after any narrower layout the form has), `INCOMPLETE`.
 
 ## Examples
 

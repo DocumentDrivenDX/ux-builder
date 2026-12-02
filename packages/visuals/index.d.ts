@@ -302,11 +302,13 @@ export interface RenderOptions {
   output?: Output;
   /** The column the visual must fit; below a form's minimum it falls back (sequence lifelines to ladder). */
   width?: number;
+  /** Draw a legend under the visual for the statuses it uses (built, decided, placeholder, unknown), when it uses any but built. Default false. */
+  legend?: boolean;
   /** Draw a document with content this renderer does not read, with a warning, instead of refusing it. */
   allowIncomplete?: boolean;
 }
 
-export interface Warning { code: "FONT_STAND_IN" | "NARROW_FALLBACK" | "INCOMPLETE"; message: string }
+export interface Warning { code: "FONT_STAND_IN" | "NARROW_FALLBACK" | "WIDTH_EXCEEDED" | "INCOMPLETE"; message: string }
 
 export interface LayoutReport {
   width: number;
