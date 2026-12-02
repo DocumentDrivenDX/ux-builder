@@ -66,7 +66,8 @@ the SDK's; both report a diagram an app draws as its own `<svg>`.
 
 ## Checks
 
-`check(layout)` reports text outside its box, edges through nodes or labels, overlapping labels,
+`check(layout)` reports text outside its box, edges through nodes or labels or group titles, phase titles
+over lifelines, overlapping labels,
 crossings over the form's budget, text under 12 px, and contrast under 4.5:1 (text) or 3:1
 (lines), in both appearances for `both`.
 
