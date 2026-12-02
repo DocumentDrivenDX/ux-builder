@@ -1,5 +1,15 @@
 # @ux-builder/audit
 
+## 0.9.3
+
+### Patch Changes
+
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+  - @ux-builder/tokens@2.2.0
+  - @ux-builder/ui@0.19.0
+
 ## 0.9.2
 
 ### Patch Changes

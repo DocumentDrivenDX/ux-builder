@@ -121,12 +121,13 @@ function roadmap(v, { m }) {
     // Each span on the first row of its lane where it clears the spans already there.
     const rows = [];
     const placed = spans.map((s) => {
-      const [l, r] = xs(s), label = m.wrap(s.label, TYPE.detail, WEIGHT.regular, Math.max(r - l, 90));
-      const w = Math.max(r - l, ...label.map((x) => m.width(x, TYPE.detail, WEIGHT.regular)));
+      // A focused span's label is bold: it is measured and wrapped bold.
+      const [l, r] = xs(s), weight = s.emphasis === "focus" ? WEIGHT.bold : WEIGHT.regular, label = m.wrap(s.label, TYPE.detail, weight, Math.max(r - l, 90));
+      const w = Math.max(r - l, ...label.map((x) => m.width(x, TYPE.detail, weight)));
       let k = 0;
       for (;; k++) if (!rows[k] || rows[k] <= l) break;
       rows[k] = l + w;
-      return { s, l, r, label, row: k };
+      return { s, l, r, label, row: k, weight };
     });
     const rowH = Math.max(1, ...placed.map((p) => p.label.length)) * lh + BAR_H + 14;
     const laneH = Math.max(1, rows.length) * rowH + 8;
@@ -136,11 +137,15 @@ function roadmap(v, { m }) {
     for (const p of placed) {
       const ry = y + 8 + p.row * rowH, region = TOKENS.region(li % 2 + 1);
       const solid = !p.s.status || p.s.status === "built";
+      // Focus: the accent outline, heavier, and a bold label. Muted: a quiet outline and fill, a lighter line.
+      const focus = p.s.emphasis === "focus", muted = p.s.emphasis === "muted";
+      const stroke = focus ? TOKENS.accent : muted ? TOKENS.edgeMuted : series;
+      const fill = solid ? (muted ? TOKENS.edgeMuted : series) : region;
       // A row's bars share one line: under its tallest label.
       const barY = ry + Math.max(...placed.filter((q) => q.row === p.row).map((q) => q.label.length)) * lh + 4;
-      items.push({ id: p.s.id, cls: "uxb-span", data: { status: p.s.status, lane: lane.id }, box: { kind: "span", x: p.l, y: ry, w: Math.max(p.r - p.l, ...p.label.map((x) => m.width(x, TYPE.detail, WEIGHT.regular))), h: barY + BAR_H - ry }, shapes: [
-        ...p.label.map((line, k) => textShape(m, p.l, barY - 4 - (p.label.length - k) * lh + 12, line, { on: region, owner: p.s.id })),
-        { t: "rect", x: p.l, y: barY, w: p.r - p.l, h: BAR_H, r: BAR_H / 2, fill: solid ? series : region, stroke: series, sw: 2, dash: solid ? null : "5 4", on: region },
+      items.push({ id: p.s.id, cls: "uxb-span", data: { status: p.s.status, emphasis: p.s.emphasis, lane: lane.id }, box: { kind: "span", x: p.l, y: ry, w: Math.max(p.r - p.l, ...p.label.map((x) => m.width(x, TYPE.detail, p.weight))), h: barY + BAR_H - ry }, shapes: [
+        ...p.label.map((line, k) => textShape(m, p.l, barY - 4 - (p.label.length - k) * lh + 12, line, { on: region, owner: p.s.id, weight: p.weight, ...(focus ? { fill: TOKENS.strong } : {}) })),
+        { t: "rect", x: p.l, y: barY, w: p.r - p.l, h: BAR_H, r: BAR_H / 2, fill, stroke, sw: focus ? 3 : muted ? 1.5 : 2, dash: solid ? null : "5 4", on: region },
       ] });
     }
     y += laneH + 4;

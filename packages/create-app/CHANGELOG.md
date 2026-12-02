@@ -1,5 +1,17 @@
 # @ux-builder/create-app
 
+## 0.14.3
+
+### Patch Changes
+
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+- Updated dependencies [83040d1]
+  - @ux-builder/tokens@2.2.0
+  - @ux-builder/ui@0.19.0
+  - @ux-builder/audit@0.9.3
+  - @ux-builder/design@1.1.4
+
 ## 0.14.2
 
 ### Patch Changes
