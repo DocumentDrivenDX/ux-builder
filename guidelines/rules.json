@@ -1170,10 +1170,10 @@
     },
     {
       "id": "action.button-order",
-      "title": "Buttons sit in the same place every time",
-      "statement": "Primary and secondary buttons follow one consistent order and position in every dialog and form footer, following the platform's convention.",
-      "rationale": "People learn where 'confirm' lives; moving it between screens causes mis-clicks.",
-      "scope": "Dialogs and form footers. Applies to: Modal, form",
+      "title": "The primary action sits on the right, every time",
+      "statement": "In every row of actions (a dialog or panel footer, a form, a card, a banner) the primary button is the right-most, and the row grows to the left: the secondary button or buttons to its left, then the tertiary or text buttons to theirs. A lone action, primary or not, sits on the right too. Right means the end of the line, so in a right-to-left language it is the left.",
+      "rationale": "People learn where the action that moves them forward lives, at the end of the line they read, beside the next thing; keeping it there in every row, with the less important actions further back, stops mis-clicks and makes the primary action easy to find.",
+      "scope": "Every row of actions: dialogs, panels and sheets, form footers, cards and banners. Applies to: Modal, Sheet, form, Card, Banner",
       "checks": [
         {
           "kind": "review",
