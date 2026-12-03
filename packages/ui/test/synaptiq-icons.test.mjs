@@ -35,8 +35,8 @@ describe("the Synaptiq icon set", () => {
   test("every icon of the brand library is in it, by its number", () => {
     const files = readdirSync(LIB).filter((f) => f.endsWith(".svg"));
     assert.equal(SYNAPTIQ_LIBRARY_NAMES.length, files.length);
-    assert.equal(files.length, 581);
-    for (const f of files) assert.ok(SYNAPTIQ_LIBRARY[`syn-${f.slice(1, 7)}`], f);
+    assert.equal(files.length, 584, "581 from the brand deck and 3 additions (A-001 to A-003)");
+    for (const f of files) assert.ok(SYNAPTIQ_LIBRARY[`syn-${f.slice(1, -4)}`], f);
     for (const g of Object.values(SYNAPTIQ_LIBRARY)) {
       assert.match(g.body, /fill="currentColor"/);
       assert.doesNotMatch(g.body, /#302A28|<script|\son\w+=|href=/i);
