@@ -1377,6 +1377,49 @@
       "status": "proposed"
     },
     {
+      "id": "action.toggle-stays-put",
+      "title": "What opens and closes stays where it is",
+      "statement": "A control that opens and closes something in place (a drop-down, an expandable card, row or section, an accordion, Show more or Expand all) keeps its place and its size, closed and open: its click target, its label and its chevron neither move nor grow nor shrink. What it opens appears beyond it, below it or over what follows, never above or around it; a label that changes with the state (Expand all, Collapse all) is as wide as the longer of the two; and a count or badge that goes once it is open leaves its room.",
+      "rationale": "People open and close the same thing from the same spot, often with a second click made without looking; a target that moves or shrinks between the two clicks makes them miss it, or press whatever has moved into its place.",
+      "scope": "Every control that shows and hides content in place: drop-downs and selects, expandable cards, rows and table rows, accordions and disclosure sections, Show more and Expand all. Not a control that opens a dialog or sheet over the page.",
+      "checks": [
+        {
+          "kind": "review",
+          "id": "action.toggle-stays-put"
+        }
+      ],
+      "plannedChecks": [
+        {
+          "kind": "audit",
+          "id": "toggle-stays-put"
+        }
+      ],
+      "severity": "warning",
+      "sources": [
+        {
+          "title": "NN/g: Accordions on Desktop: When and How to Use",
+          "url": "https://www.nngroup.com/articles/accordions-on-desktop/",
+          "licence": "nngroup-terms",
+          "wording": "paraphrased"
+        },
+        {
+          "title": "NN/g: Fitts's Law and Its Applications in UX",
+          "url": "https://www.nngroup.com/articles/fitts-law/",
+          "licence": "nngroup-terms",
+          "wording": "paraphrased"
+        }
+      ],
+      "priority": "P5",
+      "dependsOn": [
+        "layout.no-shift"
+      ],
+      "heuristics": [
+        "H4 Consistency and standards",
+        "H5 Error prevention"
+      ],
+      "status": "proposed"
+    },
+    {
       "id": "feedback.status-in-place",
       "title": "Show status where it belongs",
       "statement": "Show the status of something next to it, passively; interrupt with an alert only for critical, actionable information.",
