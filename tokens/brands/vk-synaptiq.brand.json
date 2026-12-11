@@ -153,6 +153,50 @@
         "favicon": {
           "$value": "../../brand/synaptiq/mark.svg",
           "$description": "The logomark, as the favicon."
+        },
+        "swatch-soil": {
+          "$value": "#312A29",
+          "$description": "Soil: an info pill's fill, white words (14.1:1). The same in both appearances (owner, 2026-12-11). The info pills' colours are these ten; none is red, which is kept for warnings, errors and destructive actions."
+        },
+        "swatch-navy": {
+          "$value": "#494F5B",
+          "$description": "Hale Navy: an info pill's fill, white words (8.2:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-iron": {
+          "$value": "#282828",
+          "$description": "Iron: an info pill's fill, white words (14.7:1); and the words on the Arctic, Sky and Mint pills. The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-shadow": {
+          "$value": "#181818",
+          "$description": "Shadow: an info pill's fill, white words (17.8:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-blackwood": {
+          "$value": "#121212",
+          "$description": "Blackwood: an info pill's fill, white words (18.7:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-agave": {
+          "$value": "#5C767A",
+          "$description": "Agave: an info pill's fill, white words (4.85:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-stone": {
+          "$value": "#7A736D",
+          "$description": "Stone deepened #7A736D (Stone itself carries no words): an info pill's fill, white words (4.67:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-arctic": {
+          "$value": "#A1B8CA",
+          "$description": "Arctic: an info pill's fill, Iron words (7.2:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-sky": {
+          "$value": "#B5DCEC",
+          "$description": "Sky: an info pill's fill, Iron words (10.1:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-mint": {
+          "$value": "#C6E1D9",
+          "$description": "Mint: an info pill's fill, Iron words (10.7:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-white": {
+          "$value": "#FFFFFF",
+          "$description": "White: the words on the Soil, Hale Navy, Iron, Shadow, Blackwood, Agave and Stone pills. The same in both appearances (owner, 2026-12-11)."
         }
       }
     },
@@ -305,6 +349,50 @@
         "favicon": {
           "$value": "../../brand/synaptiq/mark-on-dark.svg",
           "$description": "The logomark, as the favicon."
+        },
+        "swatch-soil": {
+          "$value": "#312A29",
+          "$description": "Soil: an info pill's fill, white words (14.1:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-navy": {
+          "$value": "#494F5B",
+          "$description": "Hale Navy: an info pill's fill, white words (8.2:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-iron": {
+          "$value": "#282828",
+          "$description": "Iron: an info pill's fill, white words (14.7:1); and the words on the Arctic, Sky and Mint pills. The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-shadow": {
+          "$value": "#181818",
+          "$description": "Shadow: an info pill's fill, white words (17.8:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-blackwood": {
+          "$value": "#121212",
+          "$description": "Blackwood: an info pill's fill, white words (18.7:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-agave": {
+          "$value": "#5C767A",
+          "$description": "Agave: an info pill's fill, white words (4.85:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-stone": {
+          "$value": "#7A736D",
+          "$description": "Stone deepened #7A736D (Stone itself carries no words): an info pill's fill, white words (4.67:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-arctic": {
+          "$value": "#A1B8CA",
+          "$description": "Arctic: an info pill's fill, Iron words (7.2:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-sky": {
+          "$value": "#B5DCEC",
+          "$description": "Sky: an info pill's fill, Iron words (10.1:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-mint": {
+          "$value": "#C6E1D9",
+          "$description": "Mint: an info pill's fill, Iron words (10.7:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-white": {
+          "$value": "#FFFFFF",
+          "$description": "White: the words on the Soil, Hale Navy, Iron, Shadow, Blackwood, Agave and Stone pills. The same in both appearances (owner, 2026-12-11)."
         }
       }
     }

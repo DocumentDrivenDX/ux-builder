@@ -1052,6 +1052,23 @@
       "import": "import { Icon } from \"@ux-builder/ui\";"
     },
     {
+      "name": "InfoPill",
+      "type": "component",
+      "purpose": "An info pill: a label in a brand colour, in the status pill's shape and spaced capitals but with no dot, its fill the colour itself in light and dark. It names a kind of thing (a type, a track, a team), never a status (use StatusPill) and never a warning (use Tag tone=\"caution\" or tone=\"negative\").",
+      "props": [
+        {
+          "name": "color",
+          "default": "\"navy\""
+        },
+        {
+          "name": "children",
+          "default": null
+        }
+      ],
+      "source": "src/widgets/InfoPill.jsx",
+      "import": "import { InfoPill } from \"@ux-builder/ui\";"
+    },
+    {
       "name": "JourneyProvider",
       "type": "component",
       "purpose": "Hands the app's own sink each journey event (journey-start, step, complete, abandon, error-shown, empty-result, no-results-search) for its own analytics: wrap the app, or the part a journey runs in. Without a sink it does nothing, and the SDK sends nothing anywhere.",
@@ -1995,6 +2012,12 @@
       "type": "constant",
       "purpose": "The shared names Icon accepts.",
       "source": "src/icons/Icon.jsx"
+    },
+    {
+      "name": "INFO_PILL_COLORS",
+      "type": "constant",
+      "purpose": "The colours an InfoPill takes, from the brand's swatches (brand.swatch-*).",
+      "source": "src/widgets/InfoPill.jsx"
     },
     {
       "name": "SOLID_TAG_TONES",
@@ -19108,6 +19131,94 @@
       "alias0": "--mark-mask"
     },
     {
+      "name": "--piq-brand-swatch-agave",
+      "path": "brand.swatch-agave",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Agave: the fill of `InfoPill color=\"agave\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-arctic",
+      "path": "brand.swatch-arctic",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Arctic: the fill of `InfoPill color=\"arctic\"`, the same in every appearance, with Iron words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-blackwood",
+      "path": "brand.swatch-blackwood",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Blackwood: the fill of `InfoPill color=\"blackwood\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-iron",
+      "path": "brand.swatch-iron",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Iron: the fill of `InfoPill color=\"iron\"`, the same in every appearance, with white words at 4.5:1 or more; also the words on the arctic, sky and mint pills (else `color.on-primary-fill`)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-mint",
+      "path": "brand.swatch-mint",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Mint: the fill of `InfoPill color=\"mint\"`, the same in every appearance, with Iron words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-navy",
+      "path": "brand.swatch-navy",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Hale Navy: the fill of `InfoPill color=\"navy\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-shadow",
+      "path": "brand.swatch-shadow",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Shadow: the fill of `InfoPill color=\"shadow\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-sky",
+      "path": "brand.swatch-sky",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Sky: the fill of `InfoPill color=\"sky\"`, the same in every appearance, with Iron words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-soil",
+      "path": "brand.swatch-soil",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Soil: the fill of `InfoPill color=\"soil\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-stone",
+      "path": "brand.swatch-stone",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Stone (deepened): the fill of `InfoPill color=\"stone\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-white",
+      "path": "brand.swatch-white",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* White: the words on the darker `InfoPill` fills",
+      "alias0": null
+    },
+    {
       "name": "--piq-button-font-size",
       "path": "button.font-size",
       "group": "button",
@@ -20442,6 +20553,14 @@
       "tier": "component",
       "purpose": "Gap between dot and label",
       "alias0": "--pill-gap"
+    },
+    {
+      "name": "--piq-pill-info-edge",
+      "path": "pill.info-edge",
+      "group": "pill",
+      "tier": "component",
+      "purpose": "*[Added 2026-12-11]* A 1px edge around the darkest `InfoPill` fills (soil, iron, shadow, blackwood), so they show on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only",
+      "alias0": null
     },
     {
       "name": "--piq-pill-letter-spacing",

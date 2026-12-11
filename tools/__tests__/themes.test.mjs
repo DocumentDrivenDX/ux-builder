@@ -11,6 +11,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ComposeError, anatomyOf, defaultAppearance, load, resolvedJson, themeAppearances, themeCss } from "../../packages/tokens/compose.mjs";
 import { ratio, solid } from "../contrast.mjs";
+import { isRed } from "../theme-rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const src = load(join(ROOT, "tokens"), join(ROOT, "brand"));
@@ -171,6 +172,41 @@ describe("theme CSS", () => {
       assert.deepEqual([g("color-destructive"), g("color-on-destructive")], ["#DB1F26", "#FFFFFF"], `${ap} Lava warning tag`);
       assert.ok(ratio("#282828", "#FAB219") >= 8 && ratio("#FFFFFF", "#DB1F26") >= 4.9);
     }
+  });
+
+  // owner, 2026-12-11: the info pill is a brand colour, the same in light and dark, with white or Iron words; no Lava,
+  // Jasper or Apricot Ink; in dark the darkest four take a 1px Arctic edge
+  test("vk-synaptiq: every info pill keeps 4.5:1, the same fill in both appearances, an Arctic edge on the darkest in dark", () => {
+    const FILLS = {
+      soil: ["#312A29", "#FFFFFF", 14.06], navy: ["#494F5B", "#FFFFFF", 8.23], iron: ["#282828", "#FFFFFF", 14.74],
+      shadow: ["#181818", "#FFFFFF", 17.76], blackwood: ["#121212", "#FFFFFF", 18.73], agave: ["#5C767A", "#FFFFFF", 4.85],
+      stone: ["#7A736D", "#FFFFFF", 4.67], arctic: ["#A1B8CA", "#282828", 7.18], sky: ["#B5DCEC", "#282828", 10.12],
+      mint: ["#C6E1D9", "#282828", 10.65],
+    };
+    const ui = readFileSync(join(ROOT, "packages/ui/src/widgets/InfoPill.jsx"), "utf8");
+    assert.deepEqual(JSON.parse(/INFO_PILL_COLORS = (\[[^\]]*\])/.exec(ui)[1]), Object.keys(FILLS));
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      for (const [c, [fill, words, r]] of Object.entries(FILLS)) {
+        assert.equal(t[`piq-brand-swatch-${c}`], fill, `${ap} ${c} fill`);
+        const on = t[`piq-brand-swatch-${words === "#FFFFFF" ? "white" : "iron"}`];
+        assert.equal(on, words, `${ap} ${c} words`);
+        assert.equal(Number(ratio(on, fill).toFixed(2)), r, `${ap} ${c}: ${ratio(on, fill).toFixed(2)}:1`);
+        assert.ok(ratio(on, fill) >= 4.5);
+        assert.ok(!isRed(fill), `${c} is red`);
+      }
+      const edge = t["piq-pill-info-edge"];
+      if (ap === "light") assert.equal(edge, "transparent", "no edge in light");
+      else {
+        assert.equal(edge, "#A1B8CA", "the dark edge is Arctic");
+        assert.equal(t["piq-color-highlight"], edge, "the dark edge is color.highlight");
+        for (const g of ["ground", "surface", "surface-sunken"]) assert.ok(ratio("#A1B8CA", solid(t[`piq-color-${g}`])) >= 4.5, `edge on ${g}`);
+      }
+    }
+    // only the darkest four take the edge, in ui.css
+    const css = readFileSync(join(ROOT, "packages/ui/src/ui.css"), "utf8");
+    const edged = /\.piq-info-pill:is\(([^)]*)\) \{\s*--_edge/.exec(css)[1].match(/--([a-z]+)/g).map((x) => x.slice(2));
+    assert.deepEqual(edged, ["soil", "iron", "shadow", "blackwood"]);
   });
 });
 

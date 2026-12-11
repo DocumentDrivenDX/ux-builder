@@ -126,6 +126,41 @@
 /* Closed is an outcome, not a status: a hollow dot says "finished". */
 .piq-pill--closed::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 
+/* ---------------------------------------------------------------- info pill */
+
+/* An info pill: the status pill's shape and spaced capitals, with no dot, filled with a brand colour that is the
+   same in light and dark. It labels a kind of thing, never a status and never a warning (no red). The fill comes
+   from the brand's swatch (brand.swatch-*); a brand that sets none gets the accent, with its own words, for the dark
+   fills, and the primary fill, with its words, for the light ones, so every theme keeps 4.5:1. In dark the
+   darkest fills take a 1px edge (pill.info-edge) so they show on a dark ground; the edge is drawn inside the pill,
+   so it never changes its size. */
+.piq-info-pill {
+  background: var(--_fill);
+  color: var(--_on);
+  box-shadow: inset 0 0 0 1px var(--_edge, transparent);
+}
+.piq-info-pill::before { content: none; }
+.piq-info-pill--soil { --_fill: var(--piq-brand-swatch-soil, var(--piq-color-accent)); }
+.piq-info-pill--navy { --_fill: var(--piq-brand-swatch-navy, var(--piq-color-accent)); }
+.piq-info-pill--iron { --_fill: var(--piq-brand-swatch-iron, var(--piq-color-accent)); }
+.piq-info-pill--shadow { --_fill: var(--piq-brand-swatch-shadow, var(--piq-color-accent)); }
+.piq-info-pill--blackwood { --_fill: var(--piq-brand-swatch-blackwood, var(--piq-color-accent)); }
+.piq-info-pill--agave { --_fill: var(--piq-brand-swatch-agave, var(--piq-color-accent)); }
+.piq-info-pill--stone { --_fill: var(--piq-brand-swatch-stone, var(--piq-color-accent)); }
+.piq-info-pill--arctic { --_fill: var(--piq-brand-swatch-arctic, var(--piq-color-primary-fill)); }
+.piq-info-pill--sky { --_fill: var(--piq-brand-swatch-sky, var(--piq-color-primary-fill)); }
+.piq-info-pill--mint { --_fill: var(--piq-brand-swatch-mint, var(--piq-color-primary-fill)); }
+.piq-info-pill:is(.piq-info-pill--soil, .piq-info-pill--navy, .piq-info-pill--iron, .piq-info-pill--shadow,
+  .piq-info-pill--blackwood, .piq-info-pill--agave, .piq-info-pill--stone) {
+  --_on: var(--piq-brand-swatch-white, var(--piq-color-on-accent));
+}
+.piq-info-pill:is(.piq-info-pill--arctic, .piq-info-pill--sky, .piq-info-pill--mint) {
+  --_on: var(--piq-brand-swatch-iron, var(--piq-color-on-primary-fill));
+}
+.piq-info-pill:is(.piq-info-pill--soil, .piq-info-pill--iron, .piq-info-pill--shadow, .piq-info-pill--blackwood) {
+  --_edge: var(--piq-pill-info-edge, transparent);
+}
+
 /* --------------------------------------------------------------------- tag */
 
 /* A tag is a LABEL, never a target: a status, a category or a brand colour, always in words. Its words sit on a tint

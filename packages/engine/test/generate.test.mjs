@@ -137,7 +137,9 @@ describe("US-008 fitting", () => {
       assert.deepEqual(failing.map((x) => `${x.ds} ${x.label} ${x.ratio.toFixed(2)}`), [], `${f} ${o.label} ${ap}`);
       checked += s.length;
     }
-    assert.ok(checked > logos.length * MIN_OPTIONS * 2 * DS.length * (PAIRS.length - 10));
+    // The info pill's pairings measure only a brand that sets the optional swatches, which a generated brand does not.
+    const swatches = PAIRS.filter(([fg]) => /^piq-(brand-swatch-|pill-info-edge)/.test(fg)).length;
+    assert.ok(checked > logos.length * MIN_OPTIONS * 2 * DS.length * (PAIRS.length - swatches - 10));
   });
 
   // @covers US-008-AC2

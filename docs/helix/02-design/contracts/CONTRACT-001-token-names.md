@@ -187,7 +187,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--btn-hover-mix` | `state-layer.hover` | `--piq-state-layer-hover` | M3, Fluent, Carbon | Hover state layer: share of the label colour mixed over the container |
 | `--btn-press-mix` | `state-layer.press` | `--piq-state-layer-press` | M3, Fluent, Carbon | Pressed state layer |
 
-#### Components (143)
+#### Components (144)
 
 #### `button` (16)
 
@@ -210,7 +210,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--btn-secondary-border` | `button.secondary-border` | `--piq-button-secondary-border` | M3, Fluent, Carbon | Secondary button border |
 | `--btn-text-fg` | `button.ghost-fg` | `--piq-button-ghost-fg` | M3, Fluent, Carbon | Ghost (text) button label; the React variant is "text" |
 
-#### `pill` (10)
+#### `pill` (11)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -224,6 +224,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--pill-size` | `pill.font-size` | `--piq-pill-font-size` | all | Label size |
 | `--pill-transform` | `pill.text-transform` | `--piq-pill-text-transform` | all | Label case |
 | `--pill-tracking` | `pill.letter-spacing` | `--piq-pill-letter-spacing` | all | Label letter spacing |
+| — | `pill.info-edge` | `--piq-pill-info-edge` | optional; else none in `ui.css` | *[Added 2026-12-11]* A 1px edge around the darkest `InfoPill` fills (soil, iron, shadow, blackwood), so they show on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only |
 
 #### `badge` (4)
 
@@ -406,7 +407,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--table-head-border` | `table.header-border` | `--piq-table-header-border` | M3, Fluent, Carbon | Rule under the header |
 | `--table-row-hover` | `table.row-hover-bg` | `--piq-table-row-hover-bg` | M3, Fluent, Carbon | Row fill on hover |
 
-#### Brand (11) — harness only
+#### Brand (22) — harness only
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -421,6 +422,17 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--mark-bg` | `brand.mark-bg` | `--piq-brand-mark-bg` | Praxis family | Mark background |
 | `--mark-mask` | `brand.mark-mask` | `--piq-brand-mark-mask` | Praxis family | Mark mask |
 | `--favicon` | `brand.favicon` | `--piq-brand-favicon` | Praxis family | Favicon artwork |
+| — | `brand.swatch-soil` | `--piq-brand-swatch-soil` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Soil: the fill of `InfoPill color="soil"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-navy` | `--piq-brand-swatch-navy` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Hale Navy: the fill of `InfoPill color="navy"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-iron` | `--piq-brand-swatch-iron` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Iron: the fill of `InfoPill color="iron"`, the same in every appearance, with white words at 4.5:1 or more; also the words on the arctic, sky and mint pills (else `color.on-primary-fill`) |
+| — | `brand.swatch-shadow` | `--piq-brand-swatch-shadow` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Shadow: the fill of `InfoPill color="shadow"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-blackwood` | `--piq-brand-swatch-blackwood` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Blackwood: the fill of `InfoPill color="blackwood"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-agave` | `--piq-brand-swatch-agave` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Agave: the fill of `InfoPill color="agave"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-stone` | `--piq-brand-swatch-stone` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Stone (deepened): the fill of `InfoPill color="stone"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-arctic` | `--piq-brand-swatch-arctic` | optional (vk-synaptiq); else `color.primary-fill` in `ui.css` | *[Added 2026-12-11]* Arctic: the fill of `InfoPill color="arctic"`, the same in every appearance, with Iron words at 4.5:1 or more |
+| — | `brand.swatch-sky` | `--piq-brand-swatch-sky` | optional (vk-synaptiq); else `color.primary-fill` in `ui.css` | *[Added 2026-12-11]* Sky: the fill of `InfoPill color="sky"`, the same in every appearance, with Iron words at 4.5:1 or more |
+| — | `brand.swatch-mint` | `--piq-brand-swatch-mint` | optional (vk-synaptiq); else `color.primary-fill` in `ui.css` | *[Added 2026-12-11]* Mint: the fill of `InfoPill color="mint"`, the same in every appearance, with Iron words at 4.5:1 or more |
+| — | `brand.swatch-white` | `--piq-brand-swatch-white` | optional (vk-synaptiq); else `color.on-accent` in `ui.css` | *[Added 2026-12-11]* White: the words on the darker `InfoPill` fills |
 
 #### Tokens added after acceptance
 
