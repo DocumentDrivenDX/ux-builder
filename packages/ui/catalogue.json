@@ -21100,6 +21100,22 @@
       "alias0": null
     },
     {
+      "name": "--piq-tag-amber-fg",
+      "path": "tag.amber-fg",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The caution and amber tags' words, for a fill that needs its own",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-amber-tint",
+      "path": "tag.amber-tint",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The caution and amber tags' share of the caution colour in their fill (100% fills them with it)",
+      "alias0": null
+    },
+    {
       "name": "--piq-tag-category-ink",
       "path": "tag.category-ink",
       "group": "tag",

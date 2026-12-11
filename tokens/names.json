@@ -65,6 +65,14 @@
       "tier": "component",
       "css0": null
     },
+    "tag.amber-tint": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.amber-fg": {
+      "tier": "component",
+      "css0": null
+    },
     "border.default": {
       "tier": "role",
       "css0": "border"

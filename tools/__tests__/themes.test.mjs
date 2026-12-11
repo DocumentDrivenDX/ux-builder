@@ -150,8 +150,14 @@ describe("theme CSS", () => {
         stone: [g("color-stance-watch")],
         navy: [g("state-evaluation"), , , g("color-on-accent")],
       };
+      // the caution and amber tags in dark: Amber itself with Iron words, not a brown tint (owner, 2026-12-10)
+      const amberTint = t["piq-tag-amber-tint"] ? parseFloat(t["piq-tag-amber-tint"]) : pct("tint");
+      assert.equal(amberTint, ap === "dark" ? 100 : 22, `${ap} amber tint`);
+      if (ap === "dark") assert.equal(g("tag-amber-fg"), "#282828", "Iron words on Amber in dark");
       for (const [tone, [hue, ink = hue, share = pct("ink"), on]] of Object.entries(tones)) {
-        const words = mix(ink, share, strong), fill = mix(hue, pct("tint"), g("color-surface"));
+        const amber = tone === "caution" || tone === "amber";
+        const fill = mix(hue, amber ? amberTint : pct("tint"), g("color-surface"));
+        const words = amber && t["piq-tag-amber-fg"] ? g("tag-amber-fg") : mix(ink, share, strong);
         assert.ok(ratio(words, fill) >= 4.5, `${ap} ${tone}: ${words} on ${fill} is ${ratio(words, fill).toFixed(2)}:1`);
         if (on) assert.ok(ratio(on, hue) >= 4.5, `${ap} solid ${tone}: ${on} on ${hue} is ${ratio(on, hue).toFixed(2)}:1`);
       }

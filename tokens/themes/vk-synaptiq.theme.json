@@ -366,6 +366,14 @@
         "positive": {
           "$value": "{color.series-3}",
           "$description": "Mint: the brand's C6E0D8 has no role token, so positive tags are the theme's teal-green (series 3), as in Atlas."
+        },
+        "amber-tint": {
+          "$value": "22%",
+          "$description": "Light: the caution and amber tags are a 22% tint of Amber, as every tag; dark fills them with Amber itself."
+        },
+        "amber-fg": {
+          "$value": "{color.text-strong}",
+          "$description": "Iron words on the Amber tint in light (12.9:1); Iron on Amber in dark."
         }
       },
       "field": {
@@ -802,6 +810,16 @@
           "fg": {
             "$value": "{color.ground}",
             "$description": "Blackwood #121212 on white in dark."
+          }
+        },
+        "tag": {
+          "amber-tint": {
+            "$value": "100%",
+            "$description": "In dark the caution and amber tags are Amber #FAB219 itself, edge and all: a 22% tint over Iron reads brown (owner, 2026-12-10). Light keeps the tint."
+          },
+          "amber-fg": {
+            "$value": "{color.on-primary-fill}",
+            "$description": "Iron #282828 on Amber, 9.1:1."
           }
         }
       }
