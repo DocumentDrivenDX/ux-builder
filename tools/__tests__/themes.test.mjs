@@ -150,10 +150,13 @@ describe("theme CSS", () => {
         stone: [g("color-stance-watch")],
         navy: [g("state-evaluation"), , , g("color-on-accent")],
       };
-      // the caution and amber tags in dark: Amber itself with Iron words, not a brown tint (owner, 2026-12-10)
+      // the caution and amber tags: a 22% tint with Iron words in light; in dark a 10% tint inside a full Amber edge,
+      // with Amber words, so they blend in and stay yellow (owner, 2026-12-10)
       const amberTint = t["piq-tag-amber-tint"] ? parseFloat(t["piq-tag-amber-tint"]) : pct("tint");
-      assert.equal(amberTint, ap === "dark" ? 100 : 22, `${ap} amber tint`);
-      if (ap === "dark") assert.equal(g("tag-amber-fg"), "#282828", "Iron words on Amber in dark");
+      assert.equal(amberTint, ap === "dark" ? 10 : 22, `${ap} amber tint`);
+      assert.equal(parseFloat(t["piq-tag-amber-edge"]), ap === "dark" ? 100 : 70, `${ap} amber edge`);
+      assert.equal(g("tag-amber-fg"), ap === "dark" ? "#FAB219" : "#282828", `${ap} amber words`);
+      if (ap === "dark") assert.equal(mix("#FAB219", 10, g("color-surface")), "#3D3627", "the dark Amber tint");
       for (const [tone, [hue, ink = hue, share = pct("ink"), on]] of Object.entries(tones)) {
         const amber = tone === "caution" || tone === "amber";
         const fill = mix(hue, amber ? amberTint : pct("tint"), g("color-surface"));

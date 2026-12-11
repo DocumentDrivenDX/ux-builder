@@ -187,7 +187,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--btn-hover-mix` | `state-layer.hover` | `--piq-state-layer-hover` | M3, Fluent, Carbon | Hover state layer: share of the label colour mixed over the container |
 | `--btn-press-mix` | `state-layer.press` | `--piq-state-layer-press` | M3, Fluent, Carbon | Pressed state layer |
 
-#### Components (142)
+#### Components (143)
 
 #### `button` (16)
 
@@ -234,7 +234,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--badge-radius` | `badge.radius` | `--piq-badge-radius` | all | Corner radius |
 | `--badge-size` | `badge.font-size` | `--piq-badge-font-size` | all | Count size |
 
-#### `tag` (14)
+#### `tag` (15)
 
 *[Added 2026-12-10]* `Tag` in `@ux-builder/ui`: a label for a status, a category or a brand colour, its words on a tint of its tone inside a thin edge of it, or on the tone itself (`solid`). Every one is optional; a theme that sets none gets the `ui.css` fallbacks. Tones: `neutral`, `positive`, `caution` (words in `color.status-caution-ink`), `negative`, `info`, `category-1` to `category-6` (series 7, 5, 1, 2 and two 50/50 mixes: 7 with 1, 5 with 2), and the brand tones `amber` (`color.status-caution`), `sky` (`color.primary-fill`), `arctic` (`color.highlight`), each written in `color.text-strong`, `agave` (`color.sequential`), `stone` (`color.stance-watch`) and `navy` (`state.evaluation`).
 
@@ -253,6 +253,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | — | `tag.category-ink` | `--piq-tag-category-ink` | optional; else 60% in `ui.css` | The same for the category tones |
 | — | `tag.positive` | `--piq-tag-positive` | optional; else `color.status-positive` in `ui.css` | The positive tone's hue |
 | — | `tag.amber-tint` | `--piq-tag-amber-tint` | optional; else `tag.tint` in `ui.css` | The caution and amber tags' share of the caution colour in their fill (100% fills them with it) |
+| — | `tag.amber-edge` | `--piq-tag-amber-edge` | optional; else `tag.edge` in `ui.css` | The caution and amber tags' share of the caution colour in their edge |
 | — | `tag.amber-fg` | `--piq-tag-amber-fg` | optional; else the tone's own words in `ui.css` | The caution and amber tags' words, for a fill that needs its own |
 
 #### `field` (20)

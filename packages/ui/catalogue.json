@@ -21100,6 +21100,14 @@
       "alias0": null
     },
     {
+      "name": "--piq-tag-amber-edge",
+      "path": "tag.amber-edge",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The caution and amber tags' share of the caution colour in their edge",
+      "alias0": null
+    },
+    {
       "name": "--piq-tag-amber-fg",
       "path": "tag.amber-fg",
       "group": "tag",

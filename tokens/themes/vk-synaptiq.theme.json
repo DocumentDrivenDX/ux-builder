@@ -369,11 +369,15 @@
         },
         "amber-tint": {
           "$value": "22%",
-          "$description": "Light: the caution and amber tags are a 22% tint of Amber, as every tag; dark fills them with Amber itself."
+          "$description": "Light: the caution and amber tags are a 22% tint of Amber, as every tag; dark a 10% tint inside a full Amber edge."
+        },
+        "amber-edge": {
+          "$value": "70%",
+          "$description": "Light: the usual edge; dark a full Amber edge."
         },
         "amber-fg": {
           "$value": "{color.text-strong}",
-          "$description": "Iron words on the Amber tint in light (12.9:1); Iron on Amber in dark."
+          "$description": "Iron words on the Amber tint in light (12.9:1); Amber words in dark."
         }
       },
       "field": {
@@ -814,12 +818,16 @@
         },
         "tag": {
           "amber-tint": {
+            "$value": "10%",
+            "$description": "In dark the caution and amber tags blend in while staying yellow: Amber at 10% over the Iron surface (#3D3627), not the brown 22% tint nor a solid fill (owner, 2026-12-10)."
+          },
+          "amber-edge": {
             "$value": "100%",
-            "$description": "In dark the caution and amber tags are Amber #FAB219 itself, edge and all: a 22% tint over Iron reads brown (owner, 2026-12-10). Light keeps the tint."
+            "$description": "A full Amber edge in dark."
           },
           "amber-fg": {
-            "$value": "{color.on-primary-fill}",
-            "$description": "Iron #282828 on Amber, 9.1:1."
+            "$value": "{color.status-caution}",
+            "$description": "Amber #FAB219 words on the 10% tint, 6.5:1."
           }
         }
       }
