@@ -1,7 +1,7 @@
 {
   "@ux-builder/design": "1.1.8",
-  "@ux-builder/ui": "0.23.0",
+  "@ux-builder/ui": "0.23.1",
   "@ux-builder/audit": "0.9.7",
   "@ux-builder/trace": "0.3.0",
-  "@ux-builder/tokens": "2.6.0"
+  "@ux-builder/tokens": "2.6.1"
 }

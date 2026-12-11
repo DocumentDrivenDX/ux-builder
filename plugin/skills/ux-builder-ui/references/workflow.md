@@ -107,7 +107,7 @@ Nothing in the trace is sent anywhere; the app's owner shares episodes by choice
 <!-- catalogue:start -->
 ## Reference (generated from the SDK; do not edit by hand)
 
-@ux-builder/ui 0.23.0, @ux-builder/tokens 2.6.0. The full catalogue, with every token and prop, is `@ux-builder/ui/catalogue.json`.
+@ux-builder/ui 0.23.1, @ux-builder/tokens 2.6.1. The full catalogue, with every token and prop, is `@ux-builder/ui/catalogue.json`.
 
 ### Components
 
