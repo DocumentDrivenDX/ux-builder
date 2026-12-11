@@ -2,6 +2,7 @@ import { Button } from "./Button.jsx";
 import { Card } from "./Card.jsx";
 import { Notice } from "./Notice.jsx";
 import { StatusPill, STATES } from "./StatusPill.jsx";
+import { Tag, TAG_TONES } from "./Tag.jsx";
 import { Toast, ToastProvider, useToast } from "./Toast.jsx";
 
 export default { title: "UI Components/Feedback", tags: ["autodocs"] };
@@ -19,6 +20,17 @@ export const Notices = {
 
 export const StatusPills = {
   render: () => <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{Object.keys(STATES).map((s) => <StatusPill key={s} state={s} />)}</div>,
+};
+
+export const Tags = {
+  render: () => (
+    <div style={{ display: "grid", gap: 8 }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{TAG_TONES.map((t) => <Tag key={t} tone={t}>{t.replace("-", " ")}</Tag>)}</div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <Tag tone="negative" solid>Overdue</Tag><Tag tone="info" solid>In progress</Tag><Tag tone="caution" solid>Needs a look</Tag>
+      </div>
+    </div>
+  ),
 };
 
 export const CardWithActions = {

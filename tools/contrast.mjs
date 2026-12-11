@@ -103,28 +103,32 @@ export const pairId = (theme, appearance, fg, bg) => `${theme}.${appearance}: --
    text at 4.5:1 (1.4.3), graphics, which series marks and edges are, at
    3:1 (1.4.11). A status colour is checked as text on the ground and a
    card, since a metric prints its change in it; on its own subtle fill it
-   is a mark (an icon, a dot), and the chip's label is color.text. Edges and series are also checked across the deepest
+   is a mark (an icon, a dot), and the chip's label is color.text. Caution is checked in its ink. Edges and series are also checked across the deepest
    region tint, which they cross inside a group. Unlike PAIRS, a pairing
    here that cannot be measured is a failure: every diagram colour is a hex
    or a two-hex mix. */
 export const GRAPHIC = 3;
 const c = (n) => `piq-color-${n}`;
 const STATUS = ["positive", "caution", "negative", "info"];
+/* The colour a status is written in: its own, except caution, which a brand whose caution colour is a pale fill
+   (vk-synaptiq's Amber, 2026-12-10) writes in color.status-caution-ink; derived, it is the caution colour itself. */
+const ink = (s) => c(s === "caution" ? "status-caution-ink" : `status-${s}`);
 export const SERIES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => c(`series-${i}`));
 export const REGIONS = [1, 2, 3].map((i) => c(`diagram-region-${i}`));
 const ON = [[c("ground"), "the ground"], [c("surface"), "a card"], [c("diagram-region-3"), "the deepest region"]];
-/* Every FEAT-017 role, as CONTRACT-001 names them: the 28 every built theme sets. */
+/* Every FEAT-017 role, as CONTRACT-001 names them: the 29 every built theme sets (the caution ink, 2026-12-10, is
+   derived from the caution colour when a brand sets none). */
 export const DIAGRAM_ROLES = [
-  ...STATUS.flatMap((s) => [c(`status-${s}`), c(`status-${s}-subtle`)]), ...SERIES, ...REGIONS,
+  ...STATUS.flatMap((s) => [c(`status-${s}`), c(`status-${s}-subtle`)]), c("status-caution-ink"), ...SERIES, ...REGIONS,
   c("diagram-edge"), c("diagram-edge-strong"), c("diagram-edge-muted"),
   ...["placeholder", "decided", "unknown"].map((s) => c(`lifecycle-${s}`)),
   "piq-size-diagram-stroke", "piq-size-diagram-stroke-strong", "piq-radius-diagram-node",
 ];
 export const DIAGRAM_PAIRS = [
   ...STATUS.flatMap((s) => [
-    [c(`status-${s}`), c("ground"), `${s} as text`, FLOOR],
-    [c(`status-${s}`), c("surface"), `${s} as text on a card`, FLOOR],
-    [c(`status-${s}`), c(`status-${s}-subtle`), `${s} mark on its fill`, GRAPHIC],
+    [ink(s), c("ground"), `${s} as text`, FLOOR],
+    [ink(s), c("surface"), `${s} as text on a card`, FLOOR],
+    [ink(s), c(`status-${s}-subtle`), `${s} mark on its fill`, GRAPHIC],
     [c("text"), c(`status-${s}-subtle`), `text on the ${s} fill`, FLOOR],
   ]),
   ...REGIONS.map((r, i) => [c("text"), r, `text in region ${i + 1}`, FLOOR]),

@@ -17,6 +17,54 @@
       "tier": "component",
       "css0": "badge-radius"
     },
+    "tag.radius": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.padding-x": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.font-size": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.font-weight": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.line-height": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.letter-spacing": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.text-transform": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.tint": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.edge": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.ink": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.category-ink": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.positive": {
+      "tier": "component",
+      "css0": null
+    },
     "border.default": {
       "tier": "role",
       "css0": "border"
@@ -282,6 +330,10 @@
       "css0": null
     },
     "color.stance-avoid": {
+      "tier": "role",
+      "css0": null
+    },
+    "color.status-caution-ink": {
       "tier": "role",
       "css0": null
     },

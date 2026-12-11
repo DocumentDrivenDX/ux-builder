@@ -82,6 +82,10 @@ for (const file of examples) {
 }
 
 const roleRefs = new Set(["font.display", "font.heading", "font.body", "font.mono"]);
+// The diagram colours every theme gets from tokens/dataviz.json (CONTRACT-002 Composition step 4): an anatomy MAY use
+// them, as vk-synaptiq's tags take series 3 (2026-12-10).
+const viz = read(join(ROOT, "tokens", "dataviz.json"));
+for (const g of [...Object.values(viz.appearances), viz.derived]) for (const k of Object.keys(g.color ?? {})) roleRefs.add(`color.${k}`);
 for (const b of brands) for (const a of Object.values(b.appearances)) {
   for (const k of Object.keys(a.color)) roleRefs.add(`color.${k}`);
   for (const k of Object.keys(a.state)) roleRefs.add(`state.${k}`);

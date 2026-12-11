@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/theme.schema.json",
-  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, Jasper links and 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library.",
+  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library. One red only (owner, 2026-12-10): Lava, for warnings, errors and destructive actions; links, labels and selection are Arctic.",
   "name": "vk-synaptiq",
   "title": "vk-Synaptiq",
   "brand": "vk-synaptiq",
@@ -258,18 +258,18 @@
         },
         "secondary-bg": {
           "$value": "{color.surface}",
-          "$description": "The site's white button with a Jasper label."
+          "$description": "A white button with a deepened-Arctic label (color.accent)."
         },
         "secondary-fg": {
           "$value": "{color.accent}"
         },
         "secondary-border": {
           "$value": "1px solid {color.highlight}",
-          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the Jasper label names the button."
+          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the deepened-Arctic label names the button."
         },
         "ghost-fg": {
           "$value": "{color.accent}",
-          "$description": "Links are Jasper on the site."
+          "$description": "Text buttons read as links: the deepened-Arctic accent (Sky in dark)."
         }
       },
       "pill": {
@@ -319,6 +319,53 @@
         "font-size": {
           "$value": "0.7734rem",
           "$description": "Atlas: 0.6875rem at Atlas's former 18px root, kept at the 16px root (12.375px)."
+        }
+      },
+      "tag": {
+        "radius": {
+          "$value": "{radius.control}",
+          "$description": "The control corner (8px), as Atlas's tags (owner, 2026-12-03)."
+        },
+        "padding-x": {
+          "$value": "{space.2}"
+        },
+        "font-size": {
+          "$value": "0.75rem",
+          "$description": "12px: Atlas drew its tags at the label size × 0.82 (11.5px); 12px is the smallest size people read (theme.small-text-floor)."
+        },
+        "font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "line-height": {
+          "$value": "1.4rem",
+          "$description": "The label size × 1.6, so a tag keeps Atlas's height."
+        },
+        "letter-spacing": {
+          "$value": "0.08em",
+          "$description": "Spaced capitals, as the design system's captions."
+        },
+        "text-transform": {
+          "$value": "uppercase"
+        },
+        "tint": {
+          "$value": "22%",
+          "$description": "The tone's share of the tag's fill over the surface (Atlas, 2026-12-03)."
+        },
+        "edge": {
+          "$value": "70%",
+          "$description": "The tone's share of the 1px edge."
+        },
+        "ink": {
+          "$value": "60%",
+          "$description": "The tone's share of the words, deepened toward text-strong (lightened in dark): 60%, not Atlas's 75%, so every tone keeps 4.5:1 on its tint in both appearances (positive, agave and stone fell short at 75%)."
+        },
+        "category-ink": {
+          "$value": "60%",
+          "$description": "Categories' words deeper (lighter in dark) than a status tag's, so each keeps 4.5:1 on its tint."
+        },
+        "positive": {
+          "$value": "{color.series-3}",
+          "$description": "Mint: the brand's C6E0D8 has no role token, so positive tags are the theme's teal-green (series 3), as in Atlas."
         }
       },
       "field": {

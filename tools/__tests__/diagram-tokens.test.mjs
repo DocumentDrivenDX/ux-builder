@@ -38,10 +38,10 @@ const hue = (h) => {
 const apart = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 describe("US-112 diagram tokens", () => {
-  test("names.json has the 28 roles of CONTRACT-001", () => assert.equal(NAMES.length, 28));
+  test("names.json has the 29 roles of CONTRACT-001", () => assert.equal(NAMES.length, 29));
 
   // @covers US-112-AC1
-  test("AC1: every theme and preview pair sets all 28 in every appearance, and every theme's CSS declares them", () => {
+  test("AC1: every theme and preview pair sets all 29 in every appearance, and every theme's CSS declares them", () => {
     const all = everything();
     // Every theme in each of its appearances, and every brand × design-system preview pair.
     const expected = [...src.themes.values()].reduce((n, t) => n + themeAppearances(src, t).length, 0) + combinations(src).length;
@@ -119,7 +119,7 @@ describe("US-112 diagram tokens", () => {
     assert.match(r.stdout, /NEW\s+missing\s+gap\.carbon\.light: --piq-color-series-5 missing/);
     assert.match(r.stdout, /NEW\s+missing\s+gap\.carbon\.light: --piq-radius-diagram-node missing/);
     assert.doesNotMatch(r.stdout, /old\.light/);
-    assert.equal(DIAGRAM_ROLES.length, 28);
+    assert.equal(DIAGRAM_ROLES.length, 29);
     assert.deepEqual([...DIAGRAM_ROLES].sort(), [...NAMES].sort(), "the gate's list is CONTRACT-001's");
   });
 

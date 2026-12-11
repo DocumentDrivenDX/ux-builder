@@ -1623,6 +1623,27 @@
       "import": "import { Tabs } from \"@ux-builder/ui\";"
     },
     {
+      "name": "Tag",
+      "type": "component",
+      "purpose": "A short label that sorts or flags a thing: its status, its category or a brand colour. It is a label, never a target, and it always says what it means in words, so colour is never the only signal.",
+      "props": [
+        {
+          "name": "tone",
+          "default": "\"neutral\""
+        },
+        {
+          "name": "solid",
+          "default": "false"
+        },
+        {
+          "name": "children",
+          "default": null
+        }
+      ],
+      "source": "src/widgets/Tag.jsx",
+      "import": "import { Tag } from \"@ux-builder/ui\";"
+    },
+    {
       "name": "TextArea",
       "type": "component",
       "purpose": "Several lines of typed input with its label, and an optional hint or error.",
@@ -1968,10 +1989,22 @@
       "source": "src/icons/Icon.jsx"
     },
     {
+      "name": "SOLID_TAG_TONES",
+      "type": "constant",
+      "purpose": "The tones that may be solid: the statuses that ask for attention and the brand tones whose fill carries words at 4.5:1. The others stay tinted, whatever solid says.",
+      "source": "src/widgets/Tag.jsx"
+    },
+    {
       "name": "STATES",
       "type": "constant",
       "purpose": "The states StatusPill takes, and the words it shows for each.",
       "source": "src/widgets/StatusPill.jsx"
+    },
+    {
+      "name": "TAG_TONES",
+      "type": "constant",
+      "purpose": "The tones a Tag takes: statuses, six categories (the theme's categorical series, none of them a status), and brand colours from the theme's own roles.",
+      "source": "src/widgets/Tag.jsx"
     }
   ],
   "patterns": [
@@ -19671,7 +19704,15 @@
       "path": "color.status-caution",
       "group": "color",
       "tier": "role",
-      "purpose": "Status, needs attention: near a threshold, partial. Clears 4.5:1 on the ground and a card, so it MAY be text",
+      "purpose": "Status, needs attention: near a threshold, partial. Clears 4.5:1 on the ground and a card, so it MAY be text, unless the brand sets `color.status-caution-ink`: then it is a fill and an icon's colour, and words that say caution use the ink",
+      "alias0": null
+    },
+    {
+      "name": "--piq-color-status-caution-ink",
+      "path": "color.status-caution-ink",
+      "group": "color",
+      "tier": "role",
+      "purpose": "Caution as words and thin marks, for a brand whose caution colour is a pale fill that cannot be text (vk-synaptiq's Amber, 2026-12-10). Clears 4.5:1 on the ground, a card and the caution fill",
       "alias0": null
     },
     {
@@ -19679,7 +19720,7 @@
       "path": "color.status-caution-subtle",
       "group": "color",
       "tier": "role",
-      "purpose": "Fill behind a caution value or chip; `color.text` clears 4.5:1 on it, and `status-caution` 3:1 as a mark",
+      "purpose": "Fill behind a caution value or chip; `color.text` clears 4.5:1 on it, and `status-caution-ink` 3:1 as a mark",
       "alias0": null
     },
     {
@@ -21008,6 +21049,102 @@
       "group": "tabs",
       "tier": "component",
       "purpose": "Corner radius of a tab",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-category-ink",
+      "path": "tag.category-ink",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The same for the category tones",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-edge",
+      "path": "tag.edge",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The tone's share of the 1px edge, over transparent",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-font-size",
+      "path": "tag.font-size",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Words size",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-font-weight",
+      "path": "tag.font-weight",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Words weight",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-ink",
+      "path": "tag.ink",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The tone's share of the words, mixed toward `color.text-strong`",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-letter-spacing",
+      "path": "tag.letter-spacing",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Words tracking",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-line-height",
+      "path": "tag.line-height",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Words line height (sets the tag's height)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-padding-x",
+      "path": "tag.padding-x",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Horizontal padding",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-positive",
+      "path": "tag.positive",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The positive tone's hue",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-radius",
+      "path": "tag.radius",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Corner radius",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-text-transform",
+      "path": "tag.text-transform",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "Words case (`uppercase` for capitals)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tag-tint",
+      "path": "tag.tint",
+      "group": "tag",
+      "tier": "component",
+      "purpose": "The tone's share of the fill, mixed over `color.surface` (a percentage)",
       "alias0": null
     },
     {

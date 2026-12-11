@@ -126,6 +126,56 @@
 /* Closed is an outcome, not a status: a hollow dot says "finished". */
 .piq-pill--closed::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 
+/* --------------------------------------------------------------------- tag */
+
+/* A tag is a LABEL, never a target: a status, a category or a brand colour, always in words. Its words sit on a tint
+   of the tone (tag.tint over the surface) inside a thin edge of it (tag.edge); they are the tone deepened toward
+   color.text-strong (tag.ink, categories tag.category-ink) so they keep 4.5:1. Pale tones (amber, sky, arctic) write
+   in color.text-strong; caution writes in color.status-caution-ink, for a brand whose caution colour is a pale fill.
+   Solid puts the words on the tone itself; only the statuses that ask for attention and the brand tones take it
+   (SOLID_TAG_TONES in Tag.jsx). */
+.piq-tag {
+  --_hue: var(--piq-color-text-muted);
+  --_ink: var(--_hue);
+  --_ink-mix: var(--piq-tag-ink, 75%);
+  --_on: var(--piq-color-on-accent);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--piq-tag-padding-x, var(--piq-space-2));
+  border: 1px solid color-mix(in srgb, var(--_hue) var(--piq-tag-edge, 70%), transparent);
+  border-radius: var(--piq-tag-radius, var(--piq-radius-control));
+  background: color-mix(in srgb, var(--_hue) var(--piq-tag-tint, 22%), var(--piq-color-surface));
+  color: color-mix(in srgb, var(--_ink) var(--_ink-mix), var(--piq-color-text-strong));
+  font-family: var(--piq-font-body);
+  font-size: var(--piq-tag-font-size, var(--piq-font-size-label));
+  font-weight: var(--piq-tag-font-weight, var(--piq-font-weight-strong));
+  line-height: var(--piq-tag-line-height, 1.6);
+  letter-spacing: var(--piq-tag-letter-spacing, normal);
+  text-transform: var(--piq-tag-text-transform, none);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.piq-tag--neutral { border-color: var(--piq-color-border); background: var(--piq-color-surface); color: var(--piq-color-text-muted); }
+.piq-tag--positive { --_hue: var(--piq-tag-positive, var(--piq-color-status-positive)); }
+.piq-tag--caution { --_hue: var(--piq-color-status-caution); --_ink: var(--piq-color-status-caution-ink, var(--piq-color-status-caution)); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--negative { --_hue: var(--piq-color-status-negative); }
+.piq-tag--info { --_hue: var(--piq-color-status-info); }
+.piq-tag--category-1 { --_hue: var(--piq-color-series-7); }
+.piq-tag--category-2 { --_hue: var(--piq-color-series-5); }
+.piq-tag--category-3 { --_hue: var(--piq-color-series-1); }
+.piq-tag--category-4 { --_hue: var(--piq-color-series-2); }
+.piq-tag--category-5 { --_hue: color-mix(in srgb, var(--piq-color-series-7) 50%, var(--piq-color-series-1)); }
+.piq-tag--category-6 { --_hue: color-mix(in srgb, var(--piq-color-series-5) 50%, var(--piq-color-series-2)); }
+.piq-tag:is(.piq-tag--category-1, .piq-tag--category-2, .piq-tag--category-3, .piq-tag--category-4, .piq-tag--category-5, .piq-tag--category-6) { --_ink-mix: var(--piq-tag-category-ink, 60%); }
+.piq-tag--amber { --_hue: var(--piq-color-status-caution); }
+.piq-tag--sky { --_hue: var(--piq-color-primary-fill); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--arctic { --_hue: var(--piq-color-highlight); }
+.piq-tag:is(.piq-tag--amber, .piq-tag--sky, .piq-tag--arctic) { --_ink: var(--piq-color-text-strong); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--agave { --_hue: var(--piq-color-sequential); }
+.piq-tag--stone { --_hue: var(--piq-color-stance-watch); }
+.piq-tag--navy { --_hue: var(--piq-state-evaluation); }
+.piq-tag--solid { border-color: var(--_hue); background: var(--_hue); color: var(--_on); }
+
 /* ------------------------------------------------------------------ fields */
 
 .piq-field { display: grid; gap: var(--piq-space-2); min-width: 0; }

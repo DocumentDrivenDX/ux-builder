@@ -128,7 +128,7 @@ export function checkAppearance(t) {
     ["accent", c("accent"), [c("ground"), c("surface")]],
     ["muted text", c("text-muted"), [c("ground"), c("surface")]],
     ["subtle text", c("text-subtle"), [c("ground"), c("surface")]],
-    ...["positive", "caution", "negative", "info"].map((s) => [`${s} status`, c(`status-${s}`), [c("ground"), c("surface")]]),
+    ...["positive", "caution", "negative", "info"].map((s) => [`${s} status`, c(s === "caution" && t[c("status-caution-ink")] && t[c("status-caution-ink")] !== t[c("status-caution")] ? "status-caution-ink" : `status-${s}`), [c("ground"), c("surface")]]),
     ["primary button label", c("surface"), [c("structure")]],
   ];
   for (const [role, fg, bgs] of margin) {

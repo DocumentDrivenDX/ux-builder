@@ -18,6 +18,7 @@ export { Pagination } from "./widgets/Pagination.jsx";
 export { ProgressBar, Skeleton, Spinner } from "./widgets/Loading.jsx";
 export { Sheet } from "./widgets/Sheet.jsx";
 export { STATES, StatusPill } from "./widgets/StatusPill.jsx";
+export { SOLID_TAG_TONES, TAG_TONES, Tag } from "./widgets/Tag.jsx";
 export { Tabs } from "./widgets/Tabs.jsx";
 export { Select, TextArea, TextField } from "./widgets/Field.jsx";
 export { Toast, ToastProvider, useToast } from "./widgets/Toast.jsx";

@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ComposeError, anatomyOf, defaultAppearance, load, resolvedJson, themeAppearances, themeCss } from "../../packages/tokens/compose.mjs";
+import { ratio, solid } from "../contrast.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const src = load(join(ROOT, "tokens"), join(ROOT, "brand"));
@@ -85,6 +86,54 @@ describe("theme CSS", () => {
     assert.match(css, /--piq-button-height-small: 32px;/);
     assert.match(css, /--piq-color-stance-watch: #7A736D;/);
     assert.match(css, /--piq-icon-set: synaptiq;/);
+  });
+
+  // owner, 2026-12-10: caution is Amber in both appearances, written in Iron in light; one red (Lava); no Jasper, and
+  // Apricot Ink only inside the official logo artwork
+  test("vk-synaptiq: Amber caution in both appearances, one red, no Jasper or Apricot Ink colour", () => {
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      assert.equal(t["piq-color-status-caution"], "#FAB219", `${ap} caution`);
+      assert.ok(ratio(solid(t["piq-color-status-caution-ink"]), solid(t["piq-color-ground"])) >= 4.5, `${ap} caution ink as words`);
+      assert.ok(ratio(solid(t["piq-color-text-strong"]), "#FAB219") >= 4.5 || ap === "dark", "Iron words on Amber");
+      for (const [k, v] of Object.entries(t)) assert.doesNotMatch(String(v), /#C4463F|#F7CFA5/i, `--${k} is Jasper or Apricot Ink`);
+    }
+    assert.equal(resolvedJson(src, "vk-synaptiq", "light")["piq-color-status-caution-ink"], "#282828");
+    for (const f of ["brands/vk-synaptiq.brand.json", "themes/vk-synaptiq.theme.json"]) {
+      assert.doesNotMatch(readFileSync(join(ROOT, "tokens", f), "utf8"), /jasper/i, `${f} names Jasper`);
+    }
+  });
+
+  test("vk-synaptiq: every tag tone's words keep 4.5:1 on its tint, and the solid tones on their fill", () => {
+    const mix = (a, p, b) => solid(`color-mix(in srgb, ${a} ${p}%, ${b})`);
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      const g = (n) => solid(t[`piq-${n}`]);
+      const pct = (n) => parseFloat(t[`piq-tag-${n}`]);
+      const strong = g("color-text-strong");
+      // [hue, the colour the words deepen from, the words' share, the colour on it when solid]
+      const tones = {
+        positive: [g("color-series-3")],
+        caution: [g("color-status-caution"), g("color-status-caution-ink"), , g("color-on-primary-fill")],
+        negative: [g("color-status-negative"), , , g("color-on-accent")],
+        info: [g("color-status-info"), , , g("color-on-accent")],
+        ...Object.fromEntries([[1, 7], [2, 5], [3, 1], [4, 2]].map(([i, s]) => [`category-${i}`, [g(`color-series-${s}`), , pct("category-ink")]])),
+        "category-5": [mix(g("color-series-7"), 50, g("color-series-1")), , pct("category-ink")],
+        "category-6": [mix(g("color-series-5"), 50, g("color-series-2")), , pct("category-ink")],
+        amber: [g("color-status-caution"), strong, , g("color-on-primary-fill")],
+        sky: [g("color-primary-fill"), strong, , g("color-on-primary-fill")],
+        arctic: [g("color-highlight"), strong, , g("color-on-primary-fill")],
+        agave: [g("color-sequential")],
+        stone: [g("color-stance-watch")],
+        navy: [g("state-evaluation"), , , g("color-on-accent")],
+      };
+      for (const [tone, [hue, ink = hue, share = pct("ink"), on]] of Object.entries(tones)) {
+        const words = mix(ink, share, strong), fill = mix(hue, pct("tint"), g("color-surface"));
+        assert.ok(ratio(words, fill) >= 4.5, `${ap} ${tone}: ${words} on ${fill} is ${ratio(words, fill).toFixed(2)}:1`);
+        if (on) assert.ok(ratio(on, hue) >= 4.5, `${ap} solid ${tone}: ${on} on ${hue} is ${ratio(on, hue).toFixed(2)}:1`);
+      }
+      assert.ok(ratio(g("color-text-muted"), g("color-surface")) >= 4.5, `${ap} neutral`);
+    }
   });
 });
 
