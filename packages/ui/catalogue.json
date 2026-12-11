@@ -19175,7 +19175,7 @@
       "path": "brand.swatch-orange",
       "group": "brand",
       "tier": "brand",
-      "purpose": "*[Added 2026-12-11]* Orange: the fill of `InfoPill color=\"orange\"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-4's hue (series 2) deepened to 89% over Iron",
+      "purpose": "*[Added 2026-12-11]* Orange: the fill of `InfoPill color=\"orange\"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-4's hue (series 2) moved toward Amber (40% #FAB219) and set 70% over Iron, so it reads apart from Lava",
       "alias0": null
     },
     {

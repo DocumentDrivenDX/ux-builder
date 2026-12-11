@@ -171,8 +171,8 @@
           "$description": "Pink: Tag category-2's hue (series 5, #C65C86) deepened to 88% over Iron, #B3567B: an info pill's fill, white words (4.63:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-orange": {
-          "$value": "#C55120",
-          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) deepened to 89% over Iron, #C55120: an info pill's fill, white words (4.59:1). The same in both appearances (owner, 2026-12-11)."
+          "$value": "#AD6220",
+          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) moved toward Amber (60% with 40% #FAB219), then 70% over Iron, #AD6220, so it reads apart from Lava: an info pill's fill, white words (4.62:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-agave": {
           "$value": "#5C767A",
@@ -367,8 +367,8 @@
           "$description": "Pink: Tag category-2's hue (series 5, #C65C86) deepened to 88% over Iron, #B3567B: an info pill's fill, white words (4.63:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-orange": {
-          "$value": "#C55120",
-          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) deepened to 89% over Iron, #C55120: an info pill's fill, white words (4.59:1). The same in both appearances (owner, 2026-12-11)."
+          "$value": "#AD6220",
+          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) moved toward Amber (60% with 40% #FAB219), then 70% over Iron, #AD6220, so it reads apart from Lava: an info pill's fill, white words (4.62:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-agave": {
           "$value": "#5C767A",

@@ -179,7 +179,7 @@ describe("theme CSS", () => {
   test("vk-synaptiq: every info pill keeps 4.5:1, the same fill in both appearances, an Arctic edge on Iron in dark", () => {
     const FILLS = {
       navy: ["#494F5B", "#FFFFFF", 8.23], iron: ["#282828", "#FFFFFF", 14.74], violet: ["#6250D6", "#FFFFFF", 5.77],
-      pink: ["#B3567B", "#FFFFFF", 4.63], orange: ["#C55120", "#FFFFFF", 4.59], agave: ["#5C767A", "#FFFFFF", 4.85],
+      pink: ["#B3567B", "#FFFFFF", 4.63], orange: ["#AD6220", "#FFFFFF", 4.62], agave: ["#5C767A", "#FFFFFF", 4.85],
       stone: ["#7A736D", "#FFFFFF", 4.67], arctic: ["#A1B8CA", "#282828", 7.18], sky: ["#B5DCEC", "#282828", 10.12],
       mint: ["#C6E1D9", "#282828", 10.65],
     };
@@ -188,12 +188,13 @@ describe("theme CSS", () => {
     const mix = (a, p, b) => solid(`color-mix(in srgb, ${a} ${p}%, ${b})`);
     for (const ap of ["light", "dark"]) {
       const t = resolvedJson(src, "vk-synaptiq", ap);
-      // violet, pink and orange are Tag category-1, -2 and -4's hues (series 7, 5 and 2), pink and orange deepened over Iron
+      // violet and pink are Tag category-1 and -2's hues (series 7 and 5), pink deepened over Iron; orange is category-4's
+      // (series 2) moved toward Amber, 40% of it, then 70% over Iron, so it reads apart from Lava
       // (the light series; the fills stay the same in dark)
       if (ap === "light") {
         assert.equal(FILLS.violet[0], t["piq-color-series-7"]);
         assert.equal(FILLS.pink[0], mix(t["piq-color-series-5"], 88, "#282828"), "pink");
-        assert.equal(FILLS.orange[0], mix(t["piq-color-series-2"], 89, "#282828"), "orange");
+        assert.equal(FILLS.orange[0], mix(mix(t["piq-color-series-2"], 60, "#FAB219"), 70, "#282828"), "orange");
       }
       for (const [c, [fill, words, r]] of Object.entries(FILLS)) {
         assert.equal(t[`piq-brand-swatch-${c}`], fill, `${ap} ${c} fill`);
