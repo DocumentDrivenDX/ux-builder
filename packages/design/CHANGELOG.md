@@ -1,5 +1,13 @@
 # @ux-builder/design
 
+## 1.1.7
+
+### Patch Changes
+
+- Updated dependencies [7c014b3]
+  - @ux-builder/ui@0.22.0
+  - @ux-builder/audit@0.9.6
+
 ## 1.1.6
 
 ### Patch Changes
