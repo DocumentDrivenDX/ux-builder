@@ -1,5 +1,15 @@
 # @ux-builder/create-app
 
+## 0.14.7
+
+### Patch Changes
+
+- Updated dependencies [c714078]
+  - @ux-builder/tokens@2.6.0
+  - @ux-builder/ui@0.23.0
+  - @ux-builder/audit@0.9.7
+  - @ux-builder/design@1.1.8
+
 ## 0.14.6
 
 ### Patch Changes
