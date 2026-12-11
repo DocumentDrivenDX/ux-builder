@@ -1,7 +1,9 @@
 /* A short label that sorts or flags a thing: its status, its category or a brand colour. It is a label, never a
    target, and it always says what it means in words, so colour is never the only signal. Its words sit on a tint of
-   its tone with a thin edge of it; solid puts them on the tone itself, for the one or two tags on a screen that ask
-   for attention (overdue, the step in progress). */
+   its tone with a thin edge of it, for every non-urgent state. solid puts them on the tone itself: tone="caution"
+   solid and tone="negative" solid are the two warning tags (the caution colour, and the destructive fill, never
+   lightened for dark), for warnings only; info, amber, sky, arctic and navy may be solid for the one tag on a screen
+   that marks where someone is (the step in progress). */
 
 /* The tones a Tag takes: statuses, six categories (the theme's categorical series, none of them a status), and
    brand colours from the theme's own roles. */

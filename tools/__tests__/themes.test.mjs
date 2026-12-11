@@ -138,7 +138,7 @@ describe("theme CSS", () => {
       const tones = {
         positive: [g("color-series-3")],
         caution: [g("color-status-caution"), g("color-status-caution-ink"), , g("color-on-primary-fill")],
-        negative: [g("color-status-negative"), , , g("color-on-accent")],
+        negative: [g("color-status-negative"), , , g("color-on-destructive"), g("color-destructive")],
         info: [g("color-status-info"), , , g("color-on-accent")],
         ...Object.fromEntries([[1, 7], [2, 5], [3, 1], [4, 2]].map(([i, s]) => [`category-${i}`, [g(`color-series-${s}`), , pct("category-ink")]])),
         "category-5": [mix(g("color-series-7"), 50, g("color-series-1")), , pct("category-ink")],
@@ -157,14 +157,19 @@ describe("theme CSS", () => {
       assert.equal(parseFloat(t["piq-tag-amber-edge"]), ap === "dark" ? 100 : 70, `${ap} amber edge`);
       assert.equal(g("tag-amber-fg"), ap === "dark" ? "#FAB219" : "#282828", `${ap} amber words`);
       if (ap === "dark") assert.equal(mix("#FAB219", 10, g("color-surface")), "#3D3627", "the dark Amber tint");
-      for (const [tone, [hue, ink = hue, share = pct("ink"), on]] of Object.entries(tones)) {
+      for (const [tone, [hue, ink = hue, share = pct("ink"), on, solidFill = hue]] of Object.entries(tones)) {
         const amber = tone === "caution" || tone === "amber";
         const fill = mix(hue, amber ? amberTint : pct("tint"), g("color-surface"));
         const words = amber && t["piq-tag-amber-fg"] ? g("tag-amber-fg") : mix(ink, share, strong);
         assert.ok(ratio(words, fill) >= 4.5, `${ap} ${tone}: ${words} on ${fill} is ${ratio(words, fill).toFixed(2)}:1`);
-        if (on) assert.ok(ratio(on, hue) >= 4.5, `${ap} solid ${tone}: ${on} on ${hue} is ${ratio(on, hue).toFixed(2)}:1`);
+        if (on) assert.ok(ratio(on, solidFill) >= 4.5, `${ap} solid ${tone}: ${on} on ${solidFill} is ${ratio(on, solidFill).toFixed(2)}:1`);
       }
       assert.ok(ratio(g("color-text-muted"), g("color-surface")) >= 4.5, `${ap} neutral`);
+      // the two warning tags, the same in both appearances (owner, 2026-12-10): solid caution is Amber with Iron
+      // words (8.0:1); solid negative is Lava, never lightened, with white words (4.96:1)
+      assert.deepEqual([g("color-status-caution"), g("color-on-primary-fill")], ["#FAB219", "#282828"], `${ap} yellow warning tag`);
+      assert.deepEqual([g("color-destructive"), g("color-on-destructive")], ["#DB1F26", "#FFFFFF"], `${ap} Lava warning tag`);
+      assert.ok(ratio("#282828", "#FAB219") >= 8 && ratio("#FFFFFF", "#DB1F26") >= 4.9);
     }
   });
 });

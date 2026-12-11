@@ -133,7 +133,7 @@
    color.text-strong (tag.ink, categories tag.category-ink) so they keep 4.5:1. Pale tones (amber, sky, arctic) write
    in color.text-strong; caution writes in color.status-caution-ink, for a brand whose caution colour is a pale fill.
    Solid puts the words on the tone itself; only the statuses that ask for attention and the brand tones take it
-   (SOLID_TAG_TONES in Tag.jsx). */
+   (SOLID_TAG_TONES in Tag.jsx). Solid caution and solid negative are the warning tags, for warnings only. */
 .piq-tag {
   --_hue: var(--piq-color-text-muted);
   --_ink: var(--_hue);
@@ -184,6 +184,9 @@
 .piq-tag--stone { --_hue: var(--piq-color-stance-watch); }
 .piq-tag--navy { --_hue: var(--piq-state-evaluation); }
 .piq-tag--solid { border-color: var(--_hue); background: var(--_hue); color: var(--_on); }
+/* The two warning tags: solid caution (the caution colour with color.on-primary-fill words) and solid negative, which
+   takes the destructive fill (never lightened for dark) with its own words. Non-urgent states use the tint. */
+.piq-tag--negative.piq-tag--solid { --_hue: var(--piq-color-destructive, var(--piq-color-status-negative)); --_on: var(--piq-color-on-destructive, var(--piq-color-on-accent)); }
 
 /* ------------------------------------------------------------------ fields */
 

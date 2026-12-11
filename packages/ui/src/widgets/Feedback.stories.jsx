@@ -26,9 +26,11 @@ export const Tags = {
   render: () => (
     <div style={{ display: "grid", gap: 8 }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{TAG_TONES.map((t) => <Tag key={t} tone={t}>{t.replace("-", " ")}</Tag>)}</div>
+      {/* the two warning tags, for warnings only; non-urgent states use the tint above */}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <Tag tone="negative" solid>Overdue</Tag><Tag tone="info" solid>In progress</Tag><Tag tone="caution" solid>Needs a look</Tag>
+        <Tag tone="caution" solid>Due tomorrow</Tag><Tag tone="negative" solid>Overdue</Tag>
       </div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Tag tone="info" solid>In progress</Tag></div>
     </div>
   ),
 };

@@ -4,7 +4,9 @@
 ---
 
 `Tag` in `@ux-builder/ui`: a label for a status, a category or a brand colour, its words on a tint of its tone inside a
-thin edge of it, or on the tone itself (`solid`, for the statuses that ask for attention and the brand tones). Tones:
+thin edge of it for every non-urgent state, or on the tone itself (`solid`). Solid caution and solid negative are the
+two warning tags, for warnings only; solid negative takes `color.destructive` and `color.on-destructive`, so it is never
+lightened for dark. Tones:
 neutral, positive, caution, negative, info, category-1 to category-6, and amber, sky, arctic, agave, stone and navy from
 the theme's own roles. Its look comes from the optional component tokens `tag.*` (radius, padding, type, tint, edge and
 ink shares, the positive hue, and `tag.amber-tint`, `-edge` and `-fg` for the caution colour's two tags); a theme that
