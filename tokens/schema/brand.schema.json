@@ -90,7 +90,7 @@
             "logo-aspect": { "$ref": "#/$defs/value" }, "logo-height": { "$ref": "#/$defs/value" }, "logo-height-sm": { "$ref": "#/$defs/value" }
           },
           "patternProperties": {
-            "^swatch-(soil|navy|iron|shadow|blackwood|agave|stone|arctic|sky|mint|white)$": { "$ref": "#/$defs/colour", "description": "Optional: one of the brand's named colours, for InfoPill's fills and words (CONTRACT-001, 2026-12-11). Set it to the same colour in every appearance: an info pill is the colour itself. A brand that sets none gets InfoPill's fallbacks (the accent, the primary fill)." }
+            "^swatch-(navy|iron|violet|pink|orange|agave|stone|arctic|sky|mint|white)$": { "$ref": "#/$defs/colour", "description": "Optional: one of the brand's named colours, for InfoPill's fills and words (CONTRACT-001, 2026-12-11). Set it to the same colour in every appearance: an info pill is the colour itself. A brand that sets none gets InfoPill's fallbacks (the accent, the primary fill)." }
           }
         }
       }

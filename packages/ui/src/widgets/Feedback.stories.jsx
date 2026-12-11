@@ -23,6 +23,7 @@ export const StatusPills = {
   render: () => <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{Object.keys(STATES).map((s) => <StatusPill key={s} state={s} />)}</div>,
 };
 
+// violet, pink and orange are the hues of Tag category-1, -2 and -4; in dark, iron (the one near-black) takes an Arctic edge
 export const InfoPills = {
   render: () => <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{INFO_PILL_COLORS.map((c) => <InfoPill key={c} color={c}>{c}</InfoPill>)}</div>,
 };

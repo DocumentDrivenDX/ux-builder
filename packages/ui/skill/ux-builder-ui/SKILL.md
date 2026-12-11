@@ -52,7 +52,8 @@ import { ThemeProvider } from "@ux-builder/ui";
 - **A list of records**: `<DataTable>` with `columns` and `rows`; statuses
   in a cell with `<StatusPill>`.
 - **A label**: a status or a category, `<Tag tone="…">`; a label in a brand
-  colour, `<InfoPill color="…">` (no dot, never a status). `<Tag tone="negative">`,
+  colour, `<InfoPill color="…">` (navy, iron, violet, pink, orange, agave,
+  stone, arctic, sky or mint; no dot, never a status). `<Tag tone="negative">`,
   tinted or solid, is for warnings and errors only, never a plain category.
 - **A message in the page**: `<Notice tone="warning">`; after an action,
   `useToast()`.

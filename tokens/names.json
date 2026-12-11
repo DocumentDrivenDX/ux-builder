@@ -125,10 +125,6 @@
       "tier": "brand",
       "css0": "mark-mask"
     },
-    "brand.swatch-soil": {
-      "tier": "brand",
-      "css0": null
-    },
     "brand.swatch-navy": {
       "tier": "brand",
       "css0": null
@@ -137,11 +133,15 @@
       "tier": "brand",
       "css0": null
     },
-    "brand.swatch-shadow": {
+    "brand.swatch-violet": {
       "tier": "brand",
       "css0": null
     },
-    "brand.swatch-blackwood": {
+    "brand.swatch-pink": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-orange": {
       "tier": "brand",
       "css0": null
     },

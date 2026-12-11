@@ -19147,14 +19147,6 @@
       "alias0": null
     },
     {
-      "name": "--piq-brand-swatch-blackwood",
-      "path": "brand.swatch-blackwood",
-      "group": "brand",
-      "tier": "brand",
-      "purpose": "*[Added 2026-12-11]* Blackwood: the fill of `InfoPill color=\"blackwood\"`, the same in every appearance, with white words at 4.5:1 or more",
-      "alias0": null
-    },
-    {
       "name": "--piq-brand-swatch-iron",
       "path": "brand.swatch-iron",
       "group": "brand",
@@ -19179,11 +19171,19 @@
       "alias0": null
     },
     {
-      "name": "--piq-brand-swatch-shadow",
-      "path": "brand.swatch-shadow",
+      "name": "--piq-brand-swatch-orange",
+      "path": "brand.swatch-orange",
       "group": "brand",
       "tier": "brand",
-      "purpose": "*[Added 2026-12-11]* Shadow: the fill of `InfoPill color=\"shadow\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "purpose": "*[Added 2026-12-11]* Orange: the fill of `InfoPill color=\"orange\"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-4's hue (series 2) deepened to 89% over Iron",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-pink",
+      "path": "brand.swatch-pink",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Pink: the fill of `InfoPill color=\"pink\"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-2's hue (series 5) deepened to 88% over Iron",
       "alias0": null
     },
     {
@@ -19195,19 +19195,19 @@
       "alias0": null
     },
     {
-      "name": "--piq-brand-swatch-soil",
-      "path": "brand.swatch-soil",
-      "group": "brand",
-      "tier": "brand",
-      "purpose": "*[Added 2026-12-11]* Soil: the fill of `InfoPill color=\"soil\"`, the same in every appearance, with white words at 4.5:1 or more",
-      "alias0": null
-    },
-    {
       "name": "--piq-brand-swatch-stone",
       "path": "brand.swatch-stone",
       "group": "brand",
       "tier": "brand",
       "purpose": "*[Added 2026-12-11]* Stone (deepened): the fill of `InfoPill color=\"stone\"`, the same in every appearance, with white words at 4.5:1 or more",
+      "alias0": null
+    },
+    {
+      "name": "--piq-brand-swatch-violet",
+      "path": "brand.swatch-violet",
+      "group": "brand",
+      "tier": "brand",
+      "purpose": "*[Added 2026-12-11]* Violet: the fill of `InfoPill color=\"violet\"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-1's hue (series 7)",
       "alias0": null
     },
     {
@@ -20559,7 +20559,7 @@
       "path": "pill.info-edge",
       "group": "pill",
       "tier": "component",
-      "purpose": "*[Added 2026-12-11]* A 1px edge around the darkest `InfoPill` fills (soil, iron, shadow, blackwood), so they show on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only",
+      "purpose": "*[Added 2026-12-11]* A 1px edge around the one near-black `InfoPill` fill (iron), so it shows on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only",
       "alias0": null
     },
     {

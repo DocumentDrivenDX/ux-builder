@@ -224,7 +224,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--pill-size` | `pill.font-size` | `--piq-pill-font-size` | all | Label size |
 | `--pill-transform` | `pill.text-transform` | `--piq-pill-text-transform` | all | Label case |
 | `--pill-tracking` | `pill.letter-spacing` | `--piq-pill-letter-spacing` | all | Label letter spacing |
-| — | `pill.info-edge` | `--piq-pill-info-edge` | optional; else none in `ui.css` | *[Added 2026-12-11]* A 1px edge around the darkest `InfoPill` fills (soil, iron, shadow, blackwood), so they show on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only |
+| — | `pill.info-edge` | `--piq-pill-info-edge` | optional; else none in `ui.css` | *[Added 2026-12-11]* A 1px edge around the one near-black `InfoPill` fill (iron), so it shows on a dark ground; vk-synaptiq sets `color.highlight` (Arctic) in dark only |
 
 #### `badge` (4)
 
@@ -422,11 +422,11 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--mark-bg` | `brand.mark-bg` | `--piq-brand-mark-bg` | Praxis family | Mark background |
 | `--mark-mask` | `brand.mark-mask` | `--piq-brand-mark-mask` | Praxis family | Mark mask |
 | `--favicon` | `brand.favicon` | `--piq-brand-favicon` | Praxis family | Favicon artwork |
-| — | `brand.swatch-soil` | `--piq-brand-swatch-soil` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Soil: the fill of `InfoPill color="soil"`, the same in every appearance, with white words at 4.5:1 or more |
 | — | `brand.swatch-navy` | `--piq-brand-swatch-navy` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Hale Navy: the fill of `InfoPill color="navy"`, the same in every appearance, with white words at 4.5:1 or more |
 | — | `brand.swatch-iron` | `--piq-brand-swatch-iron` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Iron: the fill of `InfoPill color="iron"`, the same in every appearance, with white words at 4.5:1 or more; also the words on the arctic, sky and mint pills (else `color.on-primary-fill`) |
-| — | `brand.swatch-shadow` | `--piq-brand-swatch-shadow` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Shadow: the fill of `InfoPill color="shadow"`, the same in every appearance, with white words at 4.5:1 or more |
-| — | `brand.swatch-blackwood` | `--piq-brand-swatch-blackwood` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Blackwood: the fill of `InfoPill color="blackwood"`, the same in every appearance, with white words at 4.5:1 or more |
+| — | `brand.swatch-violet` | `--piq-brand-swatch-violet` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Violet: the fill of `InfoPill color="violet"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-1's hue (series 7) |
+| — | `brand.swatch-pink` | `--piq-brand-swatch-pink` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Pink: the fill of `InfoPill color="pink"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-2's hue (series 5) deepened to 88% over Iron |
+| — | `brand.swatch-orange` | `--piq-brand-swatch-orange` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Orange: the fill of `InfoPill color="orange"`, the same in every appearance, with white words at 4.5:1 or more; Tag category-4's hue (series 2) deepened to 89% over Iron |
 | — | `brand.swatch-agave` | `--piq-brand-swatch-agave` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Agave: the fill of `InfoPill color="agave"`, the same in every appearance, with white words at 4.5:1 or more |
 | — | `brand.swatch-stone` | `--piq-brand-swatch-stone` | optional (vk-synaptiq); else `color.accent` in `ui.css` | *[Added 2026-12-11]* Stone (deepened): the fill of `InfoPill color="stone"`, the same in every appearance, with white words at 4.5:1 or more |
 | — | `brand.swatch-arctic` | `--piq-brand-swatch-arctic` | optional (vk-synaptiq); else `color.primary-fill` in `ui.css` | *[Added 2026-12-11]* Arctic: the fill of `InfoPill color="arctic"`, the same in every appearance, with Iron words at 4.5:1 or more |

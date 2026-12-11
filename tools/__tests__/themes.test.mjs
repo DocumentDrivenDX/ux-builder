@@ -11,7 +11,6 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ComposeError, anatomyOf, defaultAppearance, load, resolvedJson, themeAppearances, themeCss } from "../../packages/tokens/compose.mjs";
 import { ratio, solid } from "../contrast.mjs";
-import { isRed } from "../theme-rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const src = load(join(ROOT, "tokens"), join(ROOT, "brand"));
@@ -174,27 +173,37 @@ describe("theme CSS", () => {
     }
   });
 
-  // owner, 2026-12-11: the info pill is a brand colour, the same in light and dark, with white or Iron words; no Lava,
-  // Jasper or Apricot Ink; in dark the darkest four take a 1px Arctic edge
-  test("vk-synaptiq: every info pill keeps 4.5:1, the same fill in both appearances, an Arctic edge on the darkest in dark", () => {
+  // owner, 2026-12-11: the info pill is a brand colour, the same in light and dark, with white or Iron words; Iron is
+  // the only near-black (soil, shadow and blackwood gave way to Tag's category hues); no Lava, Jasper or Apricot Ink;
+  // in dark Iron takes a 1px Arctic edge
+  test("vk-synaptiq: every info pill keeps 4.5:1, the same fill in both appearances, an Arctic edge on Iron in dark", () => {
     const FILLS = {
-      soil: ["#312A29", "#FFFFFF", 14.06], navy: ["#494F5B", "#FFFFFF", 8.23], iron: ["#282828", "#FFFFFF", 14.74],
-      shadow: ["#181818", "#FFFFFF", 17.76], blackwood: ["#121212", "#FFFFFF", 18.73], agave: ["#5C767A", "#FFFFFF", 4.85],
+      navy: ["#494F5B", "#FFFFFF", 8.23], iron: ["#282828", "#FFFFFF", 14.74], violet: ["#6250D6", "#FFFFFF", 5.77],
+      pink: ["#B3567B", "#FFFFFF", 4.63], orange: ["#C55120", "#FFFFFF", 4.59], agave: ["#5C767A", "#FFFFFF", 4.85],
       stone: ["#7A736D", "#FFFFFF", 4.67], arctic: ["#A1B8CA", "#282828", 7.18], sky: ["#B5DCEC", "#282828", 10.12],
       mint: ["#C6E1D9", "#282828", 10.65],
     };
     const ui = readFileSync(join(ROOT, "packages/ui/src/widgets/InfoPill.jsx"), "utf8");
     assert.deepEqual(JSON.parse(/INFO_PILL_COLORS = (\[[^\]]*\])/.exec(ui)[1]), Object.keys(FILLS));
+    const mix = (a, p, b) => solid(`color-mix(in srgb, ${a} ${p}%, ${b})`);
     for (const ap of ["light", "dark"]) {
       const t = resolvedJson(src, "vk-synaptiq", ap);
+      // violet, pink and orange are Tag category-1, -2 and -4's hues (series 7, 5 and 2), pink and orange deepened over Iron
+      // (the light series; the fills stay the same in dark)
+      if (ap === "light") {
+        assert.equal(FILLS.violet[0], t["piq-color-series-7"]);
+        assert.equal(FILLS.pink[0], mix(t["piq-color-series-5"], 88, "#282828"), "pink");
+        assert.equal(FILLS.orange[0], mix(t["piq-color-series-2"], 89, "#282828"), "orange");
+      }
       for (const [c, [fill, words, r]] of Object.entries(FILLS)) {
         assert.equal(t[`piq-brand-swatch-${c}`], fill, `${ap} ${c} fill`);
         const on = t[`piq-brand-swatch-${words === "#FFFFFF" ? "white" : "iron"}`];
         assert.equal(on, words, `${ap} ${c} words`);
         assert.equal(Number(ratio(on, fill).toFixed(2)), r, `${ap} ${c}: ${ratio(on, fill).toFixed(2)}:1`);
         assert.ok(ratio(on, fill) >= 4.5);
-        assert.ok(!isRed(fill), `${c} is red`);
+        assert.doesNotMatch(fill, /#DB1F26|#C4463F|#F7CFA5/i, `${c} is Lava, Jasper or Apricot Ink`);
       }
+      for (const gone of ["soil", "shadow", "blackwood"]) assert.equal(t[`piq-brand-swatch-${gone}`], undefined, `swatch-${gone} is gone`);
       const edge = t["piq-pill-info-edge"];
       if (ap === "light") assert.equal(edge, "transparent", "no edge in light");
       else {
@@ -203,10 +212,11 @@ describe("theme CSS", () => {
         for (const g of ["ground", "surface", "surface-sunken"]) assert.ok(ratio("#A1B8CA", solid(t[`piq-color-${g}`])) >= 4.5, `edge on ${g}`);
       }
     }
-    // only the darkest four take the edge, in ui.css
+    // only Iron takes the edge, in ui.css
     const css = readFileSync(join(ROOT, "packages/ui/src/ui.css"), "utf8");
-    const edged = /\.piq-info-pill:is\(([^)]*)\) \{\s*--_edge/.exec(css)[1].match(/--([a-z]+)/g).map((x) => x.slice(2));
-    assert.deepEqual(edged, ["soil", "iron", "shadow", "blackwood"]);
+    const edged = [...css.matchAll(/\.piq-info-pill--([a-z]+) \{[^}]*--_edge:/g)].map((m) => m[1]);
+    assert.deepEqual(edged, ["iron"]);
+    assert.equal((css.match(/--_edge: var\(--piq-pill-info-edge/g) ?? []).length, 1);
   });
 });
 

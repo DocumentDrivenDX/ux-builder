@@ -43,9 +43,9 @@ export const PAIRS = [
   ["piq-color-text", "piq-menu-bg", "list item"],
   // InfoPill (2026-12-11): each brand swatch with its words. A brand that sets no swatches gets the accent and the
   // primary fill with their own words, pairings above, so it is skipped here.
-  ...["soil", "navy", "iron", "shadow", "blackwood", "agave", "stone"].map((c) => ["piq-brand-swatch-white", `piq-brand-swatch-${c}`, `info pill: ${c}`]),
+  ...["navy", "iron", "violet", "pink", "orange", "agave", "stone"].map((c) => ["piq-brand-swatch-white", `piq-brand-swatch-${c}`, `info pill: ${c}`]),
   ...["arctic", "sky", "mint"].map((c) => ["piq-brand-swatch-iron", `piq-brand-swatch-${c}`, `info pill: ${c}`]),
-  // The dark-ground edge around the darkest info pills, where a theme sets one; none (transparent) has nothing to measure.
+  // The dark-ground edge around the iron info pill, where a theme sets one; none (transparent) has nothing to measure.
   ["piq-pill-info-edge", "piq-color-ground", "info pill edge on the ground"],
   ["piq-pill-info-edge", "piq-color-surface", "info pill edge on a card"],
 ];

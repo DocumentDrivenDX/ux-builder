@@ -154,25 +154,25 @@
           "$value": "../../brand/synaptiq/mark.svg",
           "$description": "The logomark, as the favicon."
         },
-        "swatch-soil": {
-          "$value": "#312A29",
-          "$description": "Soil: an info pill's fill, white words (14.1:1). The same in both appearances (owner, 2026-12-11). The info pills' colours are these ten; none is red, which is kept for warnings, errors and destructive actions."
-        },
         "swatch-navy": {
           "$value": "#494F5B",
-          "$description": "Hale Navy: an info pill's fill, white words (8.2:1). The same in both appearances (owner, 2026-12-11)."
+          "$description": "Hale Navy: an info pill's fill, white words (8.2:1). The same in both appearances (owner, 2026-12-11). The info pills' colours are these ten; none is red, which is kept for warnings, errors and destructive actions; Iron is the only near-black (owner, 2026-12-11)."
         },
         "swatch-iron": {
           "$value": "#282828",
           "$description": "Iron: an info pill's fill, white words (14.7:1); and the words on the Arctic, Sky and Mint pills. The same in both appearances (owner, 2026-12-11)."
         },
-        "swatch-shadow": {
-          "$value": "#181818",
-          "$description": "Shadow: an info pill's fill, white words (17.8:1). The same in both appearances (owner, 2026-12-11)."
+        "swatch-violet": {
+          "$value": "#6250D6",
+          "$description": "Violet: Tag category-1's hue (series 7, #6250D6): an info pill's fill, white words (5.77:1). The same in both appearances (owner, 2026-12-11)."
         },
-        "swatch-blackwood": {
-          "$value": "#121212",
-          "$description": "Blackwood: an info pill's fill, white words (18.7:1). The same in both appearances (owner, 2026-12-11)."
+        "swatch-pink": {
+          "$value": "#B3567B",
+          "$description": "Pink: Tag category-2's hue (series 5, #C65C86) deepened to 88% over Iron, #B3567B: an info pill's fill, white words (4.63:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-orange": {
+          "$value": "#C55120",
+          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) deepened to 89% over Iron, #C55120: an info pill's fill, white words (4.59:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-agave": {
           "$value": "#5C767A",
@@ -350,10 +350,6 @@
           "$value": "../../brand/synaptiq/mark-on-dark.svg",
           "$description": "The logomark, as the favicon."
         },
-        "swatch-soil": {
-          "$value": "#312A29",
-          "$description": "Soil: an info pill's fill, white words (14.1:1). The same in both appearances (owner, 2026-12-11)."
-        },
         "swatch-navy": {
           "$value": "#494F5B",
           "$description": "Hale Navy: an info pill's fill, white words (8.2:1). The same in both appearances (owner, 2026-12-11)."
@@ -362,13 +358,17 @@
           "$value": "#282828",
           "$description": "Iron: an info pill's fill, white words (14.7:1); and the words on the Arctic, Sky and Mint pills. The same in both appearances (owner, 2026-12-11)."
         },
-        "swatch-shadow": {
-          "$value": "#181818",
-          "$description": "Shadow: an info pill's fill, white words (17.8:1). The same in both appearances (owner, 2026-12-11)."
+        "swatch-violet": {
+          "$value": "#6250D6",
+          "$description": "Violet: Tag category-1's hue (series 7, #6250D6): an info pill's fill, white words (5.77:1). The same in both appearances (owner, 2026-12-11)."
         },
-        "swatch-blackwood": {
-          "$value": "#121212",
-          "$description": "Blackwood: an info pill's fill, white words (18.7:1). The same in both appearances (owner, 2026-12-11)."
+        "swatch-pink": {
+          "$value": "#B3567B",
+          "$description": "Pink: Tag category-2's hue (series 5, #C65C86) deepened to 88% over Iron, #B3567B: an info pill's fill, white words (4.63:1). The same in both appearances (owner, 2026-12-11)."
+        },
+        "swatch-orange": {
+          "$value": "#C55120",
+          "$description": "Orange: Tag category-4's hue (series 2, #D8561F) deepened to 89% over Iron, #C55120: an info pill's fill, white words (4.59:1). The same in both appearances (owner, 2026-12-11)."
         },
         "swatch-agave": {
           "$value": "#5C767A",
