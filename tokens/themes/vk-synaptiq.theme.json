@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/theme.schema.json",
-  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, Jasper links and 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library.",
+  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library. One red only (owner, 2026-12-10): Lava, for warnings, errors and destructive actions; links, labels and selection are Arctic.",
   "name": "vk-synaptiq",
   "title": "vk-Synaptiq",
   "brand": "vk-synaptiq",
@@ -258,18 +258,18 @@
         },
         "secondary-bg": {
           "$value": "{color.surface}",
-          "$description": "The site's white button with a Jasper label."
+          "$description": "A white button with a deepened-Arctic label (color.accent)."
         },
         "secondary-fg": {
           "$value": "{color.accent}"
         },
         "secondary-border": {
           "$value": "1px solid {color.highlight}",
-          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the Jasper label names the button."
+          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the deepened-Arctic label names the button."
         },
         "ghost-fg": {
           "$value": "{color.accent}",
-          "$description": "Links are Jasper on the site."
+          "$description": "Text buttons read as links: the deepened-Arctic accent (Sky in dark)."
         }
       },
       "pill": {
@@ -319,6 +319,65 @@
         "font-size": {
           "$value": "0.7734rem",
           "$description": "Atlas: 0.6875rem at Atlas's former 18px root, kept at the 16px root (12.375px)."
+        }
+      },
+      "tag": {
+        "radius": {
+          "$value": "{radius.control}",
+          "$description": "The control corner (8px), as Atlas's tags (owner, 2026-12-03)."
+        },
+        "padding-x": {
+          "$value": "{space.2}"
+        },
+        "font-size": {
+          "$value": "0.75rem",
+          "$description": "12px: Atlas drew its tags at the label size × 0.82 (11.5px); 12px is the smallest size people read (theme.small-text-floor)."
+        },
+        "font-weight": {
+          "$value": "{font-weight.strong}"
+        },
+        "line-height": {
+          "$value": "1.4rem",
+          "$description": "The label size × 1.6, so a tag keeps Atlas's height."
+        },
+        "letter-spacing": {
+          "$value": "0.08em",
+          "$description": "Spaced capitals, as the design system's captions."
+        },
+        "text-transform": {
+          "$value": "uppercase"
+        },
+        "tint": {
+          "$value": "22%",
+          "$description": "The tone's share of the tag's fill over the surface (Atlas, 2026-12-03)."
+        },
+        "edge": {
+          "$value": "70%",
+          "$description": "The tone's share of the 1px edge."
+        },
+        "ink": {
+          "$value": "60%",
+          "$description": "The tone's share of the words, deepened toward text-strong (lightened in dark): 60%, not Atlas's 75%, so every tone keeps 4.5:1 on its tint in both appearances (positive, agave and stone fell short at 75%)."
+        },
+        "category-ink": {
+          "$value": "60%",
+          "$description": "Categories' words deeper (lighter in dark) than a status tag's, so each keeps 4.5:1 on its tint."
+        },
+        "positive": {
+          "$value": "{color.series-3}",
+          "$description": "Mint: the brand's C6E0D8 has no role token, so positive tags are the theme's teal-green (series 3), as in Atlas."
+        },
+        "amber-tint": {
+          "$value": "22%",
+          "$description": "Light: the caution and amber tags are a 22% tint of Amber, as every tag; dark a 10% tint inside a full Amber edge."
+        },
+        "amber-edge": {
+          "$value": "70%",
+          "$description": "Light: the usual edge; dark a full Amber edge."
+        },
+        "amber-fg": {
+          "$value": "{color.text-strong}",
+          "$description": "Iron words on the Amber tint in light (12.9:1); Amber words in dark."
         }
       },
       "field": {
@@ -376,6 +435,21 @@
         "label-text-transform": {
           "$value": "uppercase",
           "$description": "Field labels as ALL-CAPS captions."
+        },
+        "chevron": {
+          "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25.33 14.72'%3E%3Cpath transform='translate(25.33 0) rotate(90)' d='M2.47 3.127 L11.141 12.665 L2.47 22.203 L2.379 22.342 L2.335 22.502 L2.343 22.668 L2.402 22.823 L2.506 22.952 L2.644 23.043 L2.804 23.087 L2.97 23.079 L3.125 23.02 L3.254 22.917 L12.25 13.022 L12.298 12.96 L12.337 12.892 L12.365 12.819 L12.382 12.743 L12.388 12.665 L12.382 12.587 L12.365 12.511 L12.337 12.438 L12.298 12.37 L12.25 12.308 L3.254 2.413 L3.125 2.31 L2.97 2.251 L2.804 2.243 L2.644 2.287 L2.506 2.378 L2.402 2.507 L2.343 2.662 L2.335 2.828 L2.379 2.988 Z'/%3E%3C/svg%3E\")",
+          "$description": "A dropdown's chevron is the brand's open chevron (A-003, brand/synaptiq/icons/library/sA-003.svg, syn-A-003), turned to point down as the synaptiq chevron-down icon is (upstream #91); never a triangle (owner, 2026-12-03)."
+        },
+        "chevron-width": {
+          "$value": "20px",
+          "$description": "The owner's 20px chevron (Figma library, 2026-11-19), in the drawing's own proportions."
+        },
+        "chevron-height": {
+          "$value": "11.6px"
+        },
+        "chevron-inset": {
+          "$value": "{space.3}",
+          "$description": "16px in from the field's end (Figma library, 2026-11-19)."
         }
       },
       "check": {
@@ -397,6 +471,10 @@
         "checked-fg": {
           "$value": "{color.surface}",
           "$description": "Atlas: a white check on Arctic."
+        },
+        "bg": {
+          "$value": "{color.surface}",
+          "$description": "Unchecked boxes and radio buttons are filled white, not the fields' grey (owner, 2026-12-10); Iron in dark. Their 1.5px text-muted edge keeps them apart from a white card (14.0:1; 8.0:1 in dark)."
         }
       },
       "switch": {
@@ -556,13 +634,15 @@
       "toast": {
         "bg": {
           "$value": "{color.text-strong}",
-          "$description": "Soil: the design system's inverse surface."
+          "$description": "Iron #282828 with white words in light; white with Blackwood words in dark (owner, 2026-12-10)."
         },
         "fg": {
-          "$value": "{color.ground}"
+          "$value": "{color.surface}",
+          "$description": "White on Iron, 14.8:1."
         },
         "action-fg": {
-          "$value": "{color.ground}"
+          "$value": "{color.surface}",
+          "$description": "White on Iron, as the message."
         },
         "radius": {
           "$value": "4px"
@@ -572,6 +652,32 @@
         },
         "stripe-width": {
           "$value": "0"
+        },
+        "warning-bg": {
+          "$value": "{color.destructive}",
+          "$description": "Lava #DB1F26 in both appearances: a toast that warns (owner, 2026-12-10)."
+        },
+        "warning-fg": {
+          "$value": "{color.on-destructive}",
+          "$description": "White on Lava, 4.96:1."
+        }
+      },
+      "tooltip": {
+        "bg": {
+          "$value": "{color.text-strong}",
+          "$description": "Iron #282828 with white words in light; white with Blackwood words in dark (owner, 2026-12-10)."
+        },
+        "fg": {
+          "$value": "{color.surface}",
+          "$description": "White on Iron, 14.8:1."
+        },
+        "warning-bg": {
+          "$value": "{color.destructive}",
+          "$description": "Lava #DB1F26 in both appearances: a tooltip that warns (owner, 2026-12-10)."
+        },
+        "warning-fg": {
+          "$value": "{color.on-destructive}",
+          "$description": "White on Lava, 4.96:1."
         }
       },
       "table": {
@@ -693,6 +799,35 @@
           "border": {
             "$value": "1px solid color-mix(in srgb, {color.text-subtle} 32.5%, {color.border})",
             "$description": "A brighter card outline in dark, #616161 (Figma library, 2026-11-19); was #3E3E3E."
+          }
+        },
+        "toast": {
+          "fg": {
+            "$value": "{color.ground}",
+            "$description": "Blackwood #121212 on white in dark, 18.7:1."
+          },
+          "action-fg": {
+            "$value": "{color.ground}"
+          }
+        },
+        "tooltip": {
+          "fg": {
+            "$value": "{color.ground}",
+            "$description": "Blackwood #121212 on white in dark."
+          }
+        },
+        "tag": {
+          "amber-tint": {
+            "$value": "10%",
+            "$description": "In dark the caution and amber tags blend in while staying yellow: Amber at 10% over the Iron surface (#3D3627), not the brown 22% tint nor a solid fill (owner, 2026-12-10)."
+          },
+          "amber-edge": {
+            "$value": "100%",
+            "$description": "A full Amber edge in dark."
+          },
+          "amber-fg": {
+            "$value": "{color.status-caution}",
+            "$description": "Amber #FAB219 words on the 10% tint, 6.5:1."
           }
         }
       }

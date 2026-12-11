@@ -87,6 +87,7 @@ export function brandTokens(brand, appearance, viz = brand.dataviz ?? DATAVIZ) {
   derive("stance-conditional", "color.status-info", "conditional stance");
   derive("stance-watch", "color.status-caution", "watch stance");
   derive("stance-avoid", "color.status-negative", "avoid stance");
+  derive("status-caution-ink", "color.status-caution", "caution ink");
   return m;
 }
 

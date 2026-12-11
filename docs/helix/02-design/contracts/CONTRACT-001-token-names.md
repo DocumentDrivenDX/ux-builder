@@ -97,9 +97,9 @@ aliases for every current name.
 Every current name, its new path and CSS variable. "Defined in" says which
 themes set the token today (`all` = all six; others fall back in `ui.css`).
 
-#### Roles (62)
+#### Roles (63)
 
-#### Colour (22)
+#### Colour (23)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -125,6 +125,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | — | `color.stance-conditional` | `--piq-color-stance-conditional` | optional; else `color.status-info` | A recommendation's stance: use with conditions |
 | — | `color.stance-watch` | `--piq-color-stance-watch` | optional; else `color.status-caution` | A recommendation's stance: watch |
 | — | `color.stance-avoid` | `--piq-color-stance-avoid` | optional; else `color.status-negative` | A recommendation's stance: avoid |
+| — | `color.status-caution-ink` | `--piq-color-status-caution-ink` | optional; else `color.status-caution` | Caution as words and thin marks, for a brand whose caution colour is a pale fill that cannot be text (vk-synaptiq's Amber, 2026-12-10). Clears 4.5:1 on the ground, a card and the caution fill |
 
 #### Status (5)
 
@@ -186,7 +187,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--btn-hover-mix` | `state-layer.hover` | `--piq-state-layer-hover` | M3, Fluent, Carbon | Hover state layer: share of the label colour mixed over the container |
 | `--btn-press-mix` | `state-layer.press` | `--piq-state-layer-press` | M3, Fluent, Carbon | Pressed state layer |
 
-#### Components (117)
+#### Components (143)
 
 #### `button` (16)
 
@@ -233,7 +234,29 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--badge-radius` | `badge.radius` | `--piq-badge-radius` | all | Corner radius |
 | `--badge-size` | `badge.font-size` | `--piq-badge-font-size` | all | Count size |
 
-#### `field` (16)
+#### `tag` (15)
+
+*[Added 2026-12-10]* `Tag` in `@ux-builder/ui`: a label for a status, a category or a brand colour, its words on a tint of its tone inside a thin edge of it, or on the tone itself (`solid`). Every one is optional; a theme that sets none gets the `ui.css` fallbacks. Tones: `neutral`, `positive`, `caution` (words in `color.status-caution-ink`), `negative`, `info`, `category-1` to `category-6` (series 7, 5, 1, 2 and two 50/50 mixes: 7 with 1, 5 with 2), and the brand tones `amber` (`color.status-caution`), `sky` (`color.primary-fill`), `arctic` (`color.highlight`), each written in `color.text-strong`, `agave` (`color.sequential`), `stone` (`color.stance-watch`) and `navy` (`state.evaluation`).
+
+| Current | New path | New CSS variable | Defined in | Meaning |
+|---|---|---|---|---|
+| — | `tag.radius` | `--piq-tag-radius` | optional; else `radius.control` in `ui.css` | Corner radius |
+| — | `tag.padding-x` | `--piq-tag-padding-x` | optional; else `space.2` in `ui.css` | Horizontal padding |
+| — | `tag.font-size` | `--piq-tag-font-size` | optional; else `font-size.label` in `ui.css` | Words size |
+| — | `tag.font-weight` | `--piq-tag-font-weight` | optional; else `font-weight.strong` in `ui.css` | Words weight |
+| — | `tag.line-height` | `--piq-tag-line-height` | optional; else 1.6 in `ui.css` | Words line height (sets the tag's height) |
+| — | `tag.letter-spacing` | `--piq-tag-letter-spacing` | optional; else `normal` in `ui.css` | Words tracking |
+| — | `tag.text-transform` | `--piq-tag-text-transform` | optional; else `none` in `ui.css` | Words case (`uppercase` for capitals) |
+| — | `tag.tint` | `--piq-tag-tint` | optional; else 22% in `ui.css` | The tone's share of the fill, mixed over `color.surface` (a percentage) |
+| — | `tag.edge` | `--piq-tag-edge` | optional; else 70% in `ui.css` | The tone's share of the 1px edge, over transparent |
+| — | `tag.ink` | `--piq-tag-ink` | optional; else 75% in `ui.css` | The tone's share of the words, mixed toward `color.text-strong` |
+| — | `tag.category-ink` | `--piq-tag-category-ink` | optional; else 60% in `ui.css` | The same for the category tones |
+| — | `tag.positive` | `--piq-tag-positive` | optional; else `color.status-positive` in `ui.css` | The positive tone's hue |
+| — | `tag.amber-tint` | `--piq-tag-amber-tint` | optional; else `tag.tint` in `ui.css` | The caution and amber tags' share of the caution colour in their fill (100% fills them with it) |
+| — | `tag.amber-edge` | `--piq-tag-amber-edge` | optional; else `tag.edge` in `ui.css` | The caution and amber tags' share of the caution colour in their edge |
+| — | `tag.amber-fg` | `--piq-tag-amber-fg` | optional; else the tone's own words in `ui.css` | The caution and amber tags' words, for a fill that needs its own |
+
+#### `field` (20)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -253,8 +276,12 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--field-label-weight` | `field.label-font-weight` | `--piq-field-label-font-weight` | M3, Fluent, Carbon | Label weight |
 | `--field-label-tracking` | `field.label-letter-spacing` | `--piq-field-label-letter-spacing` | M3, Fluent, Carbon | Label letter spacing |
 | `--field-label-transform` | `field.label-text-transform` | `--piq-field-label-text-transform` | M3, Fluent, Carbon | Label case |
+| — | `field.chevron` | `--piq-field-chevron` | optional; else none (the drawn chevron) in `ui.css` | A dropdown's own chevron: a mask image painted in the field's ink, in place of the drawn one |
+| — | `field.chevron-width` | `--piq-field-chevron-width` | optional; else 0.75em in `ui.css` | Width of the theme's chevron |
+| — | `field.chevron-height` | `--piq-field-chevron-height` | optional; else 0.45em in `ui.css` | Height of the theme's chevron |
+| — | `field.chevron-inset` | `--piq-field-chevron-inset` | optional; else the field's padding + 2px in `ui.css` | Distance of the theme's chevron from the field's end |
 
-#### `check` (5)
+#### `check` (6)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -263,6 +290,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--check-border` | `check.border` | `--piq-check-border` | M3, Fluent, Carbon | Checkbox and radio border |
 | `--check-on-bg` | `check.checked-bg` | `--piq-check-checked-bg` | M3, Fluent, Carbon | Checked fill (radio dot) |
 | `--check-on-fg` | `check.checked-fg` | `--piq-check-checked-fg` | M3, Fluent, Carbon | Checkmark colour |
+| — | `check.bg` | `--piq-check-bg` | optional; else `field.bg` in `ui.css` | Fill of an unchecked box or radio button |
 
 #### `switch` (11)
 
@@ -336,7 +364,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--notice-bg` | `notice.bg` | `--piq-notice-bg` | M3, Fluent, Carbon | Fill before tinting |
 | `--notice-tint` | `notice.tone-mix` | `--piq-notice-tone-mix` | M3, Fluent, Carbon | Share of the tone colour in the fill |
 
-#### `toast` (6)
+#### `toast` (8)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -346,6 +374,19 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--toast-radius` | `toast.radius` | `--piq-toast-radius` | M3, Fluent, Carbon | Corner radius |
 | `--toast-shadow` | `toast.shadow` | `--piq-toast-shadow` | M3, Fluent, Carbon | Elevation |
 | `--toast-stripe` | `toast.stripe-width` | `--piq-toast-stripe-width` | M3, Fluent, Carbon | Leading stripe width |
+| — | `toast.warning-bg` | `--piq-toast-warning-bg` | optional; else `color.status-negative` in `ui.css` | Fill of a warning toast (`tone="warning"`) |
+| — | `toast.warning-fg` | `--piq-toast-warning-fg` | optional; else `color.on-accent` in `ui.css` | Words and action of a warning toast |
+
+#### `tooltip` (4)
+
+*[Added 2026-12-10]* `Tooltip`'s colours, and its `tone="warning"`. Unset, a tooltip looks as before.
+
+| Current | New path | New CSS variable | Defined in | Meaning |
+|---|---|---|---|---|
+| — | `tooltip.bg` | `--piq-tooltip-bg` | optional; else `color.text-strong` in `ui.css` | Fill |
+| — | `tooltip.fg` | `--piq-tooltip-fg` | optional; else `color.ground` in `ui.css` | Words |
+| — | `tooltip.warning-bg` | `--piq-tooltip-warning-bg` | optional; else `color.status-negative` in `ui.css` | Fill of a warning tooltip (`tone="warning"`) |
+| — | `tooltip.warning-fg` | `--piq-tooltip-warning-fg` | optional; else `color.on-accent` in `ui.css` | Words of a warning tooltip |
 
 #### `table` (13)
 
@@ -484,8 +525,8 @@ with normal vision. `state.*` (availability) and `color.status-*`
 |---|---|---|---|---|
 | — | `color.status-positive` | `--piq-color-status-positive` | every theme; `dataviz.json` default per appearance, a brand MAY set its own | Status, good: a target met, a test passed. Clears 4.5:1 on the ground and a card, so it MAY be text |
 | — | `color.status-positive-subtle` | `--piq-color-status-positive-subtle` | every theme; derived: `color-mix()` of `status-positive` 12% into `surface` | Fill behind a positive value or chip; `color.text` clears 4.5:1 on it, and `status-positive` 3:1 as a mark |
-| — | `color.status-caution` | `--piq-color-status-caution` | every theme; `dataviz.json` default per appearance, a brand MAY set its own | Status, needs attention: near a threshold, partial. Clears 4.5:1 on the ground and a card, so it MAY be text |
-| — | `color.status-caution-subtle` | `--piq-color-status-caution-subtle` | every theme; derived: `color-mix()` of `status-caution` 12% into `surface` | Fill behind a caution value or chip; `color.text` clears 4.5:1 on it, and `status-caution` 3:1 as a mark |
+| — | `color.status-caution` | `--piq-color-status-caution` | every theme; `dataviz.json` default per appearance, a brand MAY set its own | Status, needs attention: near a threshold, partial. Clears 4.5:1 on the ground and a card, so it MAY be text, unless the brand sets `color.status-caution-ink`: then it is a fill and an icon's colour, and words that say caution use the ink |
+| — | `color.status-caution-subtle` | `--piq-color-status-caution-subtle` | every theme; derived: `color-mix()` of `status-caution` 12% into `surface` | Fill behind a caution value or chip; `color.text` clears 4.5:1 on it, and `status-caution-ink` 3:1 as a mark |
 | — | `color.status-negative` | `--piq-color-status-negative` | every theme; `dataviz.json` default per appearance, a brand MAY set its own | Status, bad: a threshold missed, a failure. Clears 4.5:1 on the ground and a card, so it MAY be text |
 | — | `color.status-negative-subtle` | `--piq-color-status-negative-subtle` | every theme; derived: `color-mix()` of `status-negative` 12% into `surface` | Fill behind a negative value or chip; `color.text` clears 4.5:1 on it, and `status-negative` 3:1 as a mark |
 | — | `color.status-info` | `--piq-color-status-info` | every theme; `dataviz.json` default per appearance, a brand MAY set its own | Status, neutral information. Clears 4.5:1 on the ground and a card, so it MAY be text |

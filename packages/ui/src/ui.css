@@ -126,6 +126,68 @@
 /* Closed is an outcome, not a status: a hollow dot says "finished". */
 .piq-pill--closed::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 
+/* --------------------------------------------------------------------- tag */
+
+/* A tag is a LABEL, never a target: a status, a category or a brand colour, always in words. Its words sit on a tint
+   of the tone (tag.tint over the surface) inside a thin edge of it (tag.edge); they are the tone deepened toward
+   color.text-strong (tag.ink, categories tag.category-ink) so they keep 4.5:1. Pale tones (amber, sky, arctic) write
+   in color.text-strong; caution writes in color.status-caution-ink, for a brand whose caution colour is a pale fill.
+   Solid puts the words on the tone itself; only the statuses that ask for attention and the brand tones take it
+   (SOLID_TAG_TONES in Tag.jsx). Solid caution and solid negative are the warning tags, for warnings only. */
+.piq-tag {
+  --_hue: var(--piq-color-text-muted);
+  --_ink: var(--_hue);
+  --_ink-mix: var(--piq-tag-ink, 75%);
+  --_tint: var(--piq-tag-tint, 22%);
+  --_edge: var(--piq-tag-edge, 70%);
+  --_on: var(--piq-color-on-accent);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--piq-tag-padding-x, var(--piq-space-2));
+  border: 1px solid color-mix(in srgb, var(--_hue) var(--_edge), transparent);
+  border-radius: var(--piq-tag-radius, var(--piq-radius-control));
+  background: color-mix(in srgb, var(--_hue) var(--_tint), var(--piq-color-surface));
+  color: var(--_fg, color-mix(in srgb, var(--_ink) var(--_ink-mix), var(--piq-color-text-strong)));
+  font-family: var(--piq-font-body);
+  font-size: var(--piq-tag-font-size, var(--piq-font-size-label));
+  font-weight: var(--piq-tag-font-weight, var(--piq-font-weight-strong));
+  line-height: var(--piq-tag-line-height, 1.6);
+  letter-spacing: var(--piq-tag-letter-spacing, normal);
+  text-transform: var(--piq-tag-text-transform, none);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.piq-tag--neutral { border-color: var(--piq-color-border); background: var(--piq-color-surface); color: var(--piq-color-text-muted); }
+.piq-tag--positive { --_hue: var(--piq-tag-positive, var(--piq-color-status-positive)); }
+.piq-tag--caution { --_hue: var(--piq-color-status-caution); --_ink: var(--piq-color-status-caution-ink, var(--piq-color-status-caution)); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--negative { --_hue: var(--piq-color-status-negative); }
+.piq-tag--info { --_hue: var(--piq-color-status-info); }
+.piq-tag--category-1 { --_hue: var(--piq-color-series-7); }
+.piq-tag--category-2 { --_hue: var(--piq-color-series-5); }
+.piq-tag--category-3 { --_hue: var(--piq-color-series-1); }
+.piq-tag--category-4 { --_hue: var(--piq-color-series-2); }
+.piq-tag--category-5 { --_hue: color-mix(in srgb, var(--piq-color-series-7) 50%, var(--piq-color-series-1)); }
+.piq-tag--category-6 { --_hue: color-mix(in srgb, var(--piq-color-series-5) 50%, var(--piq-color-series-2)); }
+.piq-tag:is(.piq-tag--category-1, .piq-tag--category-2, .piq-tag--category-3, .piq-tag--category-4, .piq-tag--category-5, .piq-tag--category-6) { --_ink-mix: var(--piq-tag-category-ink, 60%); }
+.piq-tag--amber { --_hue: var(--piq-color-status-caution); }
+/* The caution colour's two tags may take their own fill, edge and words (tag.amber-tint, -edge and -fg): a pale
+   caution colour whose usual tint reads brown on a dark surface can be a fainter tint inside a full edge. */
+.piq-tag:is(.piq-tag--caution, .piq-tag--amber) {
+  --_tint: var(--piq-tag-amber-tint, var(--piq-tag-tint, 22%));
+  --_edge: var(--piq-tag-amber-edge, var(--piq-tag-edge, 70%));
+  --_fg: var(--piq-tag-amber-fg);
+}
+.piq-tag--sky { --_hue: var(--piq-color-primary-fill); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--arctic { --_hue: var(--piq-color-highlight); }
+.piq-tag:is(.piq-tag--amber, .piq-tag--sky, .piq-tag--arctic) { --_ink: var(--piq-color-text-strong); --_on: var(--piq-color-on-primary-fill); }
+.piq-tag--agave { --_hue: var(--piq-color-sequential); }
+.piq-tag--stone { --_hue: var(--piq-color-stance-watch); }
+.piq-tag--navy { --_hue: var(--piq-state-evaluation); }
+.piq-tag--solid { border-color: var(--_hue); background: var(--_hue); color: var(--_on); }
+/* The two warning tags: solid caution (the caution colour with color.on-primary-fill words) and solid negative, which
+   takes the destructive fill (never lightened for dark) with its own words. Non-urgent states use the tint. */
+.piq-tag--negative.piq-tag--solid { --_hue: var(--piq-color-destructive, var(--piq-color-status-negative)); --_on: var(--piq-color-on-destructive, var(--piq-color-on-accent)); }
+
 /* ------------------------------------------------------------------ fields */
 
 .piq-field { display: grid; gap: var(--piq-space-2); min-width: 0; }
@@ -182,7 +244,7 @@
   margin: 0;
   border: var(--piq-check-border, 1.5px solid var(--piq-color-text-muted));
   border-radius: var(--piq-check-radius, 4px);
-  background: var(--piq-field-bg, var(--piq-color-surface));
+  background: var(--piq-check-bg, var(--piq-field-bg, var(--piq-color-surface)));
   cursor: pointer;
 }
 .piq-check__box::after {
@@ -223,9 +285,28 @@
   right: calc(var(--piq-field-padding-x, var(--piq-space-3)) + 2px);
   width: 0.45em;
   height: 0.45em;
-  border: solid currentColor;
+  border: 0 solid currentColor;
+  /* a theme's own chevron (field.chevron) turns this one off: a mask image is no border style, so the declaration
+     is invalid at computed-value time and the style falls back to none */
+  border-style: var(--piq-field-chevron, solid);
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+/* A theme may draw its own chevron instead: field.chevron, a mask image painted in currentColor, field.chevron-width
+   and -height its box, field.chevron-inset its distance from the field's end, centred on the field's height. Unset,
+   the mask is empty and nothing shows. */
+.piq-select::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--piq-field-chevron-inset, calc(var(--piq-field-padding-x, var(--piq-space-3)) + 2px));
+  z-index: 1;
+  width: var(--piq-field-chevron-width, 0.75em);
+  height: var(--piq-field-chevron-height, 0.45em);
+  background: currentColor;
+  transform: translateY(-50%);
+  mask: var(--piq-field-chevron, linear-gradient(transparent, transparent)) center / contain no-repeat;
   pointer-events: none;
 }
 .piq-select__input {
@@ -289,7 +370,7 @@
   margin: 0;
   border: var(--piq-check-border, 1.5px solid var(--piq-color-text-muted));
   border-radius: 50%;
-  background: var(--piq-field-bg, var(--piq-color-surface));
+  background: var(--piq-check-bg, var(--piq-field-bg, var(--piq-color-surface)));
   cursor: pointer;
 }
 .piq-radio::after {
@@ -511,6 +592,13 @@
   cursor: pointer;
 }
 .piq-toast__action:hover { --_state: 12%; }
+/* A warning: the negative status's body with words on it, its Undo in the same words. */
+.piq-toast--warning {
+  border-left-color: var(--piq-toast-warning-bg, var(--piq-color-status-negative));
+  background: var(--piq-toast-warning-bg, var(--piq-color-status-negative));
+  color: var(--piq-toast-warning-fg, var(--piq-color-on-accent));
+}
+.piq-toast--warning .piq-toast__action { color: inherit; }
 .piq-toast__action:focus-visible { outline: var(--piq-focus-ring); outline-offset: 0; }
 
 /* ------------------------------------------------------ loading and progress */
@@ -936,12 +1024,16 @@ th[aria-sort="descending"] .piq-table__arrow { opacity: 1; }
   max-inline-size: calc(var(--piq-size-measure) / 2);
   padding: var(--piq-space-1) var(--piq-space-2);
   border-radius: var(--piq-radius-control);
-  background: var(--piq-color-text-strong);
-  color: var(--piq-color-ground);
+  background: var(--piq-tooltip-bg, var(--piq-color-text-strong));
+  color: var(--piq-tooltip-fg, var(--piq-color-ground));
   font-size: var(--piq-font-size-small);
   line-height: var(--piq-line-height-tight);
 }
 .piq-tooltip[data-placement="bottom"] { inset-block: 100% auto; translate: -50% var(--piq-space-1); }
+.piq-tooltip--warning {
+  background: var(--piq-tooltip-warning-bg, var(--piq-color-status-negative));
+  color: var(--piq-tooltip-warning-fg, var(--piq-color-on-accent));
+}
 .piq-tooltip[hidden] { display: none; }
 
 /* -------------------------------------------------------------- pagination */

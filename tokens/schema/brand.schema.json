@@ -64,7 +64,8 @@
             "stance-recommended": { "$ref": "#/$defs/colour", "description": "Optional: a recommendation's stance, recommended (default: color.status-positive)." },
             "stance-conditional": { "$ref": "#/$defs/colour", "description": "Optional: a recommendation's stance, use with conditions (default: color.status-info)." },
             "stance-watch": { "$ref": "#/$defs/colour", "description": "Optional: a recommendation's stance, watch (default: color.status-caution)." },
-            "stance-avoid": { "$ref": "#/$defs/colour", "description": "Optional: a recommendation's stance, avoid (default: color.status-negative)." }
+            "stance-avoid": { "$ref": "#/$defs/colour", "description": "Optional: a recommendation's stance, avoid (default: color.status-negative)." },
+            "status-caution-ink": { "$ref": "#/$defs/colour", "description": "Optional: caution as words and thin marks, for a brand whose caution colour is a pale fill that cannot be text (default: color.status-caution)." }
           },
           "patternProperties": {
             "^(status-(positive|caution|negative|info)|series-[1-8])$": { "$ref": "#/$defs/colour", "description": "Optional: replaces the SDK's default status or series colour (tokens/dataviz.json) in this appearance only (FEAT-017 VIZ-06)." }

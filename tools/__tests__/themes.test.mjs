@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ComposeError, anatomyOf, defaultAppearance, load, resolvedJson, themeAppearances, themeCss } from "../../packages/tokens/compose.mjs";
+import { ratio, solid } from "../contrast.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const src = load(join(ROOT, "tokens"), join(ROOT, "brand"));
@@ -85,6 +86,91 @@ describe("theme CSS", () => {
     assert.match(css, /--piq-button-height-small: 32px;/);
     assert.match(css, /--piq-color-stance-watch: #7A736D;/);
     assert.match(css, /--piq-icon-set: synaptiq;/);
+  });
+
+  // owner, 2026-12-10: caution is Amber in both appearances, written in Iron in light; one red (Lava); no Jasper, and
+  // Apricot Ink only inside the official logo artwork
+  test("vk-synaptiq: Amber caution in both appearances, one red, no Jasper or Apricot Ink colour", () => {
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      assert.equal(t["piq-color-status-caution"], "#FAB219", `${ap} caution`);
+      assert.ok(ratio(solid(t["piq-color-status-caution-ink"]), solid(t["piq-color-ground"])) >= 4.5, `${ap} caution ink as words`);
+      assert.ok(ratio(solid(t["piq-color-text-strong"]), "#FAB219") >= 4.5 || ap === "dark", "Iron words on Amber");
+      for (const [k, v] of Object.entries(t)) assert.doesNotMatch(String(v), /#C4463F|#F7CFA5/i, `--${k} is Jasper or Apricot Ink`);
+    }
+    assert.equal(resolvedJson(src, "vk-synaptiq", "light")["piq-color-status-caution-ink"], "#282828");
+    for (const f of ["brands/vk-synaptiq.brand.json", "themes/vk-synaptiq.theme.json"]) {
+      assert.doesNotMatch(readFileSync(join(ROOT, "tokens", f), "utf8"), /jasper/i, `${f} names Jasper`);
+    }
+  });
+
+  // owner, 2026-12-10: toasts and tooltips Iron with white words in light, white with Blackwood words in dark; a
+  // warning tone in Lava with white; unchecked boxes white; the dropdown's chevron the brand's open chevron
+  test("vk-synaptiq: toasts and tooltips, their warning tone, white checkboxes and the open chevron", () => {
+    const want = { light: ["#282828", "#FFFFFF"], dark: ["#FFFFFF", "#121212"] };
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      const g = (n) => solid(t[`piq-${n}`]);
+      for (const w of ["toast", "tooltip"]) {
+        assert.deepEqual([g(`${w}-bg`), g(`${w}-fg`)], want[ap], `${ap} ${w}`);
+        assert.deepEqual([g(`${w}-warning-bg`), g(`${w}-warning-fg`)], ["#DB1F26", "#FFFFFF"], `${ap} warning ${w}`);
+        assert.ok(ratio(g(`${w}-warning-fg`), g(`${w}-warning-bg`)) >= 4.5, `${ap} warning ${w} contrast`);
+        assert.ok(ratio(g(`${w}-fg`), g(`${w}-bg`)) >= 4.5, `${ap} ${w} contrast`);
+      }
+      assert.equal(g("toast-action-fg"), want[ap][1], `${ap} toast action`);
+      assert.equal(g("check-bg"), g("color-surface"), `${ap} unchecked box`);
+      const edge = solid(/(#[0-9A-F]{6}|color-mix\(.*\))$/i.exec(t["piq-check-border"])?.[1]);
+      assert.ok(edge && ratio(edge, g("color-surface")) >= 3, `${ap} a box's edge against a card: ${edge}`);
+    }
+    assert.equal(resolvedJson(src, "vk-synaptiq", "light")["piq-check-bg"], "#FFFFFF");
+    const chevron = resolvedJson(src, "vk-synaptiq", "light")["piq-field-chevron"];
+    assert.match(chevron, /^url\("data:image\/svg\+xml,.*rotate\(90\).*M2\.47 3\.127 L11\.141 12\.665/, "A-003, turned down");
+  });
+
+  test("vk-synaptiq: every tag tone's words keep 4.5:1 on its tint, and the solid tones on their fill", () => {
+    const mix = (a, p, b) => solid(`color-mix(in srgb, ${a} ${p}%, ${b})`);
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      const g = (n) => solid(t[`piq-${n}`]);
+      const pct = (n) => parseFloat(t[`piq-tag-${n}`]);
+      const strong = g("color-text-strong");
+      // [hue, the colour the words deepen from, the words' share, the colour on it when solid]
+      const tones = {
+        positive: [g("color-series-3")],
+        caution: [g("color-status-caution"), g("color-status-caution-ink"), , g("color-on-primary-fill")],
+        negative: [g("color-status-negative"), , , g("color-on-destructive"), g("color-destructive")],
+        info: [g("color-status-info"), , , g("color-on-accent")],
+        ...Object.fromEntries([[1, 7], [2, 5], [3, 1], [4, 2]].map(([i, s]) => [`category-${i}`, [g(`color-series-${s}`), , pct("category-ink")]])),
+        "category-5": [mix(g("color-series-7"), 50, g("color-series-1")), , pct("category-ink")],
+        "category-6": [mix(g("color-series-5"), 50, g("color-series-2")), , pct("category-ink")],
+        amber: [g("color-status-caution"), strong, , g("color-on-primary-fill")],
+        sky: [g("color-primary-fill"), strong, , g("color-on-primary-fill")],
+        arctic: [g("color-highlight"), strong, , g("color-on-primary-fill")],
+        agave: [g("color-sequential")],
+        stone: [g("color-stance-watch")],
+        navy: [g("state-evaluation"), , , g("color-on-accent")],
+      };
+      // the caution and amber tags: a 22% tint with Iron words in light; in dark a 10% tint inside a full Amber edge,
+      // with Amber words, so they blend in and stay yellow (owner, 2026-12-10)
+      const amberTint = t["piq-tag-amber-tint"] ? parseFloat(t["piq-tag-amber-tint"]) : pct("tint");
+      assert.equal(amberTint, ap === "dark" ? 10 : 22, `${ap} amber tint`);
+      assert.equal(parseFloat(t["piq-tag-amber-edge"]), ap === "dark" ? 100 : 70, `${ap} amber edge`);
+      assert.equal(g("tag-amber-fg"), ap === "dark" ? "#FAB219" : "#282828", `${ap} amber words`);
+      if (ap === "dark") assert.equal(mix("#FAB219", 10, g("color-surface")), "#3D3627", "the dark Amber tint");
+      for (const [tone, [hue, ink = hue, share = pct("ink"), on, solidFill = hue]] of Object.entries(tones)) {
+        const amber = tone === "caution" || tone === "amber";
+        const fill = mix(hue, amber ? amberTint : pct("tint"), g("color-surface"));
+        const words = amber && t["piq-tag-amber-fg"] ? g("tag-amber-fg") : mix(ink, share, strong);
+        assert.ok(ratio(words, fill) >= 4.5, `${ap} ${tone}: ${words} on ${fill} is ${ratio(words, fill).toFixed(2)}:1`);
+        if (on) assert.ok(ratio(on, solidFill) >= 4.5, `${ap} solid ${tone}: ${on} on ${solidFill} is ${ratio(on, solidFill).toFixed(2)}:1`);
+      }
+      assert.ok(ratio(g("color-text-muted"), g("color-surface")) >= 4.5, `${ap} neutral`);
+      // the two warning tags, the same in both appearances (owner, 2026-12-10): solid caution is Amber with Iron
+      // words (8.0:1); solid negative is Lava, never lightened, with white words (4.96:1)
+      assert.deepEqual([g("color-status-caution"), g("color-on-primary-fill")], ["#FAB219", "#282828"], `${ap} yellow warning tag`);
+      assert.deepEqual([g("color-destructive"), g("color-on-destructive")], ["#DB1F26", "#FFFFFF"], `${ap} Lava warning tag`);
+      assert.ok(ratio("#282828", "#FAB219") >= 8 && ratio("#FFFFFF", "#DB1F26") >= 4.9);
+    }
   });
 });
 

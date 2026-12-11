@@ -9,8 +9,8 @@ import { CVD_FLOOR, DIAGRAM_PAIRS, NORMAL_FLOOR, SERIES, deltaE, measure, solid 
    nothing to say about it. */
 
 const GROUPS = [
-  ["Status", "Outcomes: a target met or missed, a rating, a state reached. Each colour is text on the ground and a card, and a mark on its own fill beside a label in body text.",
-    ["positive", "caution", "negative", "info"].flatMap((s) => [`status-${s}`, `status-${s}-subtle`])],
+  ["Status", "Outcomes: a target met or missed, a rating, a state reached. Each colour is text on the ground and a card, and a mark on its own fill beside a label in body text; caution is held to that in its ink, which is the caution colour itself unless the brand's caution is a pale fill.",
+    ["positive", "caution", "negative", "info"].flatMap((s) => [`status-${s}`, ...(s === "caution" ? ["status-caution-ink"] : []), `status-${s}-subtle`])],
   ["Series", "Categorical data and timeline lanes, assigned in this order and never cycled.", SERIES.map((s) => s.replace("piq-color-", ""))],
   ["Regions", "Groups, zones and bands, deepening from the ground.", [1, 2, 3].map((i) => `diagram-region-${i}`)],
   ["Edges", "Strong for actions and the main flow, the default for data, muted (and dashed) for returns and control.", ["diagram-edge-strong", "diagram-edge", "diagram-edge-muted"]],
@@ -33,12 +33,15 @@ function Token({ tokens, name }) {
   const css = `piq-color-${name}`;
   const value = tokens[css];
   const hex = solid(value);
-  const w = worst(tokens, css);
+  // Caution is held to its pairings in its ink; where the ink is the caution colour itself, those are its own.
+  const ink = "piq-color-status-caution-ink";
+  const w = worst(tokens, css) ?? (name === "status-caution" && tokens[ink] === value ? worst(tokens, ink) : null);
   return (
     <li className="tp-viz__token" data-token={css}>
       <span className="tb-swatch" style={{ background: `var(--${css})` }} />
       <span className="tp-viz__name"><code>--{css}</code>{hex !== value && <code className="tp-viz__mix">{value}</code>}</span>
       <code>{hex ?? value}</code>
+      {!w && name === "status-caution" && <span className="tp-viz__verdict">A fill and an icon's colour: caution is measured as words and marks in --piq-color-status-caution-ink</span>}
       {w && <span className="tp-viz__verdict">{w.ratio === null ? "Not measurable" : `${w.ratio.toFixed(2)}:1`} · {w.label} · {w.ratio !== null && w.ratio >= w.floor ? "passes" : "fails"} {w.floor}:1</span>}
     </li>
   );

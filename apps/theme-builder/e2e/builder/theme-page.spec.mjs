@@ -164,7 +164,7 @@ test.describe("A theme's page", () => {
     const errors = watch(page);
     const diagram = Object.entries(JSON.parse(readFileSync(join(REPO, "tokens/names.json"), "utf8")).tokens)
       .filter(([p]) => /^color\.(status|series|diagram|lifecycle)-/.test(p)).map(([p]) => `piq-${p.replace(/\./g, "-")}`);
-    expect(diagram).toHaveLength(25);
+    expect(diagram).toHaveLength(26);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/?theme=vk-praxis-carbon");
     await page.getByRole("radiogroup", { name: "Theme appearance" }).getByRole("radio", { name: "Light" }).click();

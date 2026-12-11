@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/brand.schema.json",
-  "$description": "Copy of the synaptiq brand to adjust on the vk/adjustments branch. Synaptiq, from synaptiq.ai and the Synaptiq Design System (brand guide v1.1). Light is the brand as published: white ground, Soil text, Jasper links and calls to action, Arctic and Apricot Ink as supporting colours. Synaptiq defines no dark mode; the dark appearance is derived here (Soil grounds, Apricot Ink as the accent) and should be reviewed by the brand owner. Operator-approved 2026-10-06: the derived dark appearance, the darkened Grapefruit 'limited' state, and Google font stand-ins for the licensed faces. Atlas's look (2026-11-19): neutral greys and Iron text in light; Blackwood, Shadow and Iron with Sky in dark; Lava for errors; Sky primary fills, Arctic highlights and an Agave scale.",
+  "$description": "Copy of the synaptiq brand to adjust on the vk/adjustments branch. Synaptiq, from synaptiq.ai and the Synaptiq Design System (brand guide v1.1). Light: a 4% grey ground, white cards, Iron text, a deepened Arctic accent for links, focus and selection, Sky primary fills and Arctic highlights. Synaptiq defines no dark mode; the dark appearance is derived here (Blackwood, Shadow and Iron grounds, Sky as the accent) and should be reviewed by the brand owner. One red only (owner, 2026-12-10): Lava #DB1F26, with its deepened and lightened text steps, is the only red, kept for warnings, errors and destructive actions. Apricot Ink is not a UI colour (owner, 2026-12-10); it stays only inside the official logo artwork. Caution is Amber #FAB219 in both appearances. Operator-approved 2026-10-06: the derived dark appearance, the darkened Grapefruit 'limited' state, and Google font stand-ins for the licensed faces. Atlas's look (2026-11-19): neutral greys and Iron text in light; Blackwood, Shadow and Iron with Sky in dark; Lava for errors; Sky primary fills, Arctic highlights and an Agave scale.",
   "name": "vk-synaptiq",
   "title": "vk-Synaptiq",
   "appearances": {
@@ -44,11 +44,11 @@
         },
         "accent": {
           "$value": "#4D728F",
-          "$description": "Not red: color.red-reserved keeps red for errors, warnings and delete, so links, selection, focus and kickers use Arctic, the brand's cool supporting colour (#A1B8CA), deepened to read as text (was Jasper #C4463F, which stays the critical status). At least 4.7:1 on every ground and surface."
+          "$description": "Arctic, the brand's cool supporting colour (#A1B8CA), deepened to read as text: links, selection, focus and kickers. Not red: color.red-reserved keeps red (Lava) for warnings, errors and destructive actions. At least 4.7:1 on every ground and surface."
         },
         "on-accent": {
           "$value": "#FFFFFF",
-          "$description": "White, as on the site's Jasper buttons."
+          "$description": "White on the deepened Arctic accent."
         },
         "border": {
           "$value": "#D6D6D6",
@@ -57,6 +57,14 @@
         "status-negative": {
           "$value": "#DB1F26",
           "$description": "Lava #DB1F26: destructive actions and errors; 4.96:1 on white, and white on it."
+        },
+        "status-caution": {
+          "$value": "#FAB219",
+          "$description": "Amber #FAB219 in both appearances (owner, 2026-12-10): the caution colour is never the brown. A fill and an icon's colour, never words on its own: pair it with Iron/text-strong words, or draw it on a tint. Words that say caution use color.status-caution-ink."
+        },
+        "status-caution-ink": {
+          "$value": "#282828",
+          "$description": "Iron #282828: caution as words and thin marks in light, where Amber is 1.9:1 on white; the Amber fill or icon beside it says caution (owner, 2026-12-10: never the brown). 14.0:1 on the 4% grey."
         },
         "primary-fill": {
           "$value": "#B5DCEC",
@@ -132,7 +140,7 @@
         },
         "logo-image": {
           "$value": "../../brand/synaptiq/logo-on-light.svg",
-          "$description": "The horizontal logo, synaptiq-logo-rgb_full-color-horizontal.svg from the Synaptiq Logo Pack 08/18/21, DIGITAL-RGB/HEX SVG, framed to its drawn bounds plus 4 units."
+          "$description": "The horizontal logo, synaptiq-logo-rgb_full-color-horizontal.svg from the Synaptiq Logo Pack 08/18/21, DIGITAL-RGB/HEX SVG, framed to its drawn bounds plus 4 units. The official artwork is used unchanged (its Apricot Ink stays inside the logo only)."
         },
         "logo-aspect": {
           "$value": "4.097",
@@ -184,11 +192,11 @@
         },
         "structure": {
           "$value": "#B5DCEC",
-          "$description": "Sky #B5DCEC in place of Apricot Ink: filled buttons and selections; 10.1:1 on Iron, and Iron on it."
+          "$description": "Sky #B5DCEC: filled buttons and selections; 10.1:1 on Iron, and Iron on it."
         },
         "accent": {
           "$value": "#B5DCEC",
-          "$description": "Sky #B5DCEC in place of Apricot Ink: links, focus rings, outlines and accent text."
+          "$description": "Sky #B5DCEC: links, focus rings, outlines and accent text."
         },
         "on-accent": {
           "$value": "#282828",
@@ -201,6 +209,14 @@
         "status-negative": {
           "$value": "#E7676B",
           "$description": "Lava with 32% white: Lava itself is 2.97:1 on Iron, too dark for red text on dark; 4.6:1 on Iron."
+        },
+        "status-caution": {
+          "$value": "#FAB219",
+          "$description": "Amber #FAB219 in both appearances (owner, 2026-12-10): the caution colour is never the brown. A fill and an icon's colour, never words on its own: pair it with Iron/text-strong words, or draw it on a tint. Words that say caution use color.status-caution-ink."
+        },
+        "status-caution-ink": {
+          "$value": "#FAB219",
+          "$description": "Amber #FAB219: on dark it reads as words too (9.6:1 on Iron)."
         },
         "primary-fill": {
           "$value": "#B5DCEC",
@@ -271,12 +287,12 @@
       },
       "brand": {
         "logo-paint": {
-          "$value": "#F7CFA5",
-          "$description": "Apricot Ink: the mark on dark."
+          "$value": "#A1B8CA",
+          "$description": "Arctic: the mark painted flat on dark. Apricot Ink is not a UI colour (owner, 2026-12-10); it stays only inside the official logo artwork."
         },
         "logo-image": {
           "$value": "../../brand/synaptiq/logo-on-dark.svg",
-          "$description": "The horizontal logo, synaptiq-logo-rgb_apricot-white-horizontal.svg from the Synaptiq Logo Pack 08/18/21, DIGITAL-RGB/HEX SVG, framed to its drawn bounds plus 4 units."
+          "$description": "The horizontal logo for dark grounds, synaptiq-logo-rgb_apricot-white-horizontal.svg from the Synaptiq Logo Pack 08/18/21, DIGITAL-RGB/HEX SVG, framed to its drawn bounds plus 4 units. The official artwork is used unchanged, so its Apricot Ink stays inside the logo only."
         },
         "logo-aspect": {
           "$value": "4.097",
@@ -284,7 +300,7 @@
         },
         "mark-image": {
           "$value": "../../brand/synaptiq/mark-on-dark.svg",
-          "$description": "The butterfly logomark, synaptiq-logo-rgb_apricot-white-logomark.svg from the logo pack, framed square about its drawn bounds."
+          "$description": "The butterfly logomark for dark grounds, synaptiq-logo-rgb_apricot-white-logomark.svg from the logo pack, framed square about its drawn bounds; the official artwork, unchanged."
         },
         "favicon": {
           "$value": "../../brand/synaptiq/mark-on-dark.svg",

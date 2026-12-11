@@ -17,6 +17,66 @@
       "tier": "component",
       "css0": "badge-radius"
     },
+    "tag.radius": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.padding-x": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.font-size": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.font-weight": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.line-height": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.letter-spacing": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.text-transform": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.tint": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.edge": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.ink": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.category-ink": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.positive": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.amber-tint": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.amber-edge": {
+      "tier": "component",
+      "css0": null
+    },
+    "tag.amber-fg": {
+      "tier": "component",
+      "css0": null
+    },
     "border.default": {
       "tier": "role",
       "css0": "border"
@@ -165,6 +225,10 @@
       "tier": "component",
       "css0": "check-size"
     },
+    "check.bg": {
+      "tier": "component",
+      "css0": null
+    },
     "choice-picker.border": {
       "tier": "component",
       "css0": "seg-outline"
@@ -285,6 +349,10 @@
       "tier": "role",
       "css0": null
     },
+    "color.status-caution-ink": {
+      "tier": "role",
+      "css0": null
+    },
     "color.ground": {
       "tier": "role",
       "css0": "paper"
@@ -388,6 +456,22 @@
     "field.radius": {
       "tier": "component",
       "css0": "field-radius"
+    },
+    "field.chevron": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-width": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-height": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-inset": {
+      "tier": "component",
+      "css0": null
     },
     "focus.offset": {
       "tier": "role",
@@ -820,6 +904,30 @@
     "toast.stripe-width": {
       "tier": "component",
       "css0": "toast-stripe"
+    },
+    "toast.warning-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "toast.warning-fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.warning-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.warning-fg": {
+      "tier": "component",
+      "css0": null
     },
     "icon.set": {
       "tier": "component",
