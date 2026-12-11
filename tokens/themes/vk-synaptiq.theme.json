@@ -304,6 +304,10 @@
         },
         "letter-spacing": {
           "$value": "0.08em"
+        },
+        "info-edge": {
+          "$value": "transparent",
+          "$description": "No edge on an info pill in light: every fill shows on the light grounds."
         }
       },
       "badge": {
@@ -828,6 +832,12 @@
           "amber-fg": {
             "$value": "{color.status-caution}",
             "$description": "Amber #FAB219 words on the 10% tint, 6.5:1."
+          }
+        },
+        "pill": {
+          "info-edge": {
+            "$value": "{color.highlight}",
+            "$description": "In dark, a 1px Arctic edge around the Soil, Iron, Shadow and Blackwood info pills, which would vanish on the dark grounds (1.0 to 1.3:1); Arctic is 7.2:1 on Iron and 9.1:1 on Blackwood (owner, 2026-12-11)."
           }
         }
       }

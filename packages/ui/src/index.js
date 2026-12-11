@@ -12,6 +12,7 @@ export { ChoicePicker } from "./widgets/ChoicePicker.jsx";
 export { DataTable } from "./widgets/DataTable.jsx";
 export { DatePicker, DateRangePicker } from "./widgets/DatePicker.jsx";
 export { Dialog } from "./widgets/Dialog.jsx";
+export { INFO_PILL_COLORS, InfoPill } from "./widgets/InfoPill.jsx";
 export { MenuButton } from "./widgets/MenuButton.jsx";
 export { Notice } from "./widgets/Notice.jsx";
 export { Pagination } from "./widgets/Pagination.jsx";

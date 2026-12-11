@@ -125,6 +125,50 @@
       "tier": "brand",
       "css0": "mark-mask"
     },
+    "brand.swatch-soil": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-navy": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-iron": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-shadow": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-blackwood": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-agave": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-stone": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-arctic": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-sky": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-mint": {
+      "tier": "brand",
+      "css0": null
+    },
+    "brand.swatch-white": {
+      "tier": "brand",
+      "css0": null
+    },
     "button.font-size": {
       "tier": "component",
       "css0": "btn-size"
@@ -660,6 +704,10 @@
     "pill.text-transform": {
       "tier": "component",
       "css0": "pill-transform"
+    },
+    "pill.info-edge": {
+      "tier": "component",
+      "css0": null
     },
     "progress.fill-bg": {
       "tier": "component",

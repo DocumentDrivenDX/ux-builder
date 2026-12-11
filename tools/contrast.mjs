@@ -41,6 +41,13 @@ export const PAIRS = [
   ["piq-table-header-fg", "piq-table-header-bg", "table header"],
   ["piq-menu-item-selected-fg", "piq-menu-item-selected-bg", "selected list item"],
   ["piq-color-text", "piq-menu-bg", "list item"],
+  // InfoPill (2026-12-11): each brand swatch with its words. A brand that sets no swatches gets the accent and the
+  // primary fill with their own words, pairings above, so it is skipped here.
+  ...["soil", "navy", "iron", "shadow", "blackwood", "agave", "stone"].map((c) => ["piq-brand-swatch-white", `piq-brand-swatch-${c}`, `info pill: ${c}`]),
+  ...["arctic", "sky", "mint"].map((c) => ["piq-brand-swatch-iron", `piq-brand-swatch-${c}`, `info pill: ${c}`]),
+  // The dark-ground edge around the darkest info pills, where a theme sets one; none (transparent) has nothing to measure.
+  ["piq-pill-info-edge", "piq-color-ground", "info pill edge on the ground"],
+  ["piq-pill-info-edge", "piq-color-surface", "info pill edge on a card"],
 ];
 
 export const hex = (v) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v ?? "");

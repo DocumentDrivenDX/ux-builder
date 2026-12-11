@@ -51,6 +51,9 @@ import { ThemeProvider } from "@ux-builder/ui";
   help in `hint`.
 - **A list of records**: `<DataTable>` with `columns` and `rows`; statuses
   in a cell with `<StatusPill>`.
+- **A label**: a status or a category, `<Tag tone="…">`; a label in a brand
+  colour, `<InfoPill color="…">` (no dot, never a status). `<Tag tone="negative">`,
+  tinted or solid, is for warnings and errors only, never a plain category.
 - **A message in the page**: `<Notice tone="warning">`; after an action,
   `useToast()`.
 - **An icon**: `<Icon name="search" />`; give it a `label` when it is the
@@ -127,6 +130,7 @@ Nothing in the trace is sent anywhere; the app's owner shares episodes by choice
 | `<Dialog>` | `open = false, onClose, title, description, actions, closeLabel = "Close", initialFocus, role, className, children` | A modal dialog in the middle of the screen: a short task or a decision. The page behind is inert, focus moves in (to initialFocus, a ref, if given) and returns to what opened it; Escape or the close button calls onClose. |
 | `<Favicon>` | `—` | Keeps the page's icon on the theme's favicon, for a page that sets data-theme and data-appearance on <html> without a ThemeProvider; renders nothing. |
 | `<Icon>` | `name, icon, set, size = "1em", label, className = ""` | An icon by shared name (ICON_NAMES) or registered name, or an icon from @ux-builder/ui/icons passed as icon, drawn in the theme's icon set, the text colour and 1em; decorative unless label names it. |
+| `<InfoPill>` | `color = "navy", children` | An info pill: a label in a brand colour, in the status pill's shape and spaced capitals but with no dot, its fill the colour itself in light and dark. It names a kind of thing (a type, a track, a team), never a status (use StatusPill) and never a warning (use Tag tone="caution" or tone="negative"). |
 | `<JourneyProvider>` | `sink, children` | Hands the app's own sink each journey event (journey-start, step, complete, abandon, error-shown, empty-result, no-results-search) for its own analytics: wrap the app, or the part a journey runs in. Without a sink it does nothing, and the SDK sends nothing anywhere. |
 | `<Logo>` | `variant = "logo", size = "md", label, fallback = "text", className = ""` | The active theme's logo, or its mark (variant="mark"), drawn from the brand's artwork; a brand without artwork gets its title as a wordmark in the logo colour, or nothing with fallback="none" (an app with its own name beside it: VIP List's header read "Plain VIP List"). |
 | `<MenuButton>` | `label, items = [], icon, variant = "secondary", size, align = "start", buttonLabel, className` | A button that opens a menu of actions: account, workspace, a page's or a row's "More". Keyboard as the WAI-ARIA Menu Button pattern: Enter, Space or Down opens on the first item, Up on the last; arrows, Home and End move; a letter jumps to the next item starting with it; Escape closes and returns focus to the button. |

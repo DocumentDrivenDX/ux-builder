@@ -4,7 +4,7 @@
     "v24.17.0",
     "11.13.0"
   ],
-  "content_hash": "163dd94d2ae56bb3689cbba38420ceec636d95717cb29b7d7553b06a917ff083",
-  "timestamp": "2026-12-11T04:06:43Z",
+  "content_hash": "881be989f3c535d92d5dd379c3e169cb35ca6aa1e6a3c5b8f5c5eec81d331b8c",
+  "timestamp": "2026-12-11T05:44:17Z",
   "command": "npm ci && npx playwright install chromium && npm run check && git checkout -- . && npm run e2e --workspace @ux-builder/theme-builder && npm run build-storybook --workspace @ux-builder/ui && node tools/build-pages.mjs _site && npm run test:storybook --workspace @ux-builder/ui && git checkout -- ."
 }

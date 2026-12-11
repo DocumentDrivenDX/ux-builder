@@ -1,5 +1,6 @@
 import { Button } from "./Button.jsx";
 import { Card } from "./Card.jsx";
+import { InfoPill, INFO_PILL_COLORS } from "./InfoPill.jsx";
 import { Notice } from "./Notice.jsx";
 import { StatusPill, STATES } from "./StatusPill.jsx";
 import { Tag, TAG_TONES } from "./Tag.jsx";
@@ -20,6 +21,10 @@ export const Notices = {
 
 export const StatusPills = {
   render: () => <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{Object.keys(STATES).map((s) => <StatusPill key={s} state={s} />)}</div>,
+};
+
+export const InfoPills = {
+  render: () => <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{INFO_PILL_COLORS.map((c) => <InfoPill key={c} color={c}>{c}</InfoPill>)}</div>,
 };
 
 export const Tags = {
