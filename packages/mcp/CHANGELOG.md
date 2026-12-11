@@ -1,5 +1,14 @@
 # @ux-builder/mcp
 
+## 0.7.11
+
+### Patch Changes
+
+- Updated dependencies [cb31a8b]
+- Updated dependencies [cb31a8b]
+  - @ux-builder/tokens@2.4.0
+  - @ux-builder/ui@0.21.0
+
 ## 0.7.10
 
 ### Patch Changes
