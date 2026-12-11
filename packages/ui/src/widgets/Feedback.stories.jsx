@@ -44,6 +44,7 @@ export const CardWithActions = {
 };
 
 export const ToastStatic = { name: "Toast", render: () => <div style={{ maxWidth: 420 }}><Toast message="Entry moved to review." actionLabel="Undo" /></div> };
+export const ToastWarning = { name: "Toast, warning", render: () => <div style={{ maxWidth: 420 }}><Toast tone="warning" message="Two entries could not be moved." actionLabel="Retry" /></div> };
 
 function Mover() {
   const { show } = useToast();

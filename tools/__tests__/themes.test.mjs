@@ -104,6 +104,29 @@ describe("theme CSS", () => {
     }
   });
 
+  // owner, 2026-12-10: toasts and tooltips Iron with white words in light, white with Blackwood words in dark; a
+  // warning tone in Lava with white; unchecked boxes white; the dropdown's chevron the brand's open chevron
+  test("vk-synaptiq: toasts and tooltips, their warning tone, white checkboxes and the open chevron", () => {
+    const want = { light: ["#282828", "#FFFFFF"], dark: ["#FFFFFF", "#121212"] };
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap);
+      const g = (n) => solid(t[`piq-${n}`]);
+      for (const w of ["toast", "tooltip"]) {
+        assert.deepEqual([g(`${w}-bg`), g(`${w}-fg`)], want[ap], `${ap} ${w}`);
+        assert.deepEqual([g(`${w}-warning-bg`), g(`${w}-warning-fg`)], ["#DB1F26", "#FFFFFF"], `${ap} warning ${w}`);
+        assert.ok(ratio(g(`${w}-warning-fg`), g(`${w}-warning-bg`)) >= 4.5, `${ap} warning ${w} contrast`);
+        assert.ok(ratio(g(`${w}-fg`), g(`${w}-bg`)) >= 4.5, `${ap} ${w} contrast`);
+      }
+      assert.equal(g("toast-action-fg"), want[ap][1], `${ap} toast action`);
+      assert.equal(g("check-bg"), g("color-surface"), `${ap} unchecked box`);
+      const edge = solid(/(#[0-9A-F]{6}|color-mix\(.*\))$/i.exec(t["piq-check-border"])?.[1]);
+      assert.ok(edge && ratio(edge, g("color-surface")) >= 3, `${ap} a box's edge against a card: ${edge}`);
+    }
+    assert.equal(resolvedJson(src, "vk-synaptiq", "light")["piq-check-bg"], "#FFFFFF");
+    const chevron = resolvedJson(src, "vk-synaptiq", "light")["piq-field-chevron"];
+    assert.match(chevron, /^url\("data:image\/svg\+xml,.*rotate\(90\).*M2\.47 3\.127 L11\.141 12\.665/, "A-003, turned down");
+  });
+
   test("vk-synaptiq: every tag tone's words keep 4.5:1 on its tint, and the solid tones on their fill", () => {
     const mix = (a, p, b) => solid(`color-mix(in srgb, ${a} ${p}%, ${b})`);
     for (const ap of ["light", "dark"]) {

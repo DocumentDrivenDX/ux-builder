@@ -17,7 +17,7 @@ export default { title: "Patterns/Extended screens", parameters: { layout: "padd
 
 const CITIES = ["Amsterdam", "Berlin", "Hong Kong", "London", "Los Angeles", "New York", "Paris", "Tokyo"].map((label, i) => ({ value: `c${i}`, label }));
 function ComboDemo() { const [v, setV] = useState(); return <Combobox label="Office" options={CITIES} value={v} onChange={setV} />; }
-export const ComboboxAndTooltip = { render: () => <div style={{ display: "grid", gap: "var(--piq-space-4)", maxInlineSize: "var(--piq-size-content-form)" }}><ComboDemo /><Tooltip content="Download the matter's documents"><Button variant="text" aria-label="Download"><Icon name="download" /></Button></Tooltip></div> };
+export const ComboboxAndTooltip = { render: () => <div style={{ display: "grid", gap: "var(--piq-space-4)", maxInlineSize: "var(--piq-size-content-form)" }}><ComboDemo /><Tooltip content="Download the matter's documents"><Button variant="text" aria-label="Download"><Icon name="download" /></Button></Tooltip><Tooltip tone="warning" content="Deleting removes every document in the matter"><Button variant="text" aria-label="Delete"><Icon name="delete" /></Button></Tooltip></div> };
 
 export const NewMatterWizard = { render: () => <Wizard title="New matter" steps={["Client", "Matter", "Billing"].map((t) => ({ id: t, title: t, content: <TextField label={`${t} name`} name={t} /> }))} review={(d) => <p>{`Client ${d.Client ?? ""}, matter ${d.Matter ?? ""}`}</p>} onSaveDraft={() => {}} /> };
 

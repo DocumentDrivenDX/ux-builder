@@ -187,7 +187,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--btn-hover-mix` | `state-layer.hover` | `--piq-state-layer-hover` | M3, Fluent, Carbon | Hover state layer: share of the label colour mixed over the container |
 | `--btn-press-mix` | `state-layer.press` | `--piq-state-layer-press` | M3, Fluent, Carbon | Pressed state layer |
 
-#### Components (129)
+#### Components (140)
 
 #### `button` (16)
 
@@ -253,7 +253,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | — | `tag.category-ink` | `--piq-tag-category-ink` | optional; else 60% in `ui.css` | The same for the category tones |
 | — | `tag.positive` | `--piq-tag-positive` | optional; else `color.status-positive` in `ui.css` | The positive tone's hue |
 
-#### `field` (16)
+#### `field` (20)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -273,8 +273,12 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--field-label-weight` | `field.label-font-weight` | `--piq-field-label-font-weight` | M3, Fluent, Carbon | Label weight |
 | `--field-label-tracking` | `field.label-letter-spacing` | `--piq-field-label-letter-spacing` | M3, Fluent, Carbon | Label letter spacing |
 | `--field-label-transform` | `field.label-text-transform` | `--piq-field-label-text-transform` | M3, Fluent, Carbon | Label case |
+| — | `field.chevron` | `--piq-field-chevron` | optional; else none (the drawn chevron) in `ui.css` | A dropdown's own chevron: a mask image painted in the field's ink, in place of the drawn one |
+| — | `field.chevron-width` | `--piq-field-chevron-width` | optional; else 0.75em in `ui.css` | Width of the theme's chevron |
+| — | `field.chevron-height` | `--piq-field-chevron-height` | optional; else 0.45em in `ui.css` | Height of the theme's chevron |
+| — | `field.chevron-inset` | `--piq-field-chevron-inset` | optional; else the field's padding + 2px in `ui.css` | Distance of the theme's chevron from the field's end |
 
-#### `check` (5)
+#### `check` (6)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -283,6 +287,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--check-border` | `check.border` | `--piq-check-border` | M3, Fluent, Carbon | Checkbox and radio border |
 | `--check-on-bg` | `check.checked-bg` | `--piq-check-checked-bg` | M3, Fluent, Carbon | Checked fill (radio dot) |
 | `--check-on-fg` | `check.checked-fg` | `--piq-check-checked-fg` | M3, Fluent, Carbon | Checkmark colour |
+| — | `check.bg` | `--piq-check-bg` | optional; else `field.bg` in `ui.css` | Fill of an unchecked box or radio button |
 
 #### `switch` (11)
 
@@ -356,7 +361,7 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--notice-bg` | `notice.bg` | `--piq-notice-bg` | M3, Fluent, Carbon | Fill before tinting |
 | `--notice-tint` | `notice.tone-mix` | `--piq-notice-tone-mix` | M3, Fluent, Carbon | Share of the tone colour in the fill |
 
-#### `toast` (6)
+#### `toast` (8)
 
 | Current | New path | New CSS variable | Defined in | Meaning |
 |---|---|---|---|---|
@@ -366,6 +371,19 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--toast-radius` | `toast.radius` | `--piq-toast-radius` | M3, Fluent, Carbon | Corner radius |
 | `--toast-shadow` | `toast.shadow` | `--piq-toast-shadow` | M3, Fluent, Carbon | Elevation |
 | `--toast-stripe` | `toast.stripe-width` | `--piq-toast-stripe-width` | M3, Fluent, Carbon | Leading stripe width |
+| — | `toast.warning-bg` | `--piq-toast-warning-bg` | optional; else `color.status-negative` in `ui.css` | Fill of a warning toast (`tone="warning"`) |
+| — | `toast.warning-fg` | `--piq-toast-warning-fg` | optional; else `color.on-accent` in `ui.css` | Words and action of a warning toast |
+
+#### `tooltip` (4)
+
+*[Added 2026-12-10]* `Tooltip`'s colours, and its `tone="warning"`. Unset, a tooltip looks as before.
+
+| Current | New path | New CSS variable | Defined in | Meaning |
+|---|---|---|---|---|
+| — | `tooltip.bg` | `--piq-tooltip-bg` | optional; else `color.text-strong` in `ui.css` | Fill |
+| — | `tooltip.fg` | `--piq-tooltip-fg` | optional; else `color.ground` in `ui.css` | Words |
+| — | `tooltip.warning-bg` | `--piq-tooltip-warning-bg` | optional; else `color.status-negative` in `ui.css` | Fill of a warning tooltip (`tone="warning"`) |
+| — | `tooltip.warning-fg` | `--piq-tooltip-warning-fg` | optional; else `color.on-accent` in `ui.css` | Words of a warning tooltip |
 
 #### `table` (13)
 

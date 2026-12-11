@@ -1779,6 +1779,10 @@
           "default": null
         },
         {
+          "name": "tone",
+          "default": null
+        },
+        {
           "name": "onMouseEnter",
           "default": null
         },
@@ -1827,6 +1831,10 @@
         {
           "name": "placement",
           "default": "\"top\""
+        },
+        {
+          "name": "tone",
+          "default": null
         },
         {
           "name": "className",
@@ -1885,7 +1893,7 @@
     {
       "name": "useToast",
       "type": "hook",
-      "purpose": "show({ message, actionLabel, onAction, duration }) a toast, or dismiss(id) one.",
+      "purpose": "show({ message, actionLabel, onAction, tone, duration }) a toast (tone \"warning\" for one in the warning colour), or dismiss(id) one.",
       "props": [],
       "source": "src/widgets/Toast.jsx",
       "import": "import { useToast } from \"@ux-builder/ui\";"
@@ -19252,6 +19260,14 @@
       "alias0": "--card-pad"
     },
     {
+      "name": "--piq-check-bg",
+      "path": "check.bg",
+      "group": "check",
+      "tier": "component",
+      "purpose": "Fill of an unchecked box or radio button",
+      "alias0": null
+    },
+    {
       "name": "--piq-check-border",
       "path": "check.border",
       "group": "check",
@@ -19858,6 +19874,38 @@
       "tier": "component",
       "purpose": "Bottom border colour on hover",
       "alias0": "--field-hover-edge"
+    },
+    {
+      "name": "--piq-field-chevron",
+      "path": "field.chevron",
+      "group": "field",
+      "tier": "component",
+      "purpose": "A dropdown's own chevron: a mask image painted in the field's ink, in place of the drawn one",
+      "alias0": null
+    },
+    {
+      "name": "--piq-field-chevron-height",
+      "path": "field.chevron-height",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Height of the theme's chevron",
+      "alias0": null
+    },
+    {
+      "name": "--piq-field-chevron-inset",
+      "path": "field.chevron-inset",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Distance of the theme's chevron from the field's end",
+      "alias0": null
+    },
+    {
+      "name": "--piq-field-chevron-width",
+      "path": "field.chevron-width",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Width of the theme's chevron",
+      "alias0": null
     },
     {
       "name": "--piq-field-focus-offset",
@@ -21194,6 +21242,54 @@
       "tier": "component",
       "purpose": "Leading stripe width",
       "alias0": "--toast-stripe"
+    },
+    {
+      "name": "--piq-toast-warning-bg",
+      "path": "toast.warning-bg",
+      "group": "toast",
+      "tier": "component",
+      "purpose": "Fill of a warning toast (`tone=\"warning\"`)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-toast-warning-fg",
+      "path": "toast.warning-fg",
+      "group": "toast",
+      "tier": "component",
+      "purpose": "Words and action of a warning toast",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tooltip-bg",
+      "path": "tooltip.bg",
+      "group": "tooltip",
+      "tier": "component",
+      "purpose": "Fill",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tooltip-fg",
+      "path": "tooltip.fg",
+      "group": "tooltip",
+      "tier": "component",
+      "purpose": "Words",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tooltip-warning-bg",
+      "path": "tooltip.warning-bg",
+      "group": "tooltip",
+      "tier": "component",
+      "purpose": "Fill of a warning tooltip (`tone=\"warning\"`)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tooltip-warning-fg",
+      "path": "tooltip.warning-fg",
+      "group": "tooltip",
+      "tier": "component",
+      "purpose": "Words of a warning tooltip",
+      "alias0": null
     }
   ],
   "interaction": {

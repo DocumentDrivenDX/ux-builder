@@ -36,7 +36,7 @@
       "propertyNames": {
         "description": "Role categories a design system owns, and component names. color, state, brand, font and palette are not a design system's: colours come from the brand, fonts from the fonts block.",
         "enum": ["font-size", "font-weight", "line-height", "letter-spacing", "space", "size", "radius", "border", "shadow", "focus", "state-layer",
-                 "button", "pill", "badge", "tag", "field", "check", "switch", "menu", "choice-picker", "card", "notice", "toast", "progress", "spinner", "skeleton", "table", "icon",
+                 "button", "pill", "badge", "tag", "field", "check", "switch", "menu", "choice-picker", "card", "notice", "toast", "tooltip", "progress", "spinner", "skeleton", "table", "icon",
                  "nav", "tabs", "page-header"]
       },
       "additionalProperties": {

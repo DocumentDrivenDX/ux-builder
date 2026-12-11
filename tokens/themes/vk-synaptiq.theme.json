@@ -423,6 +423,21 @@
         "label-text-transform": {
           "$value": "uppercase",
           "$description": "Field labels as ALL-CAPS captions."
+        },
+        "chevron": {
+          "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25.33 14.72'%3E%3Cpath transform='translate(25.33 0) rotate(90)' d='M2.47 3.127 L11.141 12.665 L2.47 22.203 L2.379 22.342 L2.335 22.502 L2.343 22.668 L2.402 22.823 L2.506 22.952 L2.644 23.043 L2.804 23.087 L2.97 23.079 L3.125 23.02 L3.254 22.917 L12.25 13.022 L12.298 12.96 L12.337 12.892 L12.365 12.819 L12.382 12.743 L12.388 12.665 L12.382 12.587 L12.365 12.511 L12.337 12.438 L12.298 12.37 L12.25 12.308 L3.254 2.413 L3.125 2.31 L2.97 2.251 L2.804 2.243 L2.644 2.287 L2.506 2.378 L2.402 2.507 L2.343 2.662 L2.335 2.828 L2.379 2.988 Z'/%3E%3C/svg%3E\")",
+          "$description": "A dropdown's chevron is the brand's open chevron (A-003, brand/synaptiq/icons/library/sA-003.svg, syn-A-003), turned to point down as the synaptiq chevron-down icon is (upstream #91); never a triangle (owner, 2026-12-03)."
+        },
+        "chevron-width": {
+          "$value": "20px",
+          "$description": "The owner's 20px chevron (Figma library, 2026-11-19), in the drawing's own proportions."
+        },
+        "chevron-height": {
+          "$value": "11.6px"
+        },
+        "chevron-inset": {
+          "$value": "{space.3}",
+          "$description": "16px in from the field's end (Figma library, 2026-11-19)."
         }
       },
       "check": {
@@ -444,6 +459,10 @@
         "checked-fg": {
           "$value": "{color.surface}",
           "$description": "Atlas: a white check on Arctic."
+        },
+        "bg": {
+          "$value": "{color.surface}",
+          "$description": "Unchecked boxes and radio buttons are filled white, not the fields' grey (owner, 2026-12-10); Iron in dark. Their 1.5px text-muted edge keeps them apart from a white card (14.0:1; 8.0:1 in dark)."
         }
       },
       "switch": {
@@ -603,13 +622,15 @@
       "toast": {
         "bg": {
           "$value": "{color.text-strong}",
-          "$description": "Soil: the design system's inverse surface."
+          "$description": "Iron #282828 with white words in light; white with Blackwood words in dark (owner, 2026-12-10)."
         },
         "fg": {
-          "$value": "{color.ground}"
+          "$value": "{color.surface}",
+          "$description": "White on Iron, 14.8:1."
         },
         "action-fg": {
-          "$value": "{color.ground}"
+          "$value": "{color.surface}",
+          "$description": "White on Iron, as the message."
         },
         "radius": {
           "$value": "4px"
@@ -619,6 +640,32 @@
         },
         "stripe-width": {
           "$value": "0"
+        },
+        "warning-bg": {
+          "$value": "{color.destructive}",
+          "$description": "Lava #DB1F26 in both appearances: a toast that warns (owner, 2026-12-10)."
+        },
+        "warning-fg": {
+          "$value": "{color.on-destructive}",
+          "$description": "White on Lava, 4.96:1."
+        }
+      },
+      "tooltip": {
+        "bg": {
+          "$value": "{color.text-strong}",
+          "$description": "Iron #282828 with white words in light; white with Blackwood words in dark (owner, 2026-12-10)."
+        },
+        "fg": {
+          "$value": "{color.surface}",
+          "$description": "White on Iron, 14.8:1."
+        },
+        "warning-bg": {
+          "$value": "{color.destructive}",
+          "$description": "Lava #DB1F26 in both appearances: a tooltip that warns (owner, 2026-12-10)."
+        },
+        "warning-fg": {
+          "$value": "{color.on-destructive}",
+          "$description": "White on Lava, 4.96:1."
         }
       },
       "table": {
@@ -740,6 +787,21 @@
           "border": {
             "$value": "1px solid color-mix(in srgb, {color.text-subtle} 32.5%, {color.border})",
             "$description": "A brighter card outline in dark, #616161 (Figma library, 2026-11-19); was #3E3E3E."
+          }
+        },
+        "toast": {
+          "fg": {
+            "$value": "{color.ground}",
+            "$description": "Blackwood #121212 on white in dark, 18.7:1."
+          },
+          "action-fg": {
+            "$value": "{color.ground}"
+          }
+        },
+        "tooltip": {
+          "fg": {
+            "$value": "{color.ground}",
+            "$description": "Blackwood #121212 on white in dark."
           }
         }
       }

@@ -140,9 +140,9 @@ Nothing in the trace is sent anywhere; the app's owner shares episodes by choice
 | `<TextArea>` | `label, hint, error, id, className = "", rows = 4` | Several lines of typed input with its label, and an optional hint or error. |
 | `<TextField>` | `label, hint, error, id, className = ""` | A single line of typed input with its label, and an optional hint or error. |
 | `<ThemeProvider>` | `theme, appearance = "system", tokens, favicon = true, onChange, as = "div", style, children` | Sets the theme and appearance (light, dark or system) for its subtree, and the page's favicon from the theme; pass tokens instead of theme for an embedded view. |
-| `<Toast>` | `message, actionLabel, onAction, onMouseEnter, onMouseLeave, onFocus, onBlur` | A short confirmation after an action, with Undo. The region is a polite live region, so a screen reader announces each toast without moving focus. |
+| `<Toast>` | `message, actionLabel, onAction, tone, onMouseEnter, onMouseLeave, onFocus, onBlur` | A short confirmation after an action, with Undo. The region is a polite live region, so a screen reader announces each toast without moving focus. |
 | `<ToastProvider>` | `children` | Holds the toasts for its subtree and shows them in a polite live region; wrap the app once. |
-| `<Tooltip>` | `content, children, placement = "top", className` | A short description of a control, shown while the pointer is over it or it has keyboard focus: the WAI-ARIA Tooltip pattern. The control points to it with aria-describedby; Escape hides it without moving focus; the pointer can move onto it without it closing (WCAG 1.4.13). |
+| `<Tooltip>` | `content, children, placement = "top", tone, className` | A short description of a control, shown while the pointer is over it or it has keyboard focus: the WAI-ARIA Tooltip pattern. The control points to it with aria-describedby; Escape hides it without moving focus; the pointer can move onto it without it closing (WCAG 1.4.13). |
 
 ### Layout
 
@@ -250,7 +250,7 @@ Spacing props (`gap`) are the theme's space steps, 0 to 8. Each design system ch
 - `useJourneySignal()`: For the SDK's own panels: report `type` for the current step while `when` holds. Outside a provider with a sink it does nothing.
 - `useJourneyStep()`: Mark the screen a component renders as step `step` of `journeyId` (the blueprint's IDs). The screen is the given one, else the page's data-piq-screen.
 - `useTheme()`: The nearest provider's theme: { theme, appearance, preference, themes, setTheme, setAppearance }. appearance is always "light" or "dark".
-- `useToast()`: show({ message, actionLabel, onAction, duration }) a toast, or dismiss(id) one.
+- `useToast()`: show({ message, actionLabel, onAction, tone, duration }) a toast (tone "warning" for one in the warning colour), or dismiss(id) one.
 
 ### Role tokens
 
@@ -271,7 +271,7 @@ Style your own markup with these. Each names a role; its value comes from the th
 - **state-layer**: `--piq-state-layer-hover`, `--piq-state-layer-press`
 - **state**: `--piq-state-closed`, `--piq-state-evaluation`, `--piq-state-limited`, `--piq-state-live`, `--piq-state-purchasing`
 
-Widget tokens (`badge`, `button`, `card`, `check`, `choice-picker`, `field`, `icon`, `menu`, `nav`, `notice`, `page-header`, `pill`, `progress`, `skeleton`, `spinner`, `switch`, `table`, `tabs`, `tag`, `toast`) belong to the widgets; style widgets through their props, not their tokens.
+Widget tokens (`badge`, `button`, `card`, `check`, `choice-picker`, `field`, `icon`, `menu`, `nav`, `notice`, `page-header`, `pill`, `progress`, `skeleton`, `spinner`, `switch`, `table`, `tabs`, `tag`, `toast`, `tooltip`) belong to the widgets; style widgets through their props, not their tokens.
 
 ### Icons
 

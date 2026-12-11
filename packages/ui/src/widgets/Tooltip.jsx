@@ -5,8 +5,9 @@ import { cloneElement, useEffect, useId, useRef, useState } from "react";
    it with aria-describedby; Escape hides it without moving focus; the pointer
    can move onto it without it closing (WCAG 1.4.13). It describes, it never
    names: an icon-only button still needs its own aria-label. children is the
-   one control; content is the text. */
-export function Tooltip({ content, children, placement = "top", className }) {
+   one control; content is the text; tone="warning" draws it in the warning
+   colour (tooltip.warning-bg and -fg). */
+export function Tooltip({ content, children, placement = "top", tone, className }) {
   const id = useId();
   const wrap = useRef(null);
   const [shown, setShown] = useState(false);
@@ -36,7 +37,7 @@ export function Tooltip({ content, children, placement = "top", className }) {
   return (
     <span ref={wrap} className={`piq-tooltip-anchor${className ? ` ${className}` : ""}`}>
       {child}
-      <span id={id} role="tooltip" className="piq-tooltip" data-placement={placement} hidden={!shown}>{content}</span>
+      <span id={id} role="tooltip" className={`piq-tooltip${tone === "warning" ? " piq-tooltip--warning" : ""}`} data-placement={placement} hidden={!shown}>{content}</span>
     </span>
   );
 }

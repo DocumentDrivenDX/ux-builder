@@ -213,6 +213,10 @@
       "tier": "component",
       "css0": "check-size"
     },
+    "check.bg": {
+      "tier": "component",
+      "css0": null
+    },
     "choice-picker.border": {
       "tier": "component",
       "css0": "seg-outline"
@@ -440,6 +444,22 @@
     "field.radius": {
       "tier": "component",
       "css0": "field-radius"
+    },
+    "field.chevron": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-width": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-height": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.chevron-inset": {
+      "tier": "component",
+      "css0": null
     },
     "focus.offset": {
       "tier": "role",
@@ -872,6 +892,30 @@
     "toast.stripe-width": {
       "tier": "component",
       "css0": "toast-stripe"
+    },
+    "toast.warning-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "toast.warning-fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.warning-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tooltip.warning-fg": {
+      "tier": "component",
+      "css0": null
     },
     "icon.set": {
       "tier": "component",
