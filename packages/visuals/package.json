@@ -1,5 +1,6 @@
 {
   "name": "@ux-builder/visuals",
+  "private": true,
   "version": "0.2.0",
   "license": "MIT OR Apache-2.0",
   "description": "Draw umf.visual documents (one picture described as data) in any ux-builder theme: SVG, Mermaid, plates and stepped presentations, with no browser at render time.",
