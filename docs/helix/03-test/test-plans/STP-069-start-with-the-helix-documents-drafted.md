@@ -2,7 +2,7 @@
 ddx:
   id: STP-069
   type: story-test-plan
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: US-069
@@ -13,6 +13,11 @@ ddx:
 ---
 
 # Story Test Plan: STP-069-start-with-the-helix-documents-drafted
+
+> **Retired 2026-12-12.** `@ux-builder/create-app`, the starter this plan
+> tests, was removed, with the tests named here. US-069 says what does its job
+> now. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
 
 ## Story Reference
 

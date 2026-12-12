@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-162-the-app-frame-is-the-person-s-choice
 
+> **Changed 2026-12-12.** The tests of the criteria US-162 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-162-the-app-frame-is-the-person-s-choice]]

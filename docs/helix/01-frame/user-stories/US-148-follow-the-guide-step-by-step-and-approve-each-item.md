@@ -2,7 +2,7 @@
 ddx:
   id: US-148
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -12,11 +12,17 @@ ddx:
 
 # US-148: Follow the guide step by step, and approve each item
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio's App Expert designs in conversation, and a
+> person approves by publishing a release. Nothing replaces approval item by
+> item. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-79
 **PRD Requirements**: FR-77
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

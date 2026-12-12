@@ -6,12 +6,11 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { assessCommands, blueprintCommands, designCommands } from "../../microsite-data.mjs";
+import { assessCommands, blueprintCommands } from "../../microsite-data.mjs";
 import { REPO, watch } from "../helpers.mjs";
 
 const read = (p) => readFileSync(join(REPO, p), "utf8");
 const rules = JSON.parse(read("packages/ui/catalogue.json")).interaction.rules;
-const tools = [...read("packages/mcp/server.mjs").matchAll(/registerTool\("([a-z_]+)"/g)].map((m) => m[1]);
 const open = (page, p) => page.goto(`/home.html?p=${p}`);
 const rows = (page, name) => page.getByRole("table", { name }).locator("tbody tr");
 
@@ -19,22 +18,18 @@ test.describe("The site's Reference and Proof pages", () => {
   test("the Reference and Proof landing pages list the generated pages", async ({ page }) => {
     const errors = watch(page);
     await open(page, "reference");
-    for (const t of ["Interaction rules", "Adaptive Cards", "Command line and MCP"]) await expect(page.getByRole("heading", { level: 3, name: t })).toBeVisible();
+    for (const t of ["Interaction rules", "Adaptive Cards", "Command line"]) await expect(page.getByRole("heading", { level: 3, name: t })).toBeVisible();
     await open(page, "proof");
     for (const t of ["Traceability", "Sources and licences"]) await expect(page.getByRole("heading", { level: 3, name: t })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("Command line and MCP: every MCP tool, and the commands' options", async ({ page }) => {
+  test("Command line: the commands and their options", async ({ page }) => {
     const errors = watch(page);
     await open(page, "reference/cli");
-    await expect(rows(page, "ux-builder-mcp tools")).toHaveCount(tools.length);
-    for (const t of tools) await expect(page.getByRole("table", { name: "ux-builder-mcp tools" }).getByText(t, { exact: true })).toBeVisible();
-    for (const o of ["--blueprint <file>", "--helix-offline", "--no-helix"]) await expect(page.getByRole("table", { name: "create-app options" }).getByText(o, { exact: true })).toBeVisible();
     await expect(page.getByRole("table", { name: "ux-builder-audit options" }).getByText("--write-baseline <f>", { exact: true })).toBeVisible();
     await expect(page.getByRole("table", { name: "assess subcommands" }).locator("tbody tr")).toHaveCount(assessCommands().commands.length);
     await expect(page.getByRole("table", { name: "ux-builder-blueprint commands" }).locator("tbody tr")).toHaveCount(blueprintCommands().commands.length);
-    await expect(page.getByRole("table", { name: "ux-builder-design commands" }).locator("tbody tr")).toHaveCount(designCommands().commands.length);
     expect(errors).toEqual([]);
   });
 

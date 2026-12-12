@@ -59,7 +59,7 @@ waiting. The pattern announces each finished reply once (WCAG 4.1.3).
 - [ ] **US-046-AC6** — Given a reply containing HTML, a script and a markdown link, when it renders, then no HTML or script reaches the DOM, the link is marked as leaving the app, and a code block has a copy control.
 - [ ] **US-046-AC7** — Given the conversation at compact and at expanded, when it renders, then it fills the screen at compact and is a side panel from expanded; as replies arrive the newest stays in view unless the user has scrolled up, when "Jump to latest" appears.
 - [ ] **US-046-AC8** — Given `@ux-builder/ui/assistant`, when its imports are read, then it imports no AI library; each adapter (AI SDK, assistant-ui) drives the same pattern, and an app importing no adapter installs no AI library.
-- [ ] **US-046-AC9** — Given the starter's assistant on either adapter with default settings, when a conversation runs, then no request goes to any vendor service and nothing reports usage.
+- [ ] **US-046-AC9** — Given the assistant on either adapter with default settings, when a conversation runs, then no request goes to any vendor service and nothing reports usage.
 - [ ] **US-046-AC10** — Given Compare and a theme page in the builder, when the Assistant screen is chosen, then a conversation with a tool call, sources and an approval shows in each palette and design system.
 
 ## Edge Cases

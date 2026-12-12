@@ -2,7 +2,7 @@
 ddx:
   id: US-170
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -14,11 +14,16 @@ ddx:
 
 # US-170: A prototype ends every step
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. In studio the draft app is the prototype, tried as
+> each role. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018
 **Feature Requirements**: GDL-84
 **PRD Requirements**: FR-89
 **Priority**: P0
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

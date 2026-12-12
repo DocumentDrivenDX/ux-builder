@@ -26,6 +26,11 @@ ddx:
 
 # Feature Specification: FEAT-008 — Interaction and information architecture: rules, blueprint and audit
 
+> **Changed 2026-12-12.** The MCP server and the starter were removed, so the
+> MCP answers in AGT-01 and the new-app path in ADP-01 no longer apply. The
+> rules, the blueprint check, the generated guidance and the audit are
+> unchanged.
+
 **Feature ID**: FEAT-008
 **Status**: Specified (ADR-025, 2026-10-20)
 **Priority**: P1 (rules, blueprint, agent tools, adoption, the first audit checks) / P2 (interaction checks that drive the app, an audit tool over MCP, the view audit)

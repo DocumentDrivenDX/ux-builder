@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-161-the-trial-s-findings-approvals-steps-and-measures-hold-up-in-a-real-session
 
+> **Changed 2026-12-12.** The tests of the criteria US-161 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-161-the-trial-s-findings-approvals-steps-and-measures-hold-up-in-a-real-session]]

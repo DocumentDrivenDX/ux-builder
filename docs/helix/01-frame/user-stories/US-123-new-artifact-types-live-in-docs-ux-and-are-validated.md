@@ -2,7 +2,7 @@
 ddx:
   id: US-123
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -14,11 +14,15 @@ ddx:
 
 # US-123: New artifact types live in docs/ux-builder and are validated
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX holds these documents and validates them. This
+> document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-76
 **PRD Requirements**: FR-80
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

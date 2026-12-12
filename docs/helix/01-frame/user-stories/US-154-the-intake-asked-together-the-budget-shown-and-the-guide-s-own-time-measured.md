@@ -2,7 +2,7 @@
 ddx:
   id: US-154
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -12,11 +12,16 @@ ddx:
 
 # US-154: The intake asked together, the budget shown, and the guide's own time measured
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's `grill` mode and studio's App Expert ask the
+> opening questions. Nothing replaces the measure of a person's time. This
+> document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018
 **Feature Requirements**: GDL-83
 **PRD Requirements**: FR-77, FR-89
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

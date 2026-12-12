@@ -24,6 +24,15 @@ ddx:
 
 # Contract
 
+> **Changed 2026-12-12.** `@ux-builder/design` and `@ux-builder/mcp` were
+> removed, so *Package*, *Commands*, *Design first*, *Design state*,
+> *Documents*, *Rubric*, *MCP tools*, the amendment to CONTRACT-007 and
+> *Plugin skill distribution* describe nothing that ships. *Layout* still says
+> where `ux-builder-blueprint` and `ux-builder-audit` keep files, *Project
+> principles* what the blueprint check reads, and the amendments to
+> CONTRACT-004 to CONTRACT-006 still hold for `@ux-builder/ui` and
+> `@ux-builder/audit`. FEAT-018 says what does the rest now.
+
 **Contract ID**: CONTRACT-008 — Guided design
 **Type**: package, commands, data formats and documents (`@ux-builder/design`, `ux-builder-design`, the design state, the `docs/ux-builder/` types) and the amendments FEAT-018 makes to CONTRACT-004, CONTRACT-005, CONTRACT-006 and CONTRACT-007
 **Version**: v1 (planned, `@ux-builder/design` 0.1.0)

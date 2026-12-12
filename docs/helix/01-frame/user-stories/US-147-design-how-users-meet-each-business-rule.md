@@ -2,7 +2,7 @@
 ddx:
   id: US-147
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -16,11 +16,16 @@ ddx:
 
 # US-147: Design how users meet each business rule
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX holds business rules and a feature's Task
+> Model. Nothing replaces the check that each rule's experience is designed.
+> This document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-78
 **PRD Requirements**: FR-82
 **Priority**: P2
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

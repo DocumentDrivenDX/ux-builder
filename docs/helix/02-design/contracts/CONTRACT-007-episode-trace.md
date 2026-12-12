@@ -2,7 +2,7 @@
 ddx:
   id: CONTRACT-007
   type: contract
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-016
@@ -14,10 +14,15 @@ ddx:
 
 # Contract
 
+> **Retired 2026-12-12.** Nothing writes or reads this format any more. Studio
+> keeps the conversations an app was made in, and HELIX's ADRs record a
+> decision and its reason. Nothing replaces patterns found across many builds.
+> This document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Contract ID**: CONTRACT-007 — Episode trace
 **Type**: data formats and command (the trace in an app, the export bundle, `ux-builder-trace`, the MCP tools that write to it)
 **Version**: v1 (planned, `@ux-builder/trace` 0.1.0)
-**Status**: draft — 2026-10-22, with ADR-035; amended 2026-10-22 with the build (`start.commit`, `change.parent`, the `outcome` shapes) Amended 2026-10-23 by FEAT-018: see CONTRACT-008, *Amendment to CONTRACT-007*.
+**Status**: Retired 2026-12-12 (was: draft — 2026-10-22, with ADR-035; amended 2026-10-22 with the build (`start.commit`, `change.parent`, the `outcome` shapes) Amended 2026-10-23 by FEAT-018: see CONTRACT-008, *Amendment to CONTRACT-007*.)
 **Related**: FEAT-016, ADR-035, ADR-023 rule 8, CONTRACT-004 (the MCP server and the audit), CONTRACT-006 (the assessment's run package and redaction)
 
 ## Purpose

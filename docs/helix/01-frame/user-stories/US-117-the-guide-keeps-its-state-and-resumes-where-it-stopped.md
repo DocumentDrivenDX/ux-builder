@@ -2,7 +2,7 @@
 ddx:
   id: US-117
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -16,11 +16,16 @@ ddx:
 
 # US-117: The guide keeps its state and resumes where it stopped
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio keeps the app's definition, its backlog and
+> the conversation. This document is kept as a record; the last source is at
+> commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-02, GDL-03, GDL-04
 **PRD Requirements**: FR-77
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -24,7 +24,7 @@ ddx:
 **Type**: data formats and library API (the rule catalogue, recipes, the blueprint file, findings, `@ux-builder/ui/blueprint` and the `ux-builder-blueprint` command)
 **Version**: v1 (from `@ux-builder/ui` 0.7.0)
 **Status**: accepted — 2026-10-20, with ADR-025 Amended 2026-10-23 by FEAT-018: see CONTRACT-008, *Amendment to CONTRACT-005*.
-**Related**: FEAT-008, ADR-021 (size classes), ADR-024 (views), CONTRACT-004 (where the entry points, command, audit options and MCP tools are listed)
+**Related**: FEAT-008, ADR-021 (size classes), ADR-024 (views), CONTRACT-004 (where the entry points, command and audit options are listed)
 
 ## Purpose
 
@@ -400,8 +400,8 @@ audit matches a page to a screen by `data-piq-screen` first, then by `path`.
 ### Rule `when.modality`
 
 A rule's `when` may hold `modality: [...]`. The rule applies to a target only
-when the target's modalities intersect it. `rulesFor(target)` and MCP
-`get_rules` accept `modalities`; they expand to size classes, inputs and AI
+when the target's modalities intersect it. `rulesFor(target)`
+accepts `modalities`; they expand to size classes, inputs and AI
 roles by the matrix. The `card.*` rules carry `when.modality: ["hybrid-chat"]`.
 
 ### `theme.*` rules

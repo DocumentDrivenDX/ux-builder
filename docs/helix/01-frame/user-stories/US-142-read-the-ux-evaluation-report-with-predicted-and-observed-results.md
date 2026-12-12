@@ -2,7 +2,7 @@
 ddx:
   id: US-142
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,16 @@ ddx:
 
 # US-142: Read the UX evaluation report with predicted and observed results
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's research plan has a *Findings* section.
+> Nothing replaces predicted against observed, side by side. This document is
+> kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-59 to GDL-61
 **PRD Requirements**: FR-87
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

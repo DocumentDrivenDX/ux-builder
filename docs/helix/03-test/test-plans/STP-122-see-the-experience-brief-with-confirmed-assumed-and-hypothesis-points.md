@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-122-see-the-experience-brief-with-confirmed-assumed-and-hypothesis-points
 
+> **Changed 2026-12-12.** The tests of the criteria US-122 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-122-see-the-experience-brief-with-confirmed-assumed-and-hypothesis-points]] (See the experience brief with confirmed, assumed and hypothesis points)

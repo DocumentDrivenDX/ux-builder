@@ -11,12 +11,12 @@ import "./reference.css";
    product-microsite-ia: reference is exact lookup generated from the
    source). Everything they list comes from virtual:microsite-data
    (apps/theme-builder/microsite-data.mjs), computed from the repository when
-   the site is built: the commands' own option definitions and help, the MCP
-   server's own tool list, the packages' exports, the catalogue's rules,
+   the site is built: the commands' own option definitions and help, the
+   packages' exports, the catalogue's rules,
    CONTRACT-004 and tools/check-coverage.mjs. */
 
 const { cli, packages, rules, sources, licences, cards, coverage, notices } = data;
-export const COUNTS = { rules: rules.length, sources: sources.length, tools: cli.mcp.tools.length, criteria: coverage.total };
+export const COUNTS = { rules: rules.length, sources: sources.length, criteria: coverage.total };
 
 /* Inline `code` in generated text, nothing more. */
 function Code({ children }) {
@@ -56,7 +56,7 @@ export function EntryPoints() {
   );
 }
 
-/* ---- Reference: command line and MCP ---- */
+/* ---- Reference: command line ---- */
 
 function Options({ caption, options }) {
   return (
@@ -68,15 +68,10 @@ function Options({ caption, options }) {
 }
 
 export function Cli() {
-  const { createApp, audit, assess, blueprint, design, mcp } = cli;
+  const { audit, assess, blueprint } = cli;
   return (
     <>
-      <p className="uxm-lede">Every option, subcommand and MCP tool, generated from the commands' own definitions and the MCP server's own tool list when this site is built.</p>
-      <H2 id="create-app">npm create @ux-builder/app</H2>
-      <pre className="uxr-pre"><code>{createApp.synopsis}</code></pre>
-      <Options caption="create-app options" options={createApp.options} />
-      <Generated><code>packages/create-app/index.mjs</code> (its header and <code>parseArgs</code> options)</Generated>
-
+      <p className="uxm-lede">Every option and subcommand, generated from the commands' own definitions when this site is built.</p>
       <H2 id="audit">ux-builder-audit</H2>
       <pre className="uxr-pre"><code>{audit.synopsis}</code></pre>
       <Options caption="ux-builder-audit options" options={audit.options} />
@@ -99,24 +94,6 @@ export function Cli() {
         <tbody>{blueprint.commands.map((c) => <tr key={c.name}><td><code>{c.call}</code></td><td>{c.text}</td></tr>)}</tbody>
       </table>
       <Generated><code>ux-builder-blueprint --help</code> (<code>packages/ui/blueprint/cli.mjs</code>)</Generated>
-
-      <H2 id="design">ux-builder-design</H2>
-      <p>The guided design loop's deterministic work, from <code>@ux-builder/design</code>; the <code>ux-builder-design</code> skill says how an agent leads a person through it. See <a href={href("start", "design")}>Design the UX with your agent</a>.</p>
-      <table className="uxm-table" aria-label="ux-builder-design commands">
-        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
-        <tbody>{design.commands.map((c) => <tr key={c.call}><td><code>{c.call}</code></td><td>{sentence(c.text)}</td></tr>)}</tbody>
-      </table>
-      <Generated><code>ux-builder-design --help</code> (<code>packages/design/cli.mjs</code>)</Generated>
-
-      <H2 id="mcp">ux-builder-mcp tools</H2>
-      <p>{mcp.tools.length} tools and {mcp.resources.length} resources (<Fragment>{mcp.resources.map((r, i) => <Fragment key={r.uri}>{i ? ", " : ""}<code>{r.uri}</code></Fragment>)}</Fragment>), as the server lists them to a client.</p>
-      <DataTable caption="ux-builder-mcp tools" rowKey="name" rows={mcp.tools} pageSize={50} initialSort={{ key: "name", dir: "ascending" }}
-        columns={[
-          { key: "name", label: "Tool", sortable: true, render: (r) => <code>{r.name}</code> },
-          { key: "inputs", label: "Arguments", render: (r) => (r.inputs.length ? r.inputs.map((n, i) => <Fragment key={n}>{i ? ", " : ""}<code>{n}</code>{r.required.includes(n) ? "" : "?"}</Fragment>) : "none") },
-          { key: "description", label: "Returns", render: (r) => r.description },
-        ]} />
-      <Generated><code>packages/mcp/server.mjs</code>'s <code>createServer</code>, listed over MCP</Generated>
     </>
   );
 }
@@ -193,7 +170,7 @@ export function AdaptiveCards() {
         <p className="uxm-hint" role="status">{last ? `onAction was called: ${last.type} "${last.verb ?? last.id ?? ""}"` : "onAction has not been called."}</p>
       </div>
       <H2 id="checks">checkCard</H2>
-      <p><code>checkCard(card)</code> checks a payload against the vendored {cards.version} schema, then the card rules ({cards.checks.map((c, i) => <Fragment key={c}>{i ? ", " : ""}<a href={`${href("reference", "rules")}#rule-${c}`}><code>{c}</code></a></Fragment>)}). The MCP server's <code>check_card</code> runs the same check.</p>
+      <p><code>checkCard(card)</code> checks a payload against the vendored {cards.version} schema, then the card rules ({cards.checks.map((c, i) => <Fragment key={c}>{i ? ", " : ""}<a href={`${href("reference", "rules")}#rule-${c}`}><code>{c}</code></a></Fragment>)}).</p>
     </>
   );
 }

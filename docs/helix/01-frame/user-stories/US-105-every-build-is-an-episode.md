@@ -2,7 +2,7 @@
 ddx:
   id: US-105
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-016
@@ -14,11 +14,17 @@ ddx:
 
 # US-105: Every build is an episode
 
+> **Retired 2026-12-12.** The episode trace (`@ux-builder/trace`) and
+> `tools/learn.mjs`, which this story describes, were removed. Studio keeps
+> the conversations an app was made in, and HELIX's ADRs record a decision and
+> its reason. Nothing replaces patterns found across many builds. This
+> document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-016 — Learning from builds
 **Feature Requirements**: TRC-01, TRC-02
 **PRD Requirements**: FR-67
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -1,5 +1,10 @@
 # Plugin distribution design
 
+> **Retired 2026-12-12.** The plugin was removed with the packages whose
+> skills it carried. Nothing replaces it: studio needs no agent plugin, and
+> HELIX ships its own. This document is kept as a record; the last source is
+> at commit `d73ba8e`.
+
 ## Scope
 
 The operator requested UX Builder packaging and a companion HELIX marketplace

@@ -2,7 +2,7 @@
 ddx:
   id: ADR-027
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-004
@@ -16,9 +16,15 @@ ddx:
 
 # ADR-027: The starter fetches the latest HELIX release and drafts the app's documents from its templates
 
+> **Retired 2026-12-12.** The starter was removed. Studio is now the way to
+> start an app: a person describes it in a conversation and gets a draft app.
+> HELIX's own install and its `frame` mode set up a repository's documents.
+> Nothing replaces a starter for a React app in code. This document is kept as
+> a record; the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-21 | **Accepted** 2026-10-21 (operator: "the create-app package should automatically infuse the latest helix version … it creates the helix file structure and required artifacts"; fetch at create time; a prefilled starter set; documents first) | Operator | FEAT-004, FEAT-008, FEAT-009, ADR-026, CONTRACT-004 | Medium |
+| 2026-10-21 | **Retired** 2026-12-12; **Accepted** 2026-10-21 (operator: "the create-app package should automatically infuse the latest helix version … it creates the helix file structure and required artifacts"; fetch at create time; a prefilled starter set; documents first) | Operator | FEAT-004, FEAT-008, FEAT-009, ADR-026, CONTRACT-004 | Medium |
 
 ## Context
 

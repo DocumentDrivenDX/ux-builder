@@ -2,7 +2,7 @@
 ddx:
   id: STP-136
   type: story-test-plan
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: US-136
@@ -15,6 +15,11 @@ ddx:
 ---
 
 # Story Test Plan: STP-136-build-a-validated-prototype-and-pass-the-readiness-check
+
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this plan
+> tests, was removed, with the tests named here. US-136 says what does its job
+> now. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
 
 ## Story Reference
 

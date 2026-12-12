@@ -44,7 +44,7 @@ the same names, there is no old package to point to the new one.
 ## Acceptance Criteria
 
 - [ ] **US-075-AC1** — Given the repository README, when a developer looks for how to move off the private registry, then a "Moving from the private registry" section gives the commands to remove the `@ux-builder:registry` line and token from user and app npm config, says no package name or import changes, and shows how to confirm the packages now resolve from `registry.npmjs.org`.
-- [ ] **US-075-AC2** — Given an app's `.npmrc` with an `@ux-builder:registry` line, when the app's audit or the starter's check runs, then it warns that the line sends installs to the old registry and names the fix.
+- [ ] **US-075-AC2** — Given an app's `.npmrc` with an `@ux-builder:registry` line, when the app's audit runs, then it warns that the line sends installs to the old registry and names the fix.
 - [ ] **US-075-AC3** — Given every public package, when its `package.json` is read, then its `repository` is `github.com/DocumentDrivenDX/ux-builder` with its directory, and its name is in the `@ux-builder` scope (DIST-04).
 
 ## Edge Cases

@@ -2,7 +2,7 @@
 ddx:
   id: US-149
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -14,11 +14,18 @@ ddx:
 
 # US-149: Keep the design work in docs/ux-builder, and choose the modality first
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX holds the documents; studio's App Expert asks
+> what kind of app it is first. `ux-builder-blueprint` still keeps its files
+> in `docs/ux-builder/`: US-151-AC9 and US-151-AC10 hold
+> that. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-80
 **PRD Requirements**: FR-80
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 
@@ -38,8 +45,8 @@ The design work used to be spread over the app's top: `docs/ux/`, `app.blueprint
 
 ## Acceptance Criteria
 
-- [ ] **US-149-AC1** — Given a new app, when the guide and the blueprint commands write (init, brief, users, decisions, alternatives, comparisons, prototypes, proposals), then every file lands under `docs/ux-builder/` (the blueprint in `blueprint/`, prototypes in `prototypes/`, proposals in `helix-proposals/`), and nothing at the app's top except `.ux-builder/`.
-- [ ] **US-149-AC2** — Given an app on the old layout, when the commands run, then they read and write the old paths, and `status` says to run `ux-builder-design migrate`.
+- *US-149-AC1, moved 2026-12-12: the blueprint commands' part is US-151-AC9; the guide was removed.* Given a new app, when the guide and the blueprint commands write (init, brief, users, decisions, alternatives, comparisons, prototypes, proposals), then every file lands under `docs/ux-builder/` (the blueprint in `blueprint/`, prototypes in `prototypes/`, proposals in `helix-proposals/`), and nothing at the app's top except `.ux-builder/`.
+- *US-149-AC2, moved 2026-12-12: the blueprint commands' part is US-151-AC10; the guide and its `migrate` were removed.* Given an app on the old layout, when the commands run, then they read and write the old paths, and `status` says to run `ux-builder-design migrate`.
 - [ ] **US-149-AC3** — Given an app on the old layout in a git repository, when `migrate --dry-run` runs, then it lists every move and every file it would update and changes nothing; when `migrate` runs, then each path moves with `git mv`, the app's `package.json`, `ux-assessment.yml`, CI workflows, `CLAUDE.md`, `AGENTS.md` and design state point at the new paths, and the commands then use the new layout.
 - [ ] **US-149-AC4** — Given a guided app whose modality is not recorded, when `ux-builder-blueprint wireframes` or `prototype --explore` runs, then it exits 1 asking for the modality and draws nothing; after `ux-builder-design modality --answer … --modality … --size-classes …`, they draw; and a later change to the blueprint's supports asks again. *[Amended 2026-10-31 — ADR-043, session 2]* `prototype --explore` no longer waits: before the modality is recorded it draws on the step prototypes' defaults and says so; `wireframes` still waits.
 - [ ] **US-149-AC5** — Given `modality` with a future or unknown modality or size class, when it runs, then it exits 2 naming the value and the allowed ones, and changes nothing.

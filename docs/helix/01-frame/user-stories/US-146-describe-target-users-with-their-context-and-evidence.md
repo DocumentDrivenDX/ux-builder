@@ -2,7 +2,7 @@
 ddx:
   id: US-146
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -16,11 +16,16 @@ ddx:
 
 # US-146: Describe target users with their context and evidence
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's PRD holds user segments with their context
+> and evidence. This document is kept as a record; the last source is at
+> commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-77
 **PRD Requirements**: FR-81
 **Priority**: P2
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

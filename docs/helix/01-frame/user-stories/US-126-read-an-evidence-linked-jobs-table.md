@@ -2,7 +2,7 @@
 ddx:
   id: US-126
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -20,11 +20,16 @@ ddx:
 
 # US-126: Read an evidence-linked jobs table
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's PRD (*User Segments* and *User Needs*) holds
+> the jobs and their evidence. This document is kept as a record; the last
+> source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-20, GDL-21
 **PRD Requirements**: FR-81
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

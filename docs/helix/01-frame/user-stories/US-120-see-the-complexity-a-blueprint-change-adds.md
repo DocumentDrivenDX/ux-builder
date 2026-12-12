@@ -41,8 +41,8 @@ ddx:
 ## Acceptance Criteria
 
 - [ ] **US-120-AC1** — Given two blueprints where the second adds a screen and a step to J-find and removes a step from J-save, when `check --diff <base>` runs, then it reports, per journey, screens, steps, required inputs and decisions added and removed.
-- [ ] **US-120-AC2** — Given a journey that grows and a trace with no decision naming the added screen or step, when `check --diff` runs, then it reports a warning with the new rule's ID and its sources.
-- [ ] **US-120-AC3** — Given the same change with a decision whose `screen` or step names it, when `check --diff` runs, then no warning is reported.
+- [ ] **US-120-AC2** — Given a journey that grows, when `check --diff` runs, then it reports a warning with the new rule's ID and its sources.
+- [ ] **US-120-AC3** — Given the same change and a decision whose `screen` or step names it, when `deltaFindings` is given both, then it reports no warning. (*Amended 2026-12-12*: the command reads no decisions since the episode trace was removed.)
 - [ ] **US-120-AC4** — Given the new rule in `guidelines/rules.json`, when `npm run rules` runs, then the rule has a paraphrased statement and at least one cited source, and passes the provenance check.
 
 ## Edge Cases

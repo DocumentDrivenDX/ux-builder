@@ -8,7 +8,6 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { checkBlueprint } from "../blueprint/index.mjs";
 
-const SKILL = readFileSync(new URL("../../design/skill/ux-builder-design/SKILL.md", import.meta.url), "utf8");
 const TASK = {
   id: "T-1", goal: "Find a suitable river", jobs: ["J-1"], trigger: "Planning a trip",
   inputs: { required: ["location"], optional: ["activity"] }, systemActions: ["Sort rivers by distance"], userActions: ["Choose a river"],
@@ -69,13 +68,5 @@ describe("US-127: tasks", () => {
     const f = checkBlueprint(b);
     assert.deepEqual(rules(f, "task.").concat(rules(f, "journey.task")), []);
     assert.deepEqual(f.filter((x) => x.severity === "error"), []);
-  });
-
-  // @covers US-127-AC6
-  test("AC6: the skill drafts tasks from the jobs and stories and has the person confirm the essential goals before Explore, recorded in the state", () => {
-    const s = SKILL.slice(SKILL.indexOf("## Model tasks"), SKILL.indexOf("## Checkpoints"));
-    assert.match(s, /Draft the task model from the jobs and the stories/);
-    assert.match(s, /Before Explore, ask the person to confirm the essential goals/);
-    assert.match(s, /state checkpoint core-1 --answer/);
   });
 });

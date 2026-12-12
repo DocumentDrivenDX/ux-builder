@@ -2,7 +2,7 @@
 ddx:
   id: US-144
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -20,11 +20,17 @@ ddx:
 
 # US-144: Read production insights per journey
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio counts an app's people, visits and changes;
+> HELIX's `experiment` mode records explanations. Nothing replaces drop-off at
+> each step. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-63, GDL-69
 **PRD Requirements**: FR-88
 **Priority**: P2
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

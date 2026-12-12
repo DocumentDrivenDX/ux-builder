@@ -24,6 +24,9 @@ ddx:
 
 # Feature Specification: FEAT-011 — AI and agent experience rules
 
+> **Changed 2026-12-12.** The MCP server was removed. `rulesFor` takes AI
+> roles, and `checkCard` checks a card, as before.
+
 **Feature ID**: FEAT-011
 **Status**: Built 2026-10-21 (ADR-028 and ADR-029 accepted; every US-076..US-085 criterion cited by a passing test)
 **Priority**: P1

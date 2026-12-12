@@ -47,7 +47,7 @@ Element mappings, exports and rule IDs are proposals in CONTRACT-004
 - [ ] **US-084-AC3** — Given an input with no `label`, or a validated input with no `errorMessage`, when `checkCard` runs, then it warns `card.input-label` or `card.input-error` with the input's path.
 - [ ] **US-084-AC4** — Given a TextBlock or ChoiceSet without `wrap: true`, a ColumnSet with more than three columns or fixed widths summing over 320 px, an Image without `altText`, or a hidden validated input, when `checkCard` runs, then it warns `card.wrap`, `card.columns-few`, `card.image-alt` or `card.no-hidden-inputs` respectively.
 - [ ] **US-084-AC5** — Given an action titled only "Click here" or "Submit", when `checkCard` runs, then it warns `card.action-titles`.
-- [ ] **US-084-AC6** — Given the MCP server, when an agent calls `check_card` with a card, then it returns the same findings as `checkCard`.
+- *US-084-AC6, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given the MCP server, when an agent calls `check_card` with a card, then it returns the same findings as `checkCard`.
 - [ ] **US-084-AC7** — Given a clean 1.6 sample card, when `checkCard` runs, then it returns no findings.
 
 ## Edge Cases

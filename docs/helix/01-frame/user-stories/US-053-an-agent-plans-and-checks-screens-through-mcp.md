@@ -37,12 +37,12 @@ ADR-025 decision 5. The MCP server describes the installed SDK (FEAT-004 SDK-14)
 
 ## Acceptance Criteria
 
-- [ ] **US-053-AC1** — Given the MCP server, when `get_rules` is called with a context, size classes and inputs, then it returns the same rules as `rulesFor` for that target.
-- [ ] **US-053-AC2** — Given words describing a job, when `list_recipes` is called with them, then recipes are returned best match first, and `get_recipe` returns a recipe's patterns and rule IDs.
-- [ ] **US-053-AC3** — Given a blueprint, when `check_blueprint` is called, then it returns the validator's findings, and `get_blueprint_schema` returns the blueprint's JSON Schema.
+- *US-053-AC1, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given the MCP server, when `get_rules` is called with a context, size classes and inputs, then it returns the same rules as `rulesFor` for that target.
+- *US-053-AC2, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given words describing a job, when `list_recipes` is called with them, then recipes are returned best match first, and `get_recipe` returns a recipe's patterns and rule IDs.
+- *US-053-AC3, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given a blueprint, when `check_blueprint` is called, then it returns the validator's findings, and `get_blueprint_schema` returns the blueprint's JSON Schema.
 - [ ] **US-053-AC4** — Given a blueprint whose screen names a pattern not in the catalogue, when it is checked, then the finding is an error naming the nearest pattern.
 - [ ] **US-053-AC5** — Given a blueprint for an app supporting the compact size class with more top-level destinations than the rule allows, a modal containing another modal, a destructive action with no safeguard, and a collection screen without empty, loading and error states, when it is checked, then each produces a finding with its rule ID, path and fix.
-- [ ] **US-053-AC6** — Given `get_guidance`, when called, then it includes the plan, check, build, lint and audit loop.
+- *US-053-AC6, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given `get_guidance`, when called, then it includes the plan, check, build, lint and audit loop.
 - [ ] **US-053-AC7** — Given the same blueprint and SDK version, when it is checked twice, then the two results are identical: the same findings in the same order, by `path` then `rule`, in plain string order (FEAT-008 NFR Determinism).
 - [ ] **US-053-AC8** — Given a valid app blueprint of 50 screens, when it is checked, then the check finishes in under one second (FEAT-008 NFR Performance).
 - [ ] **US-053-AC9** — Given CONTRACT-005's example blueprint, when it is checked, then it gives no finding.

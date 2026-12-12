@@ -11,7 +11,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { openEpisode, recordDecision } from "@ux-builder/trace";
 import { complexityDelta, deltaFindings } from "../blueprint/index.mjs";
 
 const CLI = fileURLToPath(new URL("../blueprint/cli.mjs", import.meta.url));
@@ -43,7 +42,7 @@ next.journeys[1].steps = [{ screen: "detail", action: "save" }, { screen: "saved
 
 function app(name) {
   const dir = join(tmp, name);
-  mkdirSync(join(dir, ".ux-builder"), { recursive: true });
+  mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "app.blueprint.base.json"), JSON.stringify(base));
   writeFileSync(join(dir, "app.blueprint.json"), JSON.stringify(next));
   return dir;
@@ -72,8 +71,6 @@ describe("US-120: check --diff", () => {
   // @covers US-120-AC2
   test("AC2: a journey that grows with no decision naming the addition gets simplicity.delta-decided, with its sources", () => {
     const dir = app("ac2");
-    openEpisode(dir, { trigger: "change", goal: { text: "Filters" } });
-    recordDecision(dir, { chose: "WorkQueue for review", why: "unrelated", screen: "review" });
     const r = check(dir);
     const { findings } = JSON.parse(r.stdout);
     const w = findings.filter((f) => f.rule === "simplicity.delta-decided");
@@ -97,12 +94,7 @@ describe("US-120: check --diff", () => {
       { kind: "decision", screen: "saved", chose: "Open a saved river from its row" },
     ];
     assert.deepEqual(deltaFindings(complexityDelta(base, next), decisions), []);
-
-    const dir = app("ac3");
-    openEpisode(dir, { trigger: "change", goal: { text: "Filters" } });
-    for (const d of decisions) recordDecision(dir, { ...d, why: "Recorded with its five answers", kind: "addition", goal: d.goal ?? "Find a river", without: "No", simplest: "Fewer filters", assumptions: ["People filter by activity"], validation: "Task time in a test" });
-    const { findings } = JSON.parse(check(dir).stdout);
-    assert.deepEqual(findings.filter((f) => f.rule === "simplicity.delta-decided"), []);
+    assert.equal(deltaFindings(complexityDelta(base, next), [{ kind: "decision", screen: "review", chose: "WorkQueue for review" }]).length, 2, "an unrelated decision does not");
   });
 
   // @covers US-120-AC4

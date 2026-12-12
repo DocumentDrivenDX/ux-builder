@@ -18,6 +18,9 @@ ddx:
 
 # ADR-041: The app frame is the person's choice
 
+> **Changed 2026-12-12.** The guide that asked for the frame was removed. The
+> four frames, `supports.frame` and the audit's check of them are unchanged.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-27 | **Accepted** 2026-10-27 (operator: the frame should be an option the person chooses, including one with no top or side menus for a very simple app) | Operator | FEAT-018 GDL-80, FEAT-014 MOD-09, US-157, US-162, CONTRACT-005, CONTRACT-008 | High |

@@ -359,6 +359,7 @@ describe("HELIX 0.20's flow locations (finish wrote UJM-{n}-… and one UF-{n}-{
     assert.ok(readdirSync(refs).length);
     const r = propose(JSON.parse(readFileSync(a.blueprint, "utf8")), { blueprintFile: a.blueprint });
     const paths = [...r.proposals.map((p) => p.path), ...r.drafts.map((d) => d.path)];
+    assert.deepEqual(r.drafts, [], "the list stays, and stays empty");
     assert.deepEqual(paths.filter((p) => /[{}]/.test(p)), [], "no placeholder left in a path");
     const wireframes = paths.filter((p) => /\/flows\/UF-/.test(p) && !/UF-\d+\.md$/.test(p));
     assert.ok(wireframes.length >= 2, paths.join("\n"));

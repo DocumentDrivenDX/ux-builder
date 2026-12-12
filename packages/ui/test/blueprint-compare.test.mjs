@@ -4,13 +4,12 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { emptyState, serialize } from "@ux-builder/design";
-import { score } from "../blueprint/index.mjs";
+import { compareAlternatives, score } from "../blueprint/index.mjs";
 
 const CLI = fileURLToPath(new URL("../blueprint/cli.mjs", import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), "bp-compare-"));
@@ -30,11 +29,9 @@ const MAP = base([sc("map", "CollectionList", [{ id: "open", label: "Open", to: 
 const ACTIVITY = base([sc("activity", "FormPage", [{ id: "pick", label: "Pick", to: "list" }]), sc("list", "CollectionList", [{ id: "open", label: "Open", to: "detail" }]), sc("detail", "RecordDetail")],
   [{ screen: "activity", action: "pick", decision: "Which activity" }, { screen: "list", action: "open" }, { screen: "detail" }], [{ id: "start", label: "Start", screen: "activity" }, { id: "browse", label: "Browse", screen: "list" }]);
 
-function app(extra = {}) {
+function app() {
   const dir = mkdtempSync(join(tmp, "app-"));
-  mkdirSync(join(dir, ".ux-builder"), { recursive: true });
   for (const [n, b] of [["search-first", SEARCH], ["map-first", MAP], ["activity-first", ACTIVITY]]) writeFileSync(join(dir, `app.blueprint.${n}.json`), JSON.stringify(b));
-  writeFileSync(join(dir, ".ux-builder/design-state.json"), serialize({ ...emptyState(), activity: "explore", ...extra }));
   return dir;
 }
 const files = ["app.blueprint.search-first.json", "app.blueprint.map-first.json", "app.blueprint.activity-first.json"];
@@ -66,10 +63,8 @@ describe("US-130: score and compare", () => {
   });
 
   // @covers US-130-AC3
-  test("AC3: judgments in the design state appear with their reasoning, labelled preliminary, not measured", () => {
-    const dir = app({ alternatives: [{ name: "map-first", file: "app.blueprint.map-first.json", status: "candidate", judgments: [{ criterion: "Supports exploration", value: "excellent", reasoning: "Rivers near the user are visible at once." }] }] });
-    assert.equal(run(dir, "compare", ...files).status, 0);
-    const html = readFileSync(join(dir, "blueprint-compare/compare.html"), "utf8");
+  test("AC3: judgments given to compareAlternatives appear with their reasoning, labelled preliminary, not measured", () => {
+    const { html } = compareAlternatives([{ name: "search-first", blueprint: SEARCH }, { name: "map-first", blueprint: MAP }], { judgments: { "map-first": [{ criterion: "Supports exploration", value: "excellent", reasoning: "Rivers near the user are visible at once." }] } });
     assert.match(html, /<li><strong>Supports exploration<\/strong>: excellent\. <em>Preliminary judgment, not a measured result\.<\/em> Rivers near the user are visible at once\.<\/li>/);
   });
 

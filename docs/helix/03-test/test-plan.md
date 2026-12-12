@@ -14,6 +14,12 @@ ddx:
 
 # Test Plan
 
+> **Changed 2026-12-12.** The tests of the starter, the MCP server, the guided
+> design and the episode trace were removed with their packages. The rows for
+> FEAT-010 and FEAT-016, and the rows for FEAT-018 whose stories are retired,
+> describe tests that no longer exist. `npm run coverage` leaves retired
+> stories out.
+
 The project's first test plan, written with FEAT-009 (2026-10-20). It
 records the strategy the repository already follows and allocates FEAT-009's
 criteria; earlier features keep their tests where they are, traced by

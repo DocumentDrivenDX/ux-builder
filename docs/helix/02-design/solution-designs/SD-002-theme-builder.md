@@ -28,6 +28,10 @@ ddx:
 
 # SD-002: Theme builder
 
+> **Changed 2026-12-12.** The site's pages for the starter, the guided design,
+> its glossary and its worked example were removed, with the MCP tools and the
+> trace on the pages that stay. `start/existing-app` is how an app begins.
+
 **Feature**: FEAT-003 — Guided brand builder
 **Stories**: US-015 (core flow), US-016 to US-019
 **Status**: Draft

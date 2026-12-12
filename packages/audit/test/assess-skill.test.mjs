@@ -179,7 +179,7 @@ describe("US-057: one complete assessment from a coding agent", () => {
     assert.equal(out.code, 0, out.stderr);
     const f = read(r, run, "checkpoints/C-review-1/inspection.json").findings;
     assert.ok(f.length >= 1 && f.every((x) => x.finding_type === "deterministic"));
-    assert.match(SKILL, /Everything above works without `@ux-builder\/mcp`/);
+    assert.match(SKILL, /Everything above runs from the commands/);
   });
 
   // @covers US-057-AC4

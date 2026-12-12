@@ -20,6 +20,11 @@ ddx:
 
 # Feature Specification: FEAT-004 — App SDK
 
+> **Changed 2026-12-12.** The starter (SDK-08, SDK-09), the MCP server
+> (SDK-14) and the episode trace were removed. The theme provider, widgets,
+> lint, audit, catalogue and agent guidance are unchanged. Studio is now the
+> way to start an app.
+
 **Feature ID**: FEAT-004
 **Status**: Specified
 **Priority**: P0 (shipping widgets, fonts, theme provider) / P1 (starter, lint, agent guidance, icons) / P2 (MCP server)

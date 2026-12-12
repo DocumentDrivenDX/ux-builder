@@ -2,7 +2,7 @@
 ddx:
   id: STP-124
   type: story-test-plan
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: US-124
@@ -13,6 +13,11 @@ ddx:
 ---
 
 # Story Test Plan: STP-124-the-agent-proposes-user-hypotheses-labelled-as-such
+
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this plan
+> tests, was removed, with the tests named here. US-124 says what does its job
+> now. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
 
 ## Story Reference
 

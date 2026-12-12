@@ -2,7 +2,7 @@
 ddx:
   id: US-153
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -14,11 +14,16 @@ ddx:
 
 # US-153: Foundations reviewed deliberately, what is built from them as one coverage map
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. A person approves in studio by publishing a release.
+> Nothing replaces approval item by item. This document is kept as a record;
+> the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018
 **Feature Requirements**: GDL-83
 **PRD Requirements**: FR-77, FR-89
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -95,11 +95,6 @@ they never name anything that does not exist (FEAT-004 SDK-12, SDK-13):
   purpose, 0.x alias), every export (props and defaults, purpose), themes,
   design systems, icons and the lint rule.
 
-Agents can also query the SDK over MCP with `@ux-builder/mcp`
-(`claude mcp add ux-builder -- npx @ux-builder/mcp`): themes with every role
-token's value, brands, design systems, widgets with props, tokens with
-purposes, icons and this guidance.
-
 ### Interaction rules and the blueprint
 
 `@ux-builder/ui/blueprint` holds the interaction and IA rules (navigation by
@@ -114,45 +109,40 @@ checkBlueprint(JSON.parse(readFileSync("docs/ux-builder/blueprint/app.blueprint.
 
 The command `ux-builder-blueprint` does the same from a shell:
 `ux-builder-blueprint init [--kind app|view]` writes a starting
-`docs/ux-builder/blueprint/app.blueprint.json`, and `ux-builder-blueprint check`
-prints each finding and exits 1 on an error. `check <file> --diff <base>`
-also reports the complexity the change adds over a base blueprint: per
-journey, the screens, steps, required inputs and decisions added and
-removed, and a `simplicity.delta-decided` warning for a journey that grows
-with no recorded decision naming the addition (FEAT-018). With `--json` it
-prints `{ findings, delta }`. When the app has `.ux-builder/principles.json`
-(written by `ux-builder-design brief`), `check` also applies each principle
-that carries a rule as a project rule, `project.<PR-id>`. A blueprint may
-hold a task model, `tasks[]`, with journeys naming the task they realize;
-`ux-builder-blueprint simplify` proposes inputs to infer, decisions to
-default, steps to combine and hops to remove, and changes nothing
-(FEAT-018). From a blueprint's actions
-and journeys (FEAT-012), `ux-builder-blueprint propose` drafts HELIX
-content as patches it never applies, `draw` writes the IA map, flow and
-journey diagrams as Mermaid and SVG, and `wireframes` renders each screen's
-pattern at each supported size class as HTML and PNG (PNG needs
-`playwright` and its Chromium). Every declared state is drawn too
-(FEAT-015 RPT-09): `draw` writes `states-<screen>.mmd` (a Mermaid
-`stateDiagram-v2` with each state the screen declares and the transitions
-between them), its SVG, and `states-<screen>.md` with a state table (what
-the user sees, the action available, the live-region announcement) and
-notes on the default transitions and any state the screen does not
-declare; `wireframes` writes `<screen>.<state>.<size>.html` and `.png` for
-each state beside the ideal `<screen>.<size>.html`; and `propose` drafts
-HELIX's user flow for each feature (`UF-<n>`), a wireframe for each of its
-views (`UF-<n>-<nn>-<view>`, with the view's states, statechart and events)
-in `docs/helix/02-design/flows/UF-<n>-<feature>/`, a user-journey-map per
-journey, and DESIGN.md's Modalities, Size Classes and App Frame, all as
-patches a person applies. Every command
-writes under `docs/ux-builder/` (the blueprint and its alternatives in
-`blueprint/`, then `prototypes/`, `helix-proposals/`, `compare/`,
-`drawings/`, `wireframes/`); an app made before that layout keeps its old
-paths, each command says so, and `npx ux-builder-design migrate` moves it
-(FEAT-018 GDL-80). In a guided app, `wireframes` and `prototype --explore`
-first need the person's modality answer (`ux-builder-design modality`). See
-the repository README. The rules, recipes and the
-blueprint schema are also in `catalogue.json` (`interaction`) and in
-`AGENTS.md`.
+`docs/ux-builder/blueprint/app.blueprint.json`, and
+`ux-builder-blueprint check` prints each finding and exits 1 on an error.
+`check <file> --diff <base>` also reports the complexity the change adds over
+a base blueprint: per journey, the screens, steps, required inputs and
+decisions added and removed, and a `simplicity.delta-decided` warning for a
+journey that grows (FEAT-018). With `--json` it prints `{ findings, delta }`.
+When the app has `.ux-builder/principles.json`
+(`{ "principles": [{ "id": "PR-1", "rule": { … } }] }`), `check` also applies
+each principle that carries a rule as a project rule, `project.<PR-id>`. A
+blueprint may hold a task model, `tasks[]`, with journeys naming the task they
+realize; `ux-builder-blueprint simplify` proposes inputs to infer, decisions
+to default, steps to combine and hops to remove, and changes nothing
+(FEAT-018). From a blueprint's actions and journeys (FEAT-012),
+`ux-builder-blueprint propose` drafts HELIX content as patches it never
+applies, `draw` writes the IA map, flow and journey diagrams as Mermaid and
+SVG, and `wireframes` renders each screen's pattern at each supported size
+class as HTML and PNG (PNG needs `playwright` and its Chromium). Every
+declared state is drawn too (FEAT-015 RPT-09): `draw` writes
+`states-<screen>.mmd` (a Mermaid `stateDiagram-v2` with each state the screen
+declares and the transitions between them), its SVG, and `states-<screen>.md`
+with a state table (what the user sees, the action available, the live-region
+announcement) and notes on the default transitions and any state the screen
+does not declare; `wireframes` writes `<screen>.<state>.<size>.html` and
+`.png` for each state beside the ideal `<screen>.<size>.html`; and `propose`
+drafts HELIX's user flow for each feature (`UF-<n>`), a wireframe for each of
+its views (`UF-<n>-<nn>-<view>`, with the view's states, statechart and
+events) in `docs/helix/02-design/flows/UF-<n>-<feature>/`, a user-journey-map
+per journey, and DESIGN.md's Modalities, Size Classes and App Frame, all as
+patches a person applies. Every command writes under `docs/ux-builder/` (the
+blueprint and its alternatives in `blueprint/`, then `prototypes/`,
+`helix-proposals/`, `compare/`, `drawings/`, `wireframes/`); an app made
+before that layout keeps its old paths, and each command says so (FEAT-018
+GDL-80). See the repository README. The rules, recipes and the blueprint
+schema are also in `catalogue.json` (`interaction`) and in `AGENTS.md`.
 
 The rules restate guidance from Apple's Human Interface Guidelines, Material
 Design 3, WCAG 2.2 and the WAI-ARIA Authoring Practices in this package's own
@@ -258,14 +248,13 @@ registerIcons(iconPlay, iconPaperclip);      // once, then:
 ```
 
 The export is `icon` + the name in PascalCase; `ICON_LIBRARY_NAMES` lists
-them, and so do `catalogue.json` (`iconLibrary`) and the MCP tool
-`list_icons` with a query. Matches come from the name itself, word
-synonyms per set and hand-checked overrides (Material's own `pin` is a
-PIN keypad, so `pin` there is `keep`), so a set never draws the wrong
+them, and so does `catalogue.json` (`iconLibrary`). Matches come from the name
+itself, word synonyms per set and hand-checked overrides (Material's own `pin`
+is a PIN keypad, so `pin` there is `keep`), so a set never draws the wrong
 idea. For an icon the library lacks, register the app's own,
-`registerIcons({ name, glyphs: { lucide: { viewBox, body } } })`, and it
-draws through `Icon` like the rest; markup with scripts, handlers or
-links is refused.
+`registerIcons({ name, glyphs: { lucide: { viewBox, body } } })`, and it draws
+through `Icon` like the rest; markup with scripts, handlers or links is
+refused.
 
 The glyphs are extracted at build time (`npm run icons`) from pinned icon
 packages, so an app installs none of them; each set's licence ships in

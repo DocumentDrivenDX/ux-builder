@@ -16,6 +16,9 @@ ddx:
 
 # SD-003: Interaction rules, blueprint and audit
 
+> **Changed 2026-12-12.** The MCP tools and the starter's blueprint were
+> removed. The rest of this design is unchanged.
+
 ## Scope
 
 FEAT-008's P1: the rule and recipe sources, their checks, their copies in the

@@ -42,8 +42,14 @@ ddx:
 
 # Contract
 
+> **Changed 2026-12-12.** `@ux-builder/create-app`, `@ux-builder/mcp`,
+> `@ux-builder/design` and `@ux-builder/trace` were removed. The *MCP server*
+> and *The starter on HELIX* sections, and the rows naming those packages,
+> were taken out; where an older amendment still names one, it records what
+> shipped then. `@ux-builder/audit` is no longer published to npm.
+
 **Contract ID**: CONTRACT-004 — App integration
-**Type**: library and CLI (the package entry points, React API, lint rules, audit command and MCP server an app builds on)
+**Type**: library and CLI (the package entry points, React API, lint rules and audit command an app builds on)
 **Version**: v1 (current releases: `@ux-builder/tokens` 1.7.0, `@ux-builder/ui` 0.9.0, `@ux-builder/create-app` 0.7.0, `@ux-builder/audit` 0.4.0, `@ux-builder/mcp` 0.6.0; `@ux-builder/trace` 0.1.0 is CONTRACT-007's; each amendment below names the release it is normative from)
 **Status**: accepted — by the operator 2026-10-08, as written; matches the packages released that day. *Screen patterns* (below), an amendment of 2026-10-18 for FEAT-006 (ADR-020, ADR-021, ADR-022) accepted with those ADRs, shipped in `@ux-builder/ui` 0.6.0. The amendments for FEAT-008, FEAT-009 and FEAT-010 ship in `@ux-builder/ui` 0.7.0, `@ux-builder/audit` 0.2.0, `@ux-builder/mcp` 0.4.0 and `@ux-builder/create-app` 0.5.0.
 **Related**: FEAT-004 (SDK-01–18), FEAT-005 (DIST-01), CONTRACT-001 (token names), CONTRACT-003 (theme selection), ADR-011 (embedded views), ADR-016 (React first), ADR-017 (fonts)
@@ -52,8 +58,7 @@ ddx:
 
 Defines what a consuming app relies on: where the packages install from, which
 files and exports it imports and in what order, the theme provider's API and
-its window event, the lint rules, the audit command and its report, and the
-MCP server. A client team builds against this contract and the generated
+its window event, the lint rules, and the audit command and its report. A client team builds against this contract and the generated
 catalogue without reading the SDK's source.
 
 ## Scope and Boundaries
@@ -61,7 +66,7 @@ catalogue without reading the SDK's source.
 - In scope: the registry and access, package entry points, set-up order, the
   React API's names, `ThemeProvider` and `useTheme`, the `piq:set-theme`
   event, lint rule names and options, the `ux-builder-audit` command, options,
-  exit codes and `report.json`, the starter command, the MCP tools, and the
+  exit codes and `report.json`, and the
   compatibility promise across all of them.
 - Out of scope: token names and their aliases (CONTRACT-001); theme
   attributes, theme CSS and resolved files (CONTRACT-003); brand and design
@@ -75,7 +80,7 @@ catalogue without reading the SDK's source.
 
 | Element | Type / Shape | Required | Rules | Notes |
 |---|---|---|---|---|
-| Registry | the public npm registry (`https://registry.npmjs.org`) | yes | Every `@ux-builder/*` package an app installs is published there with `"access": "public"`; an app MUST NOT need a scope registry, `.npmrc` or token to install them | The starter writes no `.npmrc`; its `ci.yml` needs no secret |
+| Registry | the public npm registry (`https://registry.npmjs.org`) | yes | `@ux-builder/tokens` and `@ux-builder/ui` are published there with `"access": "public"`; an app MUST NOT need a scope registry, `.npmrc` or token to install them | An app's CI needs no secret to install them |
 | Runtime | Node | yes | 20 or later; React and React DOM 19 (peer of `@ux-builder/ui`) | ADR-016 |
 
 ### Entry points
@@ -91,8 +96,6 @@ catalogue without reading the SDK's source.
 | | `eslint`, `stylelint` | Lint plugins |
 | | `catalogue.json`, `AGENTS.md`, `skill/ux-builder-ui/` | Generated agent guidance (SDK-12, SDK-13) |
 | `@ux-builder/audit` | bin `ux-builder-audit`; `.` (`audit`, `RULES`, `VERSION`); `report` (`writeReports`, `html`, `summaryText`) | SDK-18 |
-| `@ux-builder/create-app` | `npm create @ux-builder/app <dir> -- [--theme <name>] [--name <pkg>]` (*[Amended 2026-10-24 — FEAT-018 GDL-81, US-150]* without `--modality`, a design folder; in a design folder, the app built in place: CONTRACT-008 Design first; *[Amended 2026-10-27 — GDL-83, US-159]* `--prototype [dir]` regenerates the journey skeleton from the blueprint, leaving files edited by hand) | SDK-08 |
-| `@ux-builder/mcp` | bin over stdio (`npx @ux-builder/mcp`) | SDK-14 |
 
 An app MUST NOT import any other path: files outside `exports` are not part
 of the contract.
@@ -210,14 +213,6 @@ Outputs in `--out`: `report.json`, `index.html` (self-contained) and
 A finding's `id` matches the number drawn on the screenshots. Findings with
 `owner: "sdk"` are the SDK's to fix and MUST NOT be errors.
 
-### MCP server
-
-Tools: `list_themes`, `get_theme`, `list_brands`, `list_design_systems`,
-`list_widgets`, `get_widget`, `list_tokens`, `get_token`, `list_icons`,
-`get_guidance`. Resources: `ux-builder://catalogue`, `ux-builder://guidance`. The
-server MUST describe the `@ux-builder/ui` and `@ux-builder/tokens` installed beside
-it.
-
 ## Screen patterns *[Amended 2026-10-18 — FEAT-006]*
 
 Normative from `@ux-builder/ui` 0.6.0. Anything below not listed as shipped
@@ -286,12 +281,11 @@ these conventions:
 | Theme | No pattern reads the theme; variants arrive as tokens (ADR-022) |
 | Class names | `.piq-<pattern-kebab>` and `.piq-<pattern-kebab>__<part>`; app CSS MUST NOT target them (as for widgets) |
 
-### Catalogue, MCP and audit additions
+### Catalogue and audit additions
 
 | Surface | Addition |
 |---|---|
 | `catalogue.json` | *Shipped:* `patterns[]`: `{ name, type, tier, purpose, props[], import, source }` (as `widgets[]`, plus `tier`), and for each component pattern `slots[]`, `statuses[]`, `sizeClasses: { <size class>: text }`, `variantPoints[]`, `chooseWhen`, `insteadOf[]: { name, when }` from `packages/ui/src/patterns/patterns.meta.json`, which generation checks against the code; `variants[]`: `{ point, title, default, variants[]: { name, title, tokens[] }, chosenBy: { <design system>: <variant> } }`; `sizeClasses[]`: `{ name, minWidth }`; the rule directing agents to compose screens from patterns before writing layout CSS (AGT-01–03) |
-| `@ux-builder/mcp` | *Shipped:* tools `list_patterns` (optional `tier`), `get_pattern` (`name`; the catalogue entry), `list_variants` |
 | `ux-builder-audit` | *Shipped:* option `--width <px>` (repeatable, 200–4000; default: 1280 only, without the new checks); with it, checks `reflow` (page scrolls sideways at the width, naming the widest element), `target-size` (below `size.target-minimum`), `focus-obscured` (focused element entirely covered by sticky or fixed content). New checks report at `warning` for one minor release before they can be errors. Runs carry `width`; run labels in findings end `@<width>`; a finding inside a `data-preview` element carries `preview`. `@ux-builder/ui/patterns.css` counts as the SDK's own CSS |
 
 
@@ -300,10 +294,9 @@ these conventions:
   patch; an added token, widget, theme, check or rule is a minor; a renamed or
   removed token, export or prop, or a changed behaviour, is a major, after one
   major version with the old name kept.
-- `@ux-builder/ui`, `@ux-builder/audit`, `@ux-builder/create-app` and `@ux-builder/mcp` are
+- `@ux-builder/ui` and `@ux-builder/audit` are
   0.x: until 1.0 a minor MAY carry a breaking change, named in the changelog.
-  Apps SHOULD depend on `~0.y.z` for these (the starter pins the exact versions npm resolves within its own ranges)
-  and `^1.x` for `@ux-builder/tokens`.
+  Apps SHOULD depend on `~0.y.z` for these and `^1.x` for `@ux-builder/tokens`.
 - A minor of `@ux-builder/audit` or of the lint rules MAY add checks that report
   on an app that passed before. Apps upgrade deliberately, or turn a check off
   with `--off` / the rule's options until fixed.
@@ -324,11 +317,9 @@ and `@ux-builder/create-app` 0.5.0. The formats are CONTRACT-005; this section l
 | `@ux-builder/ui` command | `ux-builder-blueprint check [<file>] [--json]`, `ux-builder-blueprint init [--kind app\|view] [--out <file>]` (CONTRACT-005) |
 | `catalogue.json` | `interaction`: `{ version, limits, rules[], recipes[], blueprintSchema }` (CONTRACT-005) |
 | `AGENTS.md`, skill | An "Interaction and screen rules" section: every rule's ID and statement, and the plan → check → build → lint → audit loop |
-| `@ux-builder/mcp` | Tools `get_rules` (`context?`, `sizeClasses?`, `inputs?`), `list_recipes` (`job?`, `kind?`), `get_recipe` (`id`), `get_blueprint_schema`, `check_blueprint` (`blueprint`); `get_guidance` includes the loop. `get_blueprint_schema` returns `{ schema, skeleton: { app, view } }`: the blueprint's JSON Schema and `skeleton("app")` and `skeleton("view")` |
 | `ux-builder-audit` | Checks `one-modal`, `modal-contract`, `one-primary-action`, `nav-per-breakpoint` (with `--width`), `line-length`: warnings for their first minor release. Options `--write-baseline <file>` and `--baseline <file>` |
 | `report.json` | A finding from these checks adds `ruleId` (the rule catalogue ID) and `sources[]` (`{ title, url }`); with `--baseline`, `summary` adds `baselined` and `resolved` (counts) and the report lists `resolved[]` |
 | Baseline file | `{ tool: "ux-builder-audit", version, findings: [{ rule, url, selector, message?, runs }] }`, sorted by `rule`, `url`, `selector`, `message`. `selector` is `null` for a finding with no element; such a finding carries `message`, and a later finding matches it by `rule`, `url` and `message`. A finding with a selector carries no `message` and matches by `rule`, `url` and `selector` |
-| `@ux-builder/create-app` | Writes `app.blueprint.json` (*[Amended 2026-10-24 — FEAT-018 GDL-80, US-149]* at `docs/ux-builder/blueprint/app.blueprint.json`), a `check:blueprint` script and a CI step; option `--blueprint <file>` |
 
 ## UX assessment *[Amended 2026-10-20 — FEAT-009, ADR-026]*
 
@@ -345,59 +336,6 @@ Normative from `@ux-builder/audit` 0.2.0 and `@ux-builder/mcp` 0.4.0. The format
   CONTRACT-006 "Command" and "Increments 2 and 3").
 - The package ships the skill `skill/ux-builder-assess/SKILL.md` and the
   JSON Schemas under `schema/`.
-- `@ux-builder/mcp`, run from an app's directory, reads that app's
-  installed `@ux-builder/ui` catalogue before its own and names the version
-  it served in its instructions.
-- `@ux-builder/mcp` registers three tools when it can load the app's
-  `@ux-builder/audit` (0.2.0 or later; without it, none of them):
-
-  | Tool | Input | Returns |
-  |---|---|---|
-  | `get_assessment_skill` | none | The text of `skill/ux-builder-assess/SKILL.md` |
-  | `validate_assessment_manifest` | `path`: the manifest | `{ valid, problems: [{ path, message }], helix: { flow, root, catalog, documents } \| null }`, as `assess validate`; a manifest that cannot be read is a tool error |
-  | `validate_assessment_report` | `dir`: a run's directory | `{ valid, problems: [{ file, path, message }] }`, as `assess validate-report` |
-
-  The tools only read and check; every stage that writes a record runs
-  through the commands above.
-
-## The starter on HELIX *[Amended 2026-10-21 — FEAT-010, ADR-027]*
-
-Normative from `@ux-builder/create-app` 0.5.0.
-
-| Option | Behaviour |
-|---|---|
-| (default) | Fetches the latest HELIX release's plugin package from GitHub, verifies it, installs `skills/helix/` at `.claude/skills/helix/`, and writes `.helix.yml` and the starter set (FEAT-010 HLA-01) |
-| `--helix-version <tag>` | That release; exit 1 and nothing written if it cannot be fetched and verified |
-| `--helix-offline` | The bundled HELIX; no network request |
-| `--helix-offline` with `--helix-version` | Refused: exit 1, nothing written |
-| `--no-helix` | No marker, documents, skill, `ux-assessment.yml` or `assess:validate` |
-
-Every app gets `e2e/starter.spec.js` and the `test:e2e` script. On HELIX,
-the test cites US-001's criteria with `@covers`, and the app also gets
-`ux-assessment.yml` and the `assess:validate` script. Without HELIX
-(`--no-helix`, or the fallback below), the test has no `@covers` lines,
-since there is no US-001.
-
-`HELIX-VERSION.json`: `{ version, tag, source, digest, fetchedAt, bundled,
-reason? }`. When the fetch fails, the bundled HELIX is used and `reason`
-says why. When the bundled HELIX is missing or fails its check as well, the
-app is created without HELIX and exits 0. The output gives the reason and
-says that no `HELIX-VERSION.json` was written.
-
-Environment:
-
-| Variable | Use |
-|---|---|
-| `GITHUB_TOKEN` | Sent as a bearer token to the API only; never written |
-| `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` (either case) | The requests go through the proxy (undici's `EnvHttpProxyAgent`) |
-| `UX_BUILDER_HELIX_API` | The release API's base, default `https://api.github.com`. For tests and mirrors |
-| `UX_BUILDER_HELIX_BUNDLE` | Test and maintenance only, not a supported option: the directory read as the bundled HELIX instead of the package's `helix/` |
-
-`fetchRelease({ keepArchive })` in `helix.mjs` is also test and maintenance
-only: `scripts/bundle-helix.mjs` uses it to keep the downloaded archive. That
-script runs on `prepack`, and also as `npm run bundle-helix`. It writes
-`helix/`, and it sets the HELIX version in `licenses/vendored.json`. It is
-not part of the published interface.
 
 ## AI and agent experience *[Amended 2026-10-21 — FEAT-011, ADR-028]*
 
@@ -412,7 +350,6 @@ Normative from `@ux-builder/ui` 0.7.0, `@ux-builder/audit` 0.2.0 and
 | `@ux-builder/ui/eslint` | Rule `ux-builder/ai-neutral-voice` (warning); a `// ux-builder-ai-persona` comment on the line before a string opts it out |
 | `catalogue.json` | `interaction.rules` includes the AI rules; `interaction.aiRoles` lists the roles |
 | `AGENTS.md`, skill | An "AI and agent screens" section: declare each screen's AI role, the rule IDs by role, the markers |
-| `@ux-builder/mcp` | `get_rules` accepts `aiRoles` |
 | `ux-builder-audit` | Checks `ai-disclose`, `ai-stop`, `ai-correct`, `ai-starters`, `ai-declared`, `agent-approval`, `agent-plan`, `agent-interrupt`, `agent-who-acts`, `agent-recover`, `agent-summary`, `genui-review-prefill`, on AI-marked elements only; each finding carries its SD-005 rule ID; warnings |
 | `ux-builder-audit` *[Amended 2026-10-21 — build of FEAT-011 step 3]* | Also `card-input-label` and `card-narrow-first` (rules `card.input-label`, `card.narrow-first`: an Adaptive Card or other generated UI as rendered; the second with `--width`, below 600px). Option `--blueprint <file>`: the app's blueprint, for `ai-declared` and the screens' `ai.roles` and `ai.takeover`, mapped by `data-piq-screen` (CONTRACT-005 *AI markup*). `inspect(page, { blueprint })` and `audit({ blueprint })` take it parsed; `AI_CHECKS` lists the AI checks |
 | `ux-builder-audit assess` | AI journeys and their three scenarios (CONTRACT-006) |
@@ -535,13 +472,12 @@ nor any other AI library, so it adds no dependency.
 are peer dependencies marked optional in `peerDependenciesMeta`, and never
 `dependencies`. An app that imports no adapter installs neither.
 
-### Catalogue and MCP (FEAT-007 GEN-01)
+### Catalogue (FEAT-007 GEN-01)
 
 | Surface | Addition |
 |---|---|
 | `catalogue.json` | `assistant[]`: the `assistant` entry's exports, shaped as `widgets[]`, with `import` from `@ux-builder/ui/assistant`. Each entry of `widgets[]`, `patterns[]` or `assistant[]` that an agent may render gains `renderable: true` and `propsSchema`: a JSON Schema using only `type`, `enum`, `properties`, `required`, `additionalProperties`, `items`, `minItems`, `maxItems`, `maxLength`, `minimum` and `maximum`. The source is `packages/ui/src/assistant/renderable.json`; generation fails if it names a component the catalogue lacks |
 | `AGENTS.md`, skill | An "Assistant" section: the components, the renderable list, and that a tool result renders UI as `{ component, props }` |
-| `@ux-builder/mcp` | Tool `list_renderable` (no input) → `[{ name, import, purpose, propsSchema }]`. `get_widget` and `get_pattern` return `renderable` and `propsSchema` with the entry |
 
 ## Adaptive Cards *[Amended 2026-10-21 — ADR-029, FEAT-011, FEAT-007]*
 
@@ -554,7 +490,7 @@ open-source schema, version 1.6 and earlier.
 | Export | Signature | Behaviour |
 |---|---|---|
 | `AdaptiveCard` | `<AdaptiveCard card={object} onAction={(action) => void} />` | Renders the card with SDK components, in the nearest theme; marks it `data-piq-ai="generated"` |
-| `checkCard` | `(card: object, options?: { trace?: string \| false }) => Finding[]` | The vendored schema, then every `card.*` rule; CONTRACT-005 *Finding* shape, `path` a JSON Pointer into the card. *[Amended 2026-10-23 — AR-2026-10-22 D-6; from `@ux-builder/ui` 0.10.0]* In Node, it also writes a `card` check event (CONTRACT-007) to the trace of the app at or above `trace` (default: the working directory), after it returns; `traceWritten()` resolves when that is done. `trace: false`, a browser, or no `@ux-builder/trace` or `.ux-builder/` writes nothing |
+| `checkCard` | `(card: object) => Finding[]` | The vendored schema, then every `card.*` rule; CONTRACT-005 *Finding* shape, `path` a JSON Pointer into the card. It writes nothing; `traceWritten()` is deprecated and resolves at once *(2026-12-12)* |
 | `cardSchema` | object | The vendored Adaptive Cards 1.6 JSON Schema (MIT) |
 
 `onAction` receives `{ type: "Action.Submit" | "Action.Execute", id?, verb?, data, inputs }`,
@@ -598,15 +534,11 @@ The renderer shows an approval with `consequence`, Approve and Deny
 (FEAT-007 AGT-T-04), and calls `onAction` only after Approve. The
 `ux-builder` key is removed from `data` before `onAction`.
 
-### MCP
-
-`@ux-builder/mcp` adds `check_card` (`card`) → findings.
-
 ### Build notes *[Amended 2026-10-21 — build, US-083 to US-085]*
 
 | Surface | As built |
 |---|---|
-| `@ux-builder/ui/adaptive-cards/check` | A second export: `checkCard`, `cardSchema`, `CHECKS` (the rule IDs `checkCard` reports), `SUPPORTED_VERSION` and `traceWritten`, with no React, so Node tools (the MCP server, `tools/check-rules.mjs`) load it without a DOM. `@ux-builder/ui/adaptive-cards` exports the same functions with `AdaptiveCard`. The schema is vendored verbatim at `adaptive-cards/schema-1.6/adaptive-card.json` (MIT, recorded in `licenses/vendored.json`) |
+| `@ux-builder/ui/adaptive-cards/check` | A second export: `checkCard`, `cardSchema`, `CHECKS` (the rule IDs `checkCard` reports), `SUPPORTED_VERSION` and `traceWritten`, with no React, so Node tools (`tools/check-rules.mjs`) load it without a DOM. `@ux-builder/ui/adaptive-cards` exports the same functions with `AdaptiveCard`. The schema is vendored verbatim at `adaptive-cards/schema-1.6/adaptive-card.json` (MIT, recorded in `licenses/vendored.json`) |
 | `checkCard` findings | Schema problems are `severity: "error"` under `card.version` (the card is not a valid 1.6 card); every rule finding is a warning. No rule runs on an element the schema rejects, or inside it. An element outside 1.6 is a `card.version` warning only when it has no `fallback`; its fallback is checked in its place. Ordered by path, then rule |
 | `AdaptiveCard` props | Also `decision` and `onDecide({ action, decision })`, so an app records the user's choice on a high-impact action (`action` is the action's `id`, else its `verb`, else its title); `headingLevel` (default 3); `disclosure` (visible AI disclosure text, tied with `aria-describedby`). Only the user's choice in the card, or a `decision` the app passes back, decides; no field of the card is read for it |
 | Conversation (*Assistant and generative UI*) | A message part `{ type: "adaptive-card", id?, card }` renders `AdaptiveCard`, done without changing `GenerativeComponent` or the renderable catalogue. `Conversation` gains `onCardAction({ messageId, partId, action })` and `onCardDecide({ messageId, partId, action, decision })`, and keeps each card's decision by message and part. The AI SDK and assistant-ui adapters map a tool output `{ type: "adaptive-card", card }`, or an object with `type: "AdaptiveCard"`, to that part |
@@ -624,7 +556,6 @@ Normative from `@ux-builder/ui` 0.7.0, `@ux-builder/audit` 0.2.0 and
 | `ux-builder-blueprint propose [--out <dir>]` | Writes HELIX proposals as patches (walkthroughs, solution design flowchart, architecture *Data Flow*, `DESIGN.md` navigation, story test plan scenarios) and a disagreement report; applies nothing. Exit 0 written; 2 no marker or usage |
 | `ux-builder-blueprint draw [--out <dir>]` | IA map, flow and journey diagrams as Mermaid and SVG |
 | `ux-builder-blueprint wireframes [--out <dir>]` | Each screen's pattern at each supported size class, HTML and PNG, neutral theme |
-| `@ux-builder/mcp` | `check_blueprint` includes the new checks; `propose_from_blueprint` returns the proposals without writing them. *[Amended 2026-10-21 — build]* `check_blueprint` reads the stories under the HELIX marker above the server's directory; with none, its result adds `notes` saying the story checks were skipped |
 
 *[Amended 2026-10-21 — build of FEAT-012 steps 4 and 5]* What the build
 had to settle:
@@ -688,16 +619,6 @@ Normative from `@ux-builder/ui` 0.8.0, `@ux-builder/audit` 0.3.0,
 `@ux-builder/mcp` 0.5.0 and `@ux-builder/create-app` 0.6.0, which shipped
 FEAT-014 and FEAT-015.
 
-### Starter
-
-`npm create @ux-builder/app <dir> [--modality <list>]`. In a terminal with no
-`--modality`, it asks for the modalities as a multi-select. With no terminal
-and no `--modality`, it exits 1 listing them. An unknown or future modality
-exits 1. A `--blueprint` whose `supports.modalities` disagrees with
-`--modality` exits 1. The app is the empty shell of FEAT-014's matrix, with
-no sample domain; its blueprint records `supports.modalities`, and its HELIX
-FEAT-001 and US-001 describe the shell.
-
 ### Audit
 
 `ux-builder-audit [--blueprint <file>] [--modality <list>] <urls>`. The
@@ -719,7 +640,6 @@ screens*. Without journeys it groups by screen.
 | Condition | Error / Outcome | Retry | Recovery Expectation |
 |---|---|---|---|
 | Install with a stale `@ux-builder:registry` line in user or app npm config | npm 401/403/404, or old versions | no | `npm config delete @ux-builder:registry` and remove the line from the app's `.npmrc` |
-| `--theme` unknown to the starter | Exits 1 listing the themes | no | Pick a listed theme |
 | `ThemeProvider theme` not loaded | Development warning; widgets use `ui.css` fallbacks | — | Import the theme's CSS |
 | Appearance the theme lacks | Falls back to the theme's default; development warning | — | — |
 | `ui.css` loaded before the theme CSS, or not at all | Widgets unstyled or on fallbacks | — | Fix the import order |
@@ -730,7 +650,7 @@ screens*. Without journeys it groups by screen.
 ## Examples
 
 ```sh
-npm create @ux-builder/app my-app -- --theme databricks
+npm install @ux-builder/tokens @ux-builder/ui
 ```
 
 ```jsx
@@ -759,8 +679,7 @@ echo $?   # 0 clean, 1 findings, 2 could not run
 - The consumer guide in the repository README walks through this contract in
   order; package READMEs carry the detail for each package.
 - Contract tests: `packages/ui/test/*` (exports, provider, event, lint),
-  `packages/audit/test/audit.test.mjs` (options, exit codes, report),
-  `packages/create-app/test/*` (starter), `packages/mcp/test/*` (tools).
+  `packages/audit/test/audit.test.mjs` (options, exit codes, report).
 
 ## Validation Checklist
 

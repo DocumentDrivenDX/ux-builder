@@ -28,6 +28,9 @@ ddx:
 
 # ADR-020: A patterns layer above the widgets — layout, navigation and screen patterns in `@ux-builder/ui`
 
+> **Changed 2026-12-12.** The MCP server was removed; the catalogue still
+> lists every pattern.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-18 | **Accepted** 2026-10-18; amended 2026-10-19 (operator admission) | Operator; harness team as owner | ADR-011, ADR-012, ADR-013, ADR-016, ADR-021, ADR-022, FEAT-004, FEAT-006, `00-discover/screen-pattern-inventory.md` | Medium |

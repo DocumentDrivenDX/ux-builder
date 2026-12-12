@@ -2,7 +2,7 @@
 ddx:
   id: FEAT-016
   type: feature-specification
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: prd
@@ -18,8 +18,14 @@ ddx:
 
 # Feature Specification: FEAT-016 — Learning from builds
 
+> **Retired 2026-12-12.** The episode trace and `tools/learn.mjs` were
+> removed. Studio keeps the conversations an app was made in, and HELIX's ADRs
+> record a decision and its reason. Nothing replaces patterns found across
+> many builds. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature ID**: FEAT-016
-**Status**: Draft (2026-10-22, with ADR-035)
+**Status**: Retired 2026-12-12 (was: draft (2026-10-22, with ADR-035))
 **Priority**: P1
 **Owner**: Operator
 **Covered PRD Subsystem(s)**: Learning from builds

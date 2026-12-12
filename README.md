@@ -1,19 +1,11 @@
 # ux-builder
 
-**From an idea to an app people can actually use: designed with you, built
-on your brand, checked at every step.**
+**Apps built on your brand, and checked at every step.**
 
-ux-builder guides a person and their AI coding agent from an idea to a
-tested app. The agent leads the design in eight steps, from intent and users
-to alternatives, a prototype and tests with people, and shows every item for
-the person's feedback and approval; then the app is built from the approved
-design on an open-source UI SDK that holds the product's whole look (its
-theme tokens, widgets, fonts, icons and brand artwork) in one place:
+ux-builder is an open-source UI SDK that holds a product's whole look (its
+theme tokens, widgets, fonts, icons and brand artwork) in one place, with the
+rules and the checks that keep an app true to it:
 
-- **A guided design, approved by you.** `npm create @ux-builder/app@latest
-  my-idea`, then `/ux-builder-design` in Claude Code. Each step is explained,
-  each term defined, each item reviewed in the conversation, and nothing
-  moves past a checkpoint without your answer (`@ux-builder/design`).
 - **Themes made from a brand.** A palette engine reads a logo and proposes
   palettes that already pass contrast. A local theme builder pairs a palette
   with a design system (Material 3, Fluent 2, Carbon, Databricks, or one of
@@ -32,8 +24,8 @@ theme tokens, widgets, fonts, icons and brand artwork) in one place:
   edge and lifecycle tokens for diagrams and charts, held to the same
   contrast gate as the widgets.
 - **Modalities.** An app declares what it is: a `responsive-web` app, a
-  `chat` app, a `hybrid-chat` app whose replies draw cards, or several. The
-  starter builds that shell, and the rules and the audit follow it.
+  `chat` app, a `hybrid-chat` app whose replies draw cards, or several.
+  The rules and the audit follow it.
 - **Guardrails.** ESLint and Stylelint rules catch literal colours, fonts and
   radii. An audit drives the running app through every theme in light and dark
   and reports anything that isn't the theme's. It also checks the interaction
@@ -50,11 +42,8 @@ theme tokens, widgets, fonts, icons and brand artwork) in one place:
   against its stories. It reports findings by journey, each with its rule
   spelled out, and records an annotated walkthrough video of each journey.
 - **Built for coding agents.** Agent guidance (`AGENTS.md`) and a Claude Code
-  skill are generated from the source, and an MCP server describes the SDK
-  version an app actually has installed.
-- **Learning from builds.** Every build of an app leaves an episode trace in
-  the app's repository: the guidance, the checks and the agent's decisions.
-  Nothing is sent anywhere; an owner shares episodes only by exporting them.
+  skill are generated from the source and ship with the version an app has
+  installed.
 - **Licences checked.** Every third-party licence the packages depend on or
   ship is checked before release, and nothing the SDK ships reports usage.
 
@@ -64,8 +53,8 @@ The [project site](https://documentdrivendx.github.io/ux-builder/) wears the
 component and screen pattern in it, and its diagram tokens) and every widget in
 [Storybook](https://documentdrivendx.github.io/ux-builder/storybook/). Its
 Start, Concepts, Reference and Proof pages explain each feature and are
-generated where they can be (commands, MCP tools, rules, decisions,
-traceability, releases). The
+generated where they can be (commands, rules, decisions, traceability,
+releases). The
 [theme list](https://documentdrivendx.github.io/ux-builder/themes/) links only
 public themes; any other opens by its name. The site is rebuilt from `main` by
 `.github/workflows/pages.yml`.
@@ -76,17 +65,20 @@ public themes; any other opens by its name. The site is rebuilt from `main` by
 |---|---|---|
 | [`@ux-builder/tokens`](packages/tokens) | dependency | The themes as CSS, every token's value as JSON, the fonts, brand artwork, generative UI bridges |
 | [`@ux-builder/ui`](packages/ui) | dependency | Widgets (React 19 and CSS), patterns, the assistant, Adaptive Cards, `ThemeProvider`, icons, `Logo`, favicon, the blueprint, lint rules, agent guidance |
-| [`@ux-builder/create-app`](packages/create-app) | `npm create` | A new React + Vite app on the SDK and on HELIX, shaped by its modalities, with lint, the audit, the trace and CI |
 | [`@ux-builder/audit`](packages/audit) | devDependency | `ux-builder-audit`: checks the running app in every theme and appearance; `assess` runs the UX assessment |
 | [`@ux-builder/visuals`](packages/visuals) | dependency | Diagrams from `umf.visual` documents, drawn in the theme: SVG, Mermaid, plates and presentations, with `ux-builder-visuals` |
-| [`@ux-builder/mcp`](packages/mcp) | `npx` | The SDK for AI coding agents over MCP, including the blueprint and card checks and the episode trace |
-| [`@ux-builder/trace`](packages/trace) | devDependency | `ux-builder-trace`: the episode trace an app keeps while it is built, and the export its owner shares by choice |
 
 `@ux-builder/engine` (the palette engine) and the theme builder app are
 private to this repository and are used to make new themes.
 
-The packages are on the public npm registry. Installing them needs no token
-and no registry configuration.
+Tokens and UI are published to the public npm registry; installing them needs
+no token and no registry configuration. Audit and visuals are no longer
+published (see [Publishing a release](#publishing-a-release)); npm keeps the
+versions released before that.
+
+The guided design, the app starter, the MCP server, the episode trace and the
+agent plugin were removed on 2026-12-12. Their last source is in this
+repository's history.
 
 ### Using each package
 
@@ -135,16 +127,6 @@ Adaptive Cards (`@ux-builder/ui/adaptive-cards`), the blueprint
 Stylelint rules, `catalogue.json` and `AGENTS.md`. See the
 [`ui` README](packages/ui/README.md) and the [Quick start](#quick-start).
 
-**`@ux-builder/create-app`: a new app.** It scaffolds a React + Vite app that
-is already on the SDK and on HELIX, with lint, the audit, the episode trace
-and CI:
-
-```sh
-npm create @ux-builder/app my-app -- --modality responsive-web --theme synaptiq   # --name sets the package name
-```
-
-See the [`create-app` README](packages/create-app/README.md).
-
 **`@ux-builder/audit`: check the running app.** It switches the app through
 every theme and appearance in Chromium, reports anything that isn't the
 theme's, and exits 1 on an error:
@@ -158,98 +140,18 @@ npx ux-builder-audit --serve "npm run preview -- --port 4173" http://localhost:4
 You can also call it from code as `audit()` from `@ux-builder/audit`. See the
 [`audit` README](packages/audit/README.md) for every option.
 
-**`@ux-builder/mcp`: the SDK for AI coding agents.** An MCP server over stdio
-that answers from the SDK version installed beside it: themes, widgets and
-their props, tokens, icons and guidance.
-
-```sh
-claude mcp add ux-builder -- npx @ux-builder/mcp   # any MCP client: npx @ux-builder/mcp
-```
-
-It also checks blueprints and Adaptive Cards, drafts HELIX content from a
-blueprint, serves the UX assessment's skill, and writes to the app's episode
-trace (`start_episode`, `record_decision`, `end_episode`). See the
-[`mcp` README](packages/mcp/README.md).
-
-**`@ux-builder/trace`: the episode trace.** It records each build of the
-app in the app's own repository, and exports the episodes its owner chooses
-to share. A created app already has it:
-
-```sh
-npx ux-builder-trace start --goal "Review screen" --story US-003
-npx ux-builder-trace end
-npx ux-builder-trace export --out episodes.tgz   # lists every file and asks first; sends nothing
-```
-
-See the [`trace` README](packages/trace/README.md) and
-[Learning from builds](#learning-from-builds).
-
 The surface an app may rely on is specified in
 [CONTRACT-004](docs/helix/02-design/contracts/CONTRACT-004-app-integration.md).
 That covers entry points, props, the theme switch event, lint rules, audit
 options and compatibility. Token names are specified in CONTRACT-001, theme
-selection in CONTRACT-003, the rules and the blueprint in CONTRACT-005, the
-UX assessment in CONTRACT-006 and the episode trace in CONTRACT-007.
+selection in CONTRACT-003, the rules and the blueprint in CONTRACT-005 and the
+UX assessment in CONTRACT-006.
 
 ## Quick start
 
 Node 20 or later, React 19.
 
-**Design first** (a new idea, no app yet):
-
-```sh
-npm create @ux-builder/app@latest my-idea
-cd my-idea && npm install
-```
-
-This makes a design folder (the guided design, no app code) and asks nothing.
-In Claude Code, type `/ux-builder-design`: the agent opens with an overview of
-its eight steps, explains each term, shows you everything it produces for
-your feedback and approval, and asks for the modality during the design.
-When the design is ready it asks for the theme (a released one, or one made
-from your logo in the theme builder) and builds the app in the same folder:
-`npm create @ux-builder/app@latest . -- --theme <name>`. Use `@latest`, or
-`npm create` may reuse an older starter it cached. The
-[Design page](https://documentdrivendx.github.io/ux-builder/?p=start/design)
-walks through it, and how to keep the guide current.
-
-**A new app at once:**
-
-```sh
-npm create @ux-builder/app@latest my-app -- --modality responsive-web --theme databricks
-cd my-app && npm install && npm run dev
-```
-
-`--modality` takes one or more of `responsive-web`, `chat` and `hybrid-chat`,
-comma-separated. Without it, the starter makes a design folder instead (above).
-Native modalities (`ios`, `android`, `macos`, `windows`) are future ones and
-are refused.
-
-The starter comes with:
-
-- the theme's CSS and fonts;
-- `ThemeProvider` with a theme and appearance switcher, plus the theme's logo
-  and favicon;
-- the empty shell of its modalities, built only from SDK components: an
-  `AppShell` with a Home screen, a full-screen `Conversation`, or a
-  conversation whose replies draw Adaptive Cards. There is no sample data;
-- the blueprint, `docs/ux-builder/blueprint/app.blueprint.json`, and
-  `npm run check:blueprint`;
-- the latest HELIX release (its skill, the `.helix.yml` marker and the
-  starter HELIX documents), `docs/ux-builder/ux-assessment.yml`, and a Playwright test that
-  cites the first story's criteria;
-- the episode trace: creating the app is its first episode, and a Claude Code
-  hook attaches each session's transcript;
-- `npm run lint` and `npm run audit`, and a CI workflow that runs the
-  blueprint check, lint and the audit;
-- `CLAUDE.md`/`AGENTS.md` pointing at the SDK's guidance, with the components
-  and rules for each modality.
-
-Without `--theme`, the app starts on `plain`. `--no-helix` leaves HELIX out,
-and `--blueprint plan.json` starts from your own plan. The
-[`create-app` README](packages/create-app/README.md) lists every option.
-
-**An existing React app:**
+**A React app:**
 
 ```sh
 npm install @ux-builder/tokens @ux-builder/ui
@@ -464,12 +366,7 @@ against the same rules by ID. The loop, for a person or an agent: **plan**
 the blueprint from the recipes, **check** it, **build** each screen from its
 pattern, then **lint** and **audit**.
 
-**A new app** starts with a blueprint, a `check:blueprint` script and a CI
-step. Pass your own plan with
-`npm create @ux-builder/app my-app -- --blueprint plan.json`; one with an
-error is refused before anything is written.
-
-**An existing app** adopts the rules in three steps:
+An app adopts the rules in three steps:
 
 ```sh
 npx ux-builder-blueprint init     # writes docs/ux-builder/blueprint/app.blueprint.json: describe your screens
@@ -477,9 +374,6 @@ npx ux-builder-blueprint check    # exits 1 on an error; add it to CI
 npx ux-builder-audit --write-baseline audit-baseline.json http://localhost:4173/   # once
 npx ux-builder-audit --baseline audit-baseline.json http://localhost:4173/         # in CI: only new findings count
 ```
-
-Agents get the rules where they plan, over MCP: `get_rules`,
-`list_recipes`, `get_recipe`, `get_blueprint_schema` and `check_blueprint`.
 
 #### Flows, journeys and what they draft
 
@@ -533,8 +427,7 @@ npx ux-builder-blueprint wireframes   # each screen in each declared state at ea
   pattern's heading with the SDK's `StatePanel` or `Skeleton`
   (`data-drawn-by="StatePanel"`).
 
-The same blueprint and documents give the same files. Over MCP,
-`propose_from_blueprint` returns the proposals and writes nothing.
+The same blueprint and documents give the same files.
 
 ux-builder is not affiliated with or endorsed by Apple or Google. Human Interface Guidelines is a trademark of Apple Inc., and Material Design is a trademark of Google LLC.
 
@@ -573,23 +466,12 @@ proposes changes as patches. See
 
 ### AI coding agents
 
-The three UX Builder workflows are also packaged as a Claude Code and Codex
-plugin. See [plugin installation and prerequisites](plugin/README.md). The plugin
-uses the app’s installed SDK and keeps MCP optional; enabling it does not adopt
-a component library.
-
-
 - `node_modules/@ux-builder/ui/AGENTS.md`: the rules, set-up, and a
   reference of every component, prop, token, icon and theme.
-- The Claude Code skill `ux-builder-ui`, which the starter installs. Elsewhere,
-  run `cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/`.
-- The MCP server: `claude mcp add ux-builder -- npx @ux-builder/mcp`.
-- The skill `ux-builder-assess`, in `node_modules/@ux-builder/audit/skill/`
-  (or over MCP, `get_assessment_skill`), for the UX assessment.
-- The episode trace. In a created app, `AGENTS.md` asks the agent to open an
-  episode for each change, record its decisions (`ux-builder-trace decide` or
-  MCP `record_decision`), end each commit message with the `UX-Episode:`
-  trailer, and close the episode.
+- The Claude Code skill `ux-builder-ui`. Install it with
+  `mkdir -p .claude/skills && cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/`.
+- The skill `ux-builder-assess`, in `node_modules/@ux-builder/audit/skill/`,
+  for the UX assessment.
 
 ## Developing
 
@@ -600,7 +482,7 @@ npm test           # composer, gates, palette engine and builder API tests
 npm run check      # schemas, lint, coverage, tests, build, licences, equivalence, contrast, gallery: what CI runs
 npm run storybook  # Storybook for packages/ui on :6006
 npm run builder    # the theme builder
-npm run e2e        # the builder's UI suite and the starter end to end (Chromium)
+npm run e2e        # the builder's UI suite (Chromium)
 ```
 
 ```
@@ -613,12 +495,10 @@ packages/
   ui/            @ux-builder/ui: widgets, patterns, assistant, Adaptive Cards, blueprint,
                  lint rules, generated guidance, Storybook
                  (ai/: AI Elements and assistant-ui previews, not published)
-  create-app/    @ux-builder/create-app: the starter
   audit/         @ux-builder/audit: the running-app audit and the UX assessment
-  mcp/           @ux-builder/mcp: the MCP server
-  trace/         @ux-builder/trace: the episode trace and its export
+  visuals/       @ux-builder/visuals: diagrams from umf.visual documents, in the theme
 apps/theme-builder/   the guided theme builder, the project site and the theme pages
-tools/           gates (contrast, equivalence, schemas, coverage, rules, licences), generators, learn.mjs
+tools/           gates (contrast, equivalence, schemas, coverage, rules, licences), generators
 docs/helix/      vision, PRD, features, user stories, ADRs, contracts, solution designs, test plans, alignment reviews
 ```
 
@@ -634,46 +514,6 @@ name (`--piq-color-structure`) comes from `tokens/names.json`.
 Releases use [Changesets](https://github.com/changesets/changesets). Run
 `npx changeset` in any pull request that changes what a consumer gets (see
 `.changeset/README.md`).
-
-### Learning from builds
-
-Apps built with ux-builder keep an episode trace (FEAT-016, CONTRACT-007),
-and their owners can export episodes as bundles (`ux-builder-trace export`).
-Maintainers learn from those bundles with `tools/learn.mjs`
-(`ux-builder-learn`):
-
-1. **Collect bundles in the private learning store.** Put every `.tgz` an
-   owner sends you, or the same unpacked, in a folder or private repository
-   that Synaptiq controls, in any layout (by client is fine). The store must
-   never be inside this repository: the tool refuses a store, or an output
-   folder, under this checkout (ADR-035 rule 6). To honour a removal request,
-   delete that client's bundles; the next report leaves them out.
-2. **Write the report.**
-   `npm run learn -- --store ~/ux-learning --out ~/ux-learning-out` writes
-   `learn.md` and `learn.json`: each TRC-09 signal (a rule fetched and still
-   broken, attempts to green, workarounds and hand-built UI, assessment
-   findings the audit missed, regressions, repeated guidance) with counts,
-   the episodes behind it, and its breakdown by modality and pattern. Apps
-   appear only as hashes.
-3. **File beads.** Add `--beads` to file one DDx bead (labels
-   `feat:FEAT-016,learned`) per signal seen in at least 3 episodes across 2
-   apps (`--threshold-episodes`, `--threshold-apps`). Beads carry only rule
-   IDs, catalogue names, counts and a paraphrased lesson; `--dry-run` prints
-   them instead. A signal already filed is not filed again.
-4. **Make evaluation tasks.** `--evals` writes `evals/<episode>.json` for
-   each finished episode with a recorded starting commit (goal, commit,
-   modality, outcome to beat) and lists the ones skipped. Replay a task with
-   an agent on the new SDK by the procedure in
-   [`docs/learning/replay-an-evaluation-task.md`](docs/learning/replay-an-evaluation-task.md),
-   which says where each field of the result comes from, then
-   `node tools/learn.mjs replay-result --task <t> --result <r>` writes the
-   two outcomes side by side, and
-   `node tools/learn.mjs grade --tasks <dir> --results <dir>` reports each
-   replay's share of components on SDK widgets and role tokens (US-014-AC4)
-   and its matching patterns (US-031-AC5).
-
-The header of `tools/learn.mjs` defines each signal, the result file and
-the grade exactly.
 
 ### Publishing a release
 
@@ -704,8 +544,8 @@ be published once by hand before a trusted publisher can be added to it.
 
 The owner has decided to move ux-builder off npm. `@ux-builder/visuals`,
 `@ux-builder/audit`, `@ux-builder/design`, `@ux-builder/create-app`,
-`@ux-builder/mcp` and `@ux-builder/trace` are no longer published. Tokens and
-UI remain published while known users move off npm.
+`@ux-builder/mcp` and `@ux-builder/trace` are no longer published, and the
+last four were removed from this repository on 2026-12-12. Tokens and UI remain published while known users move off npm.
 
 The workflow pushes the Version Packages commit with its own token, so GitHub
 starts no workflow for it; the release ran every gate on that commit already.
@@ -725,8 +565,7 @@ git push --follow-tags
 ```
 
 `changeset publish` skips private packages (`engine`, `theme-builder`,
-`visuals`, `audit`, `design`, `create-app`, `mcp` and `trace`) and any version
-that is already on the registry, so it's safe to run again.
+`visuals` and `audit`) and any version that is already on the registry, so it's safe to run again.
 
 ## Contributing
 

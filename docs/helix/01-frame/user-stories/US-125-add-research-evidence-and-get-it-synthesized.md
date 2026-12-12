@@ -2,7 +2,7 @@
 ddx:
   id: US-125
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,16 @@ ddx:
 
 # US-125: Add research evidence and get it synthesized
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's research plan holds sources, claims and
+> findings. Nothing replaces the automatic masking. This document is kept as a
+> record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-18, GDL-19
 **PRD Requirements**: FR-81
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

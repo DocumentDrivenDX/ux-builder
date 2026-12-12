@@ -2,7 +2,7 @@
 ddx:
   id: US-114
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -16,11 +16,16 @@ ddx:
 
 # US-114: Install the design package and start a guided session in a new app
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio's App Expert leads the design in
+> conversation; there is nothing to install. This document is kept as a
+> record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-70, GDL-72, GDL-01
 **PRD Requirements**: FR-75, FR-76
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -10,7 +10,7 @@ family at the end. The top of the file (version, limits, priorities, clashOrder)
 Refuses, naming the rule, anything the repo's rule check (tools/check-rules.mjs) would fail
 on that can be seen from here. Afterwards, in the checkout:
 
-    npm run catalogue && npm run plugin:build && npm run rules
+    npm run catalogue && npm run rules
 
 Needs openpyxl.
 """

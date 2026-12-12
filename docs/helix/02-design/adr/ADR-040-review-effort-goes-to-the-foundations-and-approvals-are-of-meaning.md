@@ -2,7 +2,7 @@
 ddx:
   id: ADR-040
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -16,9 +16,13 @@ ddx:
 
 # ADR-040: Review effort goes to the foundations, and approvals are of meaning
 
+> **Retired 2026-12-12.** The review of design items was removed. A person
+> approves in studio by publishing a release. This document is kept as a
+> record; the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-27 | **Accepted** 2026-10-27 (operator: asked for the human-time review's changes, keeping deliberate review of the foundations) | Operator | FEAT-018 GDL-79, GDL-83, CONTRACT-008, SD-006 | Medium |
+| 2026-10-27 | **Retired** 2026-12-12; **Accepted** 2026-10-27 (operator: asked for the human-time review's changes, keeping deliberate review of the foundations) | Operator | FEAT-018 GDL-79, GDL-83, CONTRACT-008, SD-006 | Medium |
 
 ## Context
 

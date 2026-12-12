@@ -24,6 +24,10 @@ ddx:
 
 # ADR-025: Interaction and IA rules are cited data, checked in a blueprint before build and by the audit after
 
+> **Changed 2026-12-12.** The MCP server and the starter, two of the places
+> this decision puts the rules, were removed. The catalogue, the generated
+> guidance, the blueprint check and the audit still carry them.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-20 | **Accepted** 2026-10-20 (operator: "update all the relevant helix docs to prepare for implementation then develop it") | Operator; harness team for the Praxis rules; legal counsel for PRV-02 (operator waiver for the first release, 2026-10-21: see *Amendment*) | ADR-020, ADR-021, ADR-023, ADR-024, FEAT-008, CONTRACT-004, CONTRACT-005 | Medium |

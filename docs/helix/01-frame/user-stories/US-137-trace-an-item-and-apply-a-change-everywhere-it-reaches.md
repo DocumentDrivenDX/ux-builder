@@ -2,7 +2,7 @@
 ddx:
   id: US-137
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -16,11 +16,16 @@ ddx:
 
 # US-137: Trace an item and apply a change everywhere it reaches
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's document links and `evolve` mode show what a
+> change reaches. Nothing replaces links down to one screen. This document is
+> kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-47 to GDL-49
 **PRD Requirements**: FR-85
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

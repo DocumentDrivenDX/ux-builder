@@ -20,6 +20,10 @@ ddx:
 
 # ADR-032: An app declares its modalities, and they choose its shell, components, rules and audit
 
+> **Changed 2026-12-12.** The starter was removed, so decisions 2 and 4 no
+> longer apply: an app declares its modalities in its blueprint. Decisions 1
+> and 3 hold.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-21 | **Accepted** 2026-10-21 (operator: "the user is prompted to specify one or more modalities when the app is created and this should drive the UI/AI components used, usability rules/guidelines checked"; the near-term modalities are the web ones; native mobile and desktop are future; "go with your recommendation") | Operator | ADR-021, ADR-025, ADR-028, FEAT-014 | High |

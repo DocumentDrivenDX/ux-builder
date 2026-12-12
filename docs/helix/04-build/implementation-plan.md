@@ -18,6 +18,10 @@ ddx:
 
 # Build Plan
 
+> **Changed 2026-12-12.** Built work, kept as a record: the app starter, the
+> MCP server, the episode trace and the guided design package were removed, so
+> the test commands that name them no longer run.
+
 The project's first build plan, written for FEAT-009 increment 1 (2026-10-20)
 and extended the next day with increments 2 and 3 (B-007 to B-012), FEAT-010
 (B-013 to B-016) and the FEAT-009 alignment fixes (B-017).

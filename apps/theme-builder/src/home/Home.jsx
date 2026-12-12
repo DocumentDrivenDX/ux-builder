@@ -1,5 +1,5 @@
 import { Button, Card, ChoicePicker, DataTable, Icon, Notice, ProgressBar, Select, StatusPill, Switch, TextField, ThemeProvider } from "@ux-builder/ui";
-import { iconArrowRight, iconBell, iconBot, iconCheck, iconCopy, iconHistory, iconPackage, iconPalette, iconPencilRuler, iconPlug, iconScanEye, iconShieldCheck, iconSparkles, iconTerminal, iconWand2 } from "@ux-builder/ui/icons";
+import { iconArrowRight, iconBell, iconBot, iconCheck, iconCopy, iconPackage, iconPalette, iconScanEye, iconShieldCheck, iconSparkles, iconTerminal, iconWand2 } from "@ux-builder/ui/icons";
 import catalogue from "@ux-builder/ui/catalogue.json";
 import { useState } from "react";
 import { ROOT } from "../site-root.js";
@@ -18,13 +18,7 @@ import logoOnDark from "../../../../brand/ux-builder/logo-on-dark.svg?url";
 import logoOnLight from "../../../../brand/ux-builder/logo-on-light.svg?url";
 import tokensPkg from "../../../../packages/tokens/package.json";
 import uiPkg from "../../../../packages/ui/package.json";
-import createPkg from "../../../../packages/create-app/package.json";
 import auditPkg from "../../../../packages/audit/package.json";
-import mcpPkg from "../../../../packages/mcp/package.json";
-import tracePkg from "../../../../packages/trace/package.json";
-import designPkg from "../../../../packages/design/package.json";
-import glossary from "../../../../packages/design/glossary.json";
-import siteData from "virtual:microsite-data";
 
 /* The GitHub Pages home page's sections (tools/build-pages.mjs), shown by the
    site's shell (microsite/Site.jsx). They wear the SDK's own
@@ -54,14 +48,12 @@ function previewTokens(system, appearance) {
   return { tokens, logo: appearance === "dark" ? logoOnDark : logoOnLight };
 }
 
+// Tokens and UI are published to npm; the audit is not (its package is private), so its card opens the repository.
+export const packageUrl = (pkg) => (pkg.private ? `${REPO}/tree/main/${pkg.repository.directory}` : `https://www.npmjs.com/package/${pkg.name}`);
 export const PACKAGES = [
-  { pkg: designPkg, icon: iconPencilRuler, what: "The guided design loop: an agent leads you from intent to a tested design, stopping for your decision at each checkpoint, with the brief, alternatives, prototypes, tests with people and production insights." },
   { pkg: tokensPkg, icon: iconPalette, what: "Every theme as CSS, every token's value as JSON, the fonts and brand artwork." },
   { pkg: uiPkg, icon: iconWand2, what: `React 19 widgets, screen patterns, the assistant and Adaptive Cards, ThemeProvider, ${ICONS} icons, the blueprint, lint rules and agent guidance.` },
-  { pkg: createPkg, icon: iconSparkles, what: "A new React + Vite app on the SDK and on HELIX from its first commit, with lint, the audit, a browser test and CI." },
   { pkg: auditPkg, icon: iconScanEye, what: "Drives the running app through every theme in light and dark and reports anything off-theme; assesses a HELIX app's journeys." },
-  { pkg: mcpPkg, icon: iconPlug, what: "The SDK over MCP: themes, widgets, tokens, icons and rules, and checks of blueprints and cards, for any coding agent." },
-  { pkg: tracePkg, icon: iconHistory, what: "The episode trace each build of an app leaves in its repository, and the export its owner shares only by choice." },
 ];
 
 export function Copy({ text, label = "Copy" }) {
@@ -80,44 +72,23 @@ export function Hero() {
     <section className="uxh-hero" aria-labelledby="hero-h">
       <div className="uxh-wrap uxh-hero__grid">
         <div className="uxh-col">
-          <span className="uxh-eyebrow"><Icon icon={iconSparkles} />Guided UX design and a UI SDK for AI-era apps</span>
-          <h1 id="hero-h">From an idea to an app people <em>can actually use</em>.</h1>
-          <p className="uxh-lede">Your AI coding agent guides you through the design, step by step, and shows you every piece for your approval. Then it builds the app on your brand, and checks it at every step: the plan before any code, the running app after, and real people last.</p>
-          <Command text="npm create @ux-builder/app@latest my-idea" />
+          <span className="uxh-eyebrow"><Icon icon={iconSparkles} />A UI SDK for AI-era apps</span>
+          <h1 id="hero-h">Apps on your brand, <em>checked at every step</em>.</h1>
+          <p className="uxh-lede">Your theme, widgets, screen patterns and icons in one place, for people and their AI coding agents. The plan is checked before any code, the running app after, in every theme, light and dark.</p>
+          <Command text="npm install @ux-builder/tokens @ux-builder/ui" />
           <div className="uxh-row">
-            <a className="uxh-btn uxh-btn--primary" href={href("start", "design")}>See how the design works<Icon name="arrow-right" /></a>
+            <a className="uxh-btn uxh-btn--primary" href={href("start", "existing-app")}>Add it to your app<Icon name="arrow-right" /></a>
             <a className="uxh-btn" href={href("start", "theme-from-logo")}>Make a theme from your logo</a>
           </div>
           <ul className="uxh-stats" aria-label="In the box">
-            <li><b>{siteData.guide.steps.length}</b><span>guided design steps</span></li>
-            <li><b>{glossary.terms.length}</b><span>terms explained</span></li>
             <li><b>{count("widgets")}</b><span>widgets</span></li>
             <li><b>{count("patterns")}</b><span>screen patterns</span></li>
+            <li><b>{ICONS}</b><span>icons</span></li>
           </ul>
         </div>
-        <HeroDesign />
+        <HeroApp />
       </div>
     </section>
-  );
-}
-
-/* One moment of the guided design, made of the SDK's widgets: the agent
-   shows a target user for the person's review, explains the term, and
-   waits for their approval (FEAT-018 GDL-79). */
-export function HeroDesign() {
-  const [approved, setApproved] = useState(false);
-  return (
-    <div className="uxh-heroapp"><Card title="Step 2 of 8: Understand users" actions={<StatusPill state={approved ? "live" : "evaluation"}>{approved ? "Approved" : "Awaiting your review"}</StatusPill>}>
-      <div className="uxh-col">
-        <p>Here is the first target user I drafted from what you told me. Is this who the app is for?</p>
-        <dl className="uxh-item">
-          <dt>U-1</dt><dd><b>Weekend anglers</b>: on a phone at the river, often with one free hand; want a spot within an hour's drive.</dd>
-          <dt>Status</dt><dd>Hypothesis, until research confirms it</dd>
-        </dl>
-        <Notice tone="info" title="Target user">A group of people the app is for, described by their context and goals, not their demographics. Naming them keeps every screen answerable to someone real.</Notice>
-        <div className="uxh-row"><Button onClick={() => setApproved(true)} disabled={approved}>{approved ? "Approved" : "Approve"}</Button><Button variant="secondary" disabled={approved}>Give feedback</Button></div>
-      </div>
-    </Card></div>
   );
 }
 
@@ -216,14 +187,14 @@ export function AiSection() {
         <div className="uxh-col uxh-gap">
           <span className="uxh-eyebrow"><Icon icon={iconBot} />Built for AI, both ways</span>
           <h2 id="ai-h">Your agent knows the SDK. Your users see your brand.</h2>
-          <p className="uxh-lede">Coding agents read the SDK's generated <code>AGENTS.md</code>, Claude Code skills and an MCP server that describes the exact version you installed, so what they write follows the rules. The assistant you ship is the SDK's own, with approvals, and Adaptive Cards from Microsoft agents drawn in your theme; or AI Elements and assistant-ui, dressed by one stylesheet.</p>
+          <p className="uxh-lede">Coding agents read the SDK's generated <code>AGENTS.md</code> and Claude Code skills, which ship with the version you installed, so what they write follows the rules. The assistant you ship is the SDK's own, with approvals, and Adaptive Cards from Microsoft agents drawn in your theme; or AI Elements and assistant-ui, dressed by one stylesheet.</p>
           <ul className="uxh-checks">
             <li><Icon icon={iconCheck} />A conversation that streams, stops, retries and never acts without approval</li>
             <li><Icon icon={iconCheck} />Adaptive Cards drawn with SDK widgets, checked before they are sent</li>
             <li><Icon icon={iconCheck} />AI Elements and assistant-ui, contrast-checked in every theme</li>
             <li><Icon icon={iconCheck} />{AI_CHECKS} audit checks for AI screens, and lint that flags hard-coded values</li>
           </ul>
-          <Command text="claude mcp add ux-builder -- npx @ux-builder/mcp" />
+          <Command text="mkdir -p .claude/skills && cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/" />
           <div className="uxh-row">
             <a className="uxh-btn" href={href("concepts", "ai-agent-experience")}>AI and agent experience<Icon icon={iconArrowRight} /></a>
             <a className="uxh-btn" href={href("start", "microsoft-agents")}>Cards from Microsoft agents</a>
@@ -259,7 +230,7 @@ function BridgeChat() {
                   <ReasoningContent>{"The app is on ux-builder-databricks. The SDK has a SettingsPage pattern, so I should use it with SDK fields rather than writing CSS."}</ReasoningContent>
                 </Reasoning>
                 <Tool defaultOpen={false}>
-                  <ToolHeader type="tool-ux-builder.get_widget" state="output-available" />
+                  <ToolHeader type="tool-read_catalogue" state="output-available" />
                   <ToolContent>
                     <ToolInput input={{ name: "SettingsPage" }} />
                     <ToolOutput output={<p className="p-2 text-sm">sections, current, onChange · import from @ux-builder/ui/patterns</p>} errorText={undefined} />
@@ -283,7 +254,6 @@ function BridgeChat() {
 export const GUARDS = [
   { icon: iconShieldCheck, title: "Lint that knows your theme", text: "ESLint and Stylelint rules catch literal colours, fonts and radii, and suggest the role token to use instead.", code: `"ux-builder/no-hard-coded-values": ["error", { theme: "vk-databricks" }]` },
   { icon: iconScanEye, title: "An audit of the running app", text: "Switches your app through every theme, light and dark, and reports anything that isn't the theme's: colours, fonts, icons, favicon, contrast.", code: "npx ux-builder-audit http://localhost:5173/" },
-  { icon: iconTerminal, title: "A starter that begins on-theme", text: "A React + Vite app with ThemeProvider, an appearance switch, lint, the audit and CI, wired up from the first commit.", code: "npm create @ux-builder/app my-app -- --theme vk-plain" },
   { icon: iconBot, title: "AI checks on AI screens", text: `${AI_CHECKS} audit checks read the markers the SDK's assistant emits: a disclosure, Stop while busy, approvals that can be denied, plans with step status, recovery. The blueprint check holds each AI role to its rules first.`, code: "npx ux-builder-audit --blueprint app.blueprint.json http://localhost:5173/" },
 ];
 
@@ -312,10 +282,10 @@ export function Guardrails() {
 
 /* How an app is made on the SDK, each step linked to where it is explained. */
 const JOURNEY = [
-  { step: "Design", what: "Eight guided steps from intent and users to alternatives, structure and a prototype, every item shown to you for approval.", to: href("start", "design"), link: "The guided design" },
-  { step: "Build", what: "The app is built in the same folder from the design you approved, on your brand, from the SDK's screen patterns.", to: `${href("start", "new-app")}#design-first`, link: "Design first, the app last" },
-  { step: "Check", what: "The plan is held to cited interaction and AI rules before any code; lint and the audit check what was built, in every theme.", to: href("start", "ci"), link: "Lint, the blueprint check and the audit" },
-  { step: "Learn", what: "Test with real people from a generated kit, walk the journeys against the stories, and learn from how the app is used.", to: href("start", "assess"), link: "Assess and test" },
+  { step: "Plan", what: "The app's screens, flows and journeys in a blueprint, held to cited interaction and AI rules before any code.", to: href("concepts", "flows-journeys"), link: "Flows and journeys" },
+  { step: "Build", what: "Each screen from the SDK's screen patterns, on your brand, by you or your coding agent.", to: href("start", "existing-app"), link: "Add it to your app" },
+  { step: "Check", what: "Lint and the audit check what was built, in every theme, light and dark.", to: href("start", "ci"), link: "Lint, the blueprint check and the audit" },
+  { step: "Assess", what: "Walk the app's journeys against its stories, and get a report of what was checked, seen and left uncertain.", to: href("start", "assess"), link: "Assess an app's UX" },
 ];
 export function Journey() {
   return (
@@ -323,9 +293,9 @@ export function Journey() {
       <div className="uxh-wrap uxh-col uxh-gap">
         <div className="uxh-head">
           <span className="uxh-eyebrow"><Icon icon={iconSparkles} />How it works</span>
-          <h2 id="journey-h">Design, build, check, learn.</h2>
+          <h2 id="journey-h">Plan, build, check, assess.</h2>
         </div>
-        <ol className="uxh-loop" aria-label="Design, build, check, learn">
+        <ol className="uxh-loop" aria-label="Plan, build, check, assess">
           {JOURNEY.map((l, i) => (
             <li key={l.step}>
               <a className="uxh-card uxh-card--link" href={l.to}>
@@ -342,44 +312,18 @@ export function Journey() {
   );
 }
 
-/* What sets the guided design apart, beside its eight steps (from @ux-builder/design). */
-export function DesignedWithYou() {
-  return (
-    <section className="uxh-section" aria-labelledby="design-h">
-      <div className="uxh-wrap uxh-ai">
-        <div className="uxh-col uxh-gap">
-          <span className="uxh-eyebrow"><Icon icon={iconPencilRuler} />The guided design</span>
-          <h2 id="design-h">Designed with you, not for you.</h2>
-          <p className="uxh-lede">The agent leads; you decide. It opens with an overview, tells you where you are, explains each term, and never moves on without your answer.</p>
-          <ul className="uxh-checks">
-            <li><Icon icon={iconCheck} />The foundations (brief, users, jobs, stories, rules) are shown to you a table each; what is built from them, as one map of what covers what</li>
-            <li><Icon icon={iconCheck} />What people need stays a labelled hypothesis until research or a test confirms it</li>
-            <li><Icon icon={iconCheck} />Every added screen, step or input must earn its complexity; the simplest flow wins</li>
-            <li><Icon icon={iconCheck} />Alternatives compared side by side, a clickable prototype, and a test kit for real people</li>
-            <li><Icon icon={iconCheck} />Runs locally with your agent; nothing is hosted and nothing is sent anywhere</li>
-          </ul>
-          <div className="uxh-row"><a className="uxh-btn uxh-btn--primary" href={href("concepts", "guided-design")}>The guided design process<Icon name="arrow-right" /></a></div>
-        </div>
-        <ol className="uxh-steplist" aria-label="The eight steps">
-          {siteData.guide.steps.map((st) => <li key={st.n}><span className="uxh-loop__n" aria-hidden="true">{st.n}</span><div><h3>{st.name}</h3><p>{st.you}</p></div></li>)}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export function Packages() {
   return (
     <section className="uxh-section" aria-labelledby="pkg-h">
       <div className="uxh-wrap uxh-col uxh-gap">
         <div className="uxh-head">
-          <span className="uxh-eyebrow"><Icon icon={iconPackage} />On npm, no token needed</span>
+          <span className="uxh-eyebrow"><Icon icon={iconPackage} />Tokens and UI on npm, no token needed</span>
           <h2 id="pkg-h">{PACKAGES.length} packages. Take what you need.</h2>
         </div>
         <ul className="uxh-cards uxh-cards--six">
           {PACKAGES.map(({ pkg, icon, what }) => (
             <li key={pkg.name}>
-              <a className="uxh-card uxh-card--link" href={`https://www.npmjs.com/package/${pkg.name}`}>
+              <a className="uxh-card uxh-card--link" href={packageUrl(pkg)}>
                 <span className="uxh-card__icon"><Icon icon={icon} /></span>
                 <h3><code>{pkg.name}</code></h3>
                 <p>{what}</p>
@@ -399,28 +343,16 @@ export function GetStarted() {
       <div className="uxh-wrap uxh-col uxh-gap">
         <div className="uxh-head">
           <span className="uxh-eyebrow"><Icon icon={iconTerminal} />Get started</span>
-          <h2 id="start-h">Start with an idea, or with the app you have.</h2>
+          <h2 id="start-h">Put the app you have on your brand.</h2>
         </div>
-        <div className="uxh-paths2">
           <div className="uxh-col uxh-gap">
-            <h3>Design first</h3>
-            <ol className="uxh-steps">
-              <li><b>Make a design folder</b><Command text="npm create @ux-builder/app@latest my-idea" /></li>
-              <li><b>Install it</b><Command text="cd my-idea && npm install" /></li>
-              <li><b>In Claude Code, start the guide</b><Command code text="/ux-builder-design" /></li>
-            </ol>
-            <a className="uxh-btn uxh-btn--primary" href={href("start", "design")}>Design the UX with your agent<Icon name="arrow-right" /></a>
-          </div>
-          <div className="uxh-col uxh-gap">
-            <h3>An app you already have</h3>
             <ol className="uxh-steps">
               <li><b>Install</b><Command text="npm install @ux-builder/tokens @ux-builder/ui" /></li>
               <li><b>Load the theme</b><Command code text={'import "@ux-builder/tokens/themes/vk-databricks.css";\nimport "@ux-builder/ui/ui.css";'} /></li>
               <li><b>Wrap the app</b><Command code text={'<ThemeProvider theme="vk-databricks" appearance="system">\n  <App />\n</ThemeProvider>'} /></li>
             </ol>
-            <a className="uxh-btn" href={href("start", "existing-app")}>Add it to an existing app<Icon name="arrow-right" /></a>
+            <div className="uxh-row"><a className="uxh-btn uxh-btn--primary" href={href("start", "existing-app")}>Add it to an app<Icon name="arrow-right" /></a></div>
           </div>
-        </div>
       </div>
     </section>
   );
