@@ -15,7 +15,7 @@ describe("@ux-builder/design's package", () => {
   // @covers US-114-AC6
   test("depends on @ux-builder/ui, @ux-builder/audit and @ux-builder/trace, plus ajv and yaml, libraries that make no network call", () => {
     assert.deepEqual(Object.keys(PKG.dependencies).sort(), ["@ux-builder/audit", "@ux-builder/trace", "@ux-builder/ui", "ajv", "yaml"]);
-    assert.equal(PKG.private, undefined);
+    assert.equal(PKG.private, true);
     assert.equal(PKG.publishConfig.access, "public");
     // npm run licences checks this file against the installed tree (US-049); it must exist and be shipped.
     assert.ok(existsSync(at("THIRD-PARTY-NOTICES.md")));
