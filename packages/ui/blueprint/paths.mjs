@@ -80,3 +80,13 @@ export const alternativeFile = (layout, name) => (name && name !== "current" ? `
 
 /* A path relative to the app, with forward slashes. */
 export const rel = (app, p) => relative(app, resolve(app, p)).split(sep).join("/");
+
+/* Every app-relative path a design command may write, on either layout (the write fence). */
+export function writable(path) {
+  const p = String(path);
+  for (const l of [CURRENT, LEGACY]) {
+    if (l === CURRENT && (p === l.docs || p.startsWith(`${l.docs}/`))) return true;
+    if (l === LEGACY && [l.docs, l.prototypes, l.proposals, l.compare, l.runs].some((d) => p.startsWith(`${d}/`))) return true;
+  }
+  return /^app\.blueprint(\.[a-z0-9-]+)?\.json$/.test(p);
+}

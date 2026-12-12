@@ -31,8 +31,12 @@ ddx:
 > studies, reports, insights and experiments. Studio's App Expert now leads a
 > design in conversation, with a backlog, a product section, a PRD made from
 > the app, and releases a person approves; HELIX holds users and needs (PRD),
-> tasks (Task Model), studies (research plan), decisions (ADR *Validation*)
-> and experiments (`experiment` mode). What still holds is in code that stays
+> tasks (Task Model), studies (research plan, with a
+> [facilitator script](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-facilitator-script.md),
+> a [consent note](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-consent.md) and an
+> [observation sheet](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-observation-sheet.md)),
+> the [UX walkthrough](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/references/ux-walkthrough.md),
+> decisions (ADR *Validation*) and experiments (`experiment` mode). What still holds is in code that stays
 > until studio has its replacement: the blueprint's tasks, score, compare,
 > alternatives, simplify, complexity delta, architecture, frames and
 > exploratory prototypes (`ux-builder-blueprint`), the assessment's heuristic

@@ -6,7 +6,7 @@ To bring edits made in the workbook into the repo (needs Python with `openpyxl`)
 
 ```bash
 python guidelines/workbook/import_rules_to_repo.py .
-npm run catalogue && npm run plugin:build && npm run rules
+npm run catalogue && npm run rules
 ```
 
 The importer refuses, naming the rule, a row the rules check would fail. Imported unchanged, the workbook reproduces `rules.json` exactly.

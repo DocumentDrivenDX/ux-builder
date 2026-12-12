@@ -205,7 +205,9 @@ export function propose(bp, { blueprintFile = "app.blueprint.json" } = {}) {
   const docs = documents(flowRoot, root);
   const screens = screensOf(bp);
   const journeys = (Array.isArray(bp.journeys) ? bp.journeys : []).filter((j) => j && typeof j === "object" && typeof j.id === "string");
-  const result = { marker: posix(relative(process.cwd(), marker)) || ".helix.yml", flow: flow?.id ?? null, helix: refs ? posix(relative(root, refs)) : null, proposals: [], disagreements: [], current: [], problems: [] };
+  const result = { marker: posix(relative(process.cwd(), marker)) || ".helix.yml", flow: flow?.id ?? null, helix: refs ? posix(relative(root, refs)) : null, proposals: [], disagreements: [], current: [], problems: [],
+    // Always empty since HELIX v0.20.0 defines the UX types; kept for callers that read it.
+    drafts: [] };
   if (!refs) result.problems.push(`No installed HELIX templates (${INSTALLED.join(", ")}) under ${posix(relative(process.cwd(), root)) || "."}: new documents and sections are drafted without them.`);
 
   // Documents changed in memory, by path, so two sections of one document compose.

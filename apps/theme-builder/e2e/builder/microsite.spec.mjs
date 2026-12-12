@@ -45,6 +45,7 @@ test.describe("The public site", () => {
     for (const f of ["FEAT-013", "FEAT-014", "FEAT-015", "FEAT-017"]) await expect(page.locator('[data-roadmap="now"]')).toContainText(f);
     await page.goto(page_("start/ci"));
     await expect(page.locator("#audit ~ p").nth(1)).toContainText("fit of each modality");
+    for (const m of ["responsive-web", "chat", "hybrid-chat"]) await expect(page.locator("#audit ~ p").nth(1).getByText(m, { exact: true })).toBeVisible();
     await page.goto(page_("start/assess"));
     await expect(page.getByText("npx ux-builder-audit assess video --run <run> --pace slow")).toBeVisible();
     await page.goto(page_("concepts/tokens"));

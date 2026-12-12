@@ -194,7 +194,7 @@ export function AiSection() {
             <li><Icon icon={iconCheck} />AI Elements and assistant-ui, contrast-checked in every theme</li>
             <li><Icon icon={iconCheck} />{AI_CHECKS} audit checks for AI screens, and lint that flags hard-coded values</li>
           </ul>
-          <Command text="cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/" />
+          <Command text="mkdir -p .claude/skills && cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/" />
           <div className="uxh-row">
             <a className="uxh-btn" href={href("concepts", "ai-agent-experience")}>AI and agent experience<Icon icon={iconArrowRight} /></a>
             <a className="uxh-btn" href={href("start", "microsoft-agents")}>Cards from Microsoft agents</a>

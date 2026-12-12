@@ -469,7 +469,7 @@ proposes changes as patches. See
 - `node_modules/@ux-builder/ui/AGENTS.md`: the rules, set-up, and a
   reference of every component, prop, token, icon and theme.
 - The Claude Code skill `ux-builder-ui`. Install it with
-  `cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/`.
+  `mkdir -p .claude/skills && cp -R node_modules/@ux-builder/ui/skill/ux-builder-ui .claude/skills/`.
 - The skill `ux-builder-assess`, in `node_modules/@ux-builder/audit/skill/`,
   for the UX assessment.
 

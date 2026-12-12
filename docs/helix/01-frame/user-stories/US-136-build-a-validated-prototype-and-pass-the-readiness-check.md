@@ -18,7 +18,8 @@ ddx:
 
 > **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
 > describes, was removed. In studio the draft app is the prototype, and its
-> checks run before each release. This document is kept as a record; the last
+> checks run before each release. That no blueprint command writes screen
+> code is now US-135-AC7. This document is kept as a record; the last
 > source is at commit `d73ba8e`.
 
 **Feature**: FEAT-018 — Guided design loop
@@ -50,7 +51,7 @@ The validated prototype is ordinary app code that the agent builds from the SDK'
 - [ ] **US-136-AC2** — Given a validated prototype on which lint, `check:blueprint` or the audit reports an error, when the guide asks to show it to test users (`ux-builder-design ready --for testing`), then it refuses and names each failing check.
 - [ ] **US-136-AC3** — Given a design state listing faked data and error handling for the prototype, when `ux-builder-design ready` runs, then it lists each faked item and each acceptance criterion the prototype covers that no test cites with `@covers`, and exits 1 while any remain.
 - [ ] **US-136-AC4** — Given every covered criterion cited, the audit with no errors and nothing faked, when `ux-builder-design ready` runs, then it passes and asks checkpoint core-3; the answer is recorded with `state checkpoint core-3`.
-- [ ] **US-136-AC5** — Given the package's source, when it is searched, then no command in `@ux-builder/design` or `@ux-builder/ui` writes screen code into the app's `src/` (ADR-037).
+- *US-136-AC5, moved 2026-12-12: the part about `@ux-builder/ui` is US-135-AC7; `@ux-builder/design` was removed.* Given the package's source, when it is searched, then no command in `@ux-builder/design` or `@ux-builder/ui` writes screen code into the app's `src/` (ADR-037).
 
 ## Edge Cases
 

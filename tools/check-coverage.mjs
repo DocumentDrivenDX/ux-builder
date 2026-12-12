@@ -18,16 +18,21 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const STORIES = join(ROOT, "docs/helix/01-frame/user-stories");
 const SEARCH = ["tools", "packages", "apps"];
 const SKIP = new Set(["node_modules", "dist", "fixtures", "storybook-static", "test-results", "build"]);
 
-const retired = (text) => /^ {2}status: deprecated$/m.test(text.split(/^---$/m)[1] ?? "");
+/* Only the status in the frontmatter's `ddx` block retires a story: another
+   block's status, or a line of the body, says nothing about it. */
+export function retired(text) {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
+  return front ? parse(front[1])?.ddx?.status === "deprecated" : false;
+}
 
-export function criteria() {
-  const out = new Map();
+export function criteria(root = ROOT) {
+  const out = new Map(), STORIES = join(root, "docs/helix/01-frame/user-stories");
   for (const f of readdirSync(STORIES).filter((x) => x.endsWith(".md")).sort()) {
     const story = readFileSync(join(STORIES, f), "utf8");
     if (retired(story)) continue;
@@ -36,7 +41,7 @@ export function criteria() {
   return out;
 }
 
-export function citations() {
+export function citations(root = ROOT) {
   const out = new Map();
   const walk = (dir) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -48,17 +53,17 @@ export function citations() {
       // One criterion per tag, the pattern HELIX's align check reads.
       for (const [, id] of text.matchAll(/@covers\s+(US-\d+-AC\d+)/g)) {
         if (!out.has(id)) out.set(id, new Set());
-        out.get(id).add(relative(ROOT, p));
+        out.get(id).add(relative(root, p));
       }
     }
   };
-  for (const d of SEARCH) if (existsSync(join(ROOT, d))) walk(join(ROOT, d));
+  for (const d of SEARCH) if (existsSync(join(root, d))) walk(join(root, d));
   return out;
 }
 
-export function report() {
-  const acs = criteria(), cited = citations();
-  const exceptions = JSON.parse(readFileSync(join(ROOT, "tools/coverage-exceptions.json"), "utf8")).exceptions;
+export function report(root = ROOT) {
+  const acs = criteria(root), cited = citations(root);
+  const exceptions = JSON.parse(readFileSync(join(root, "tools/coverage-exceptions.json"), "utf8")).exceptions;
   const excepted = new Map(exceptions.map((e) => [e.id, e]));
   const problems = [];
   for (const [id, { story }] of acs) if (!cited.has(id) && !excepted.has(id)) problems.push(`UNCOVERED  ${id} (${story}): no test cites it`);

@@ -20,9 +20,11 @@ ddx:
 
 > **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
 > describes, was removed. HELIX's research plan asks for scenarios, criteria
-> and a screener, and is taking the facilitator script, consent note and
-> observation sheet as templates. This document is kept as a record; the last
-> source is at commit `d73ba8e`.
+> and a screener, and HELIX has the rest as templates: the
+> [facilitator script](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-facilitator-script.md),
+> the [consent note](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-consent.md) and the
+> [observation sheet](https://github.com/DocumentDrivenDX/helix/blob/main/workflows/templates/usability-observation-sheet.md).
+> This document is kept as a record; the last source is at commit `d73ba8e`.
 
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-54
