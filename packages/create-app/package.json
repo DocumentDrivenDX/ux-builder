@@ -1,5 +1,6 @@
 {
   "name": "@ux-builder/create-app",
+  "private": true,
   "version": "0.14.7",
   "license": "MIT OR Apache-2.0",
   "description": "Scaffold a React + Vite app that is on the AI-UI SDK from its first commit, as the empty shell for its modalities: npm create @ux-builder/app my-app -- --modality responsive-web --theme databricks (FEAT-004 SDK-08, SDK-09; FEAT-014).",
