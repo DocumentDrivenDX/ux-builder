@@ -63,10 +63,9 @@ describe("Reference: packages", () => {
     const keys = new Set();
     for (const p of d.packages) for (const e of p.exports) { keys.add(`${p.name} ${e.key}`); assert.ok(e.note, `${p.name} ${e.key} needs a note in microsite-data.mjs NOTES`); }
     for (const k of Object.keys(NOTES)) assert.ok(keys.has(k), `NOTES names ${k}, which no package exports`);
+    assert.deepEqual(d.packages.map((p) => p.name), ["@ux-builder/tokens", "@ux-builder/ui"], "the site lists only published packages");
     const ui = d.packages.find((p) => p.name === "@ux-builder/ui").exports.map((e) => e.import);
     for (const i of ["@ux-builder/ui/blueprint", "@ux-builder/ui/assistant", "@ux-builder/ui/assistant/ai-sdk", "@ux-builder/ui/assistant/assistant-ui", "@ux-builder/ui/adaptive-cards", "@ux-builder/ui/eslint", "@ux-builder/ui/stylelint", "@ux-builder/ui/patterns", "@ux-builder/ui/icons", "@ux-builder/ui/catalogue.json", "@ux-builder/ui/AGENTS.md"]) assert.ok(ui.includes(i), i);
-    const skill = d.packages.find((p) => p.name === "@ux-builder/audit").exports.find((e) => e.key === "./skill/*");
-    assert.deepEqual(skill.matches.examples, ["ux-builder-assess"]);
   });
 });
 

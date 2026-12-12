@@ -697,10 +697,15 @@ version on `main` that isn't on npm yet.
 
 It publishes with [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers)
 (OIDC), so no npm token is stored anywhere. That needs a one-time setting:
-each public package (`@ux-builder/tokens`, `ui`, `audit`, `create-app`, `mcp`, `trace`, `design`, `visuals`)
+each public package (`@ux-builder/tokens` and `@ux-builder/ui`)
 lists GitHub Actions, `DocumentDrivenDX/ux-builder`, workflow `release.yml` as
 a trusted publisher on npmjs.com. A brand-new package has to
 be published once by hand before a trusted publisher can be added to it.
+
+The owner has decided to move ux-builder off npm. `@ux-builder/visuals`,
+`@ux-builder/audit`, `@ux-builder/design`, `@ux-builder/create-app`,
+`@ux-builder/mcp` and `@ux-builder/trace` are no longer published. Tokens and
+UI remain published while known users move off npm.
 
 The workflow pushes the Version Packages commit with its own token, so GitHub
 starts no workflow for it; the release ran every gate on that commit already.
@@ -719,8 +724,9 @@ npx changeset publish      # publishes each public package whose version isn't o
 git push --follow-tags
 ```
 
-`changeset publish` skips the private packages (`engine`, `theme-builder`)
-and any version that is already on the registry, so it's safe to run again.
+`changeset publish` skips private packages (`engine`, `theme-builder`,
+`visuals`, `audit`, `design`, `create-app`, `mcp` and `trace`) and any version
+that is already on the registry, so it's safe to run again.
 
 ## Contributing
 

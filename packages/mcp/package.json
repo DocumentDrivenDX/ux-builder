@@ -1,5 +1,6 @@
 {
   "name": "@ux-builder/mcp",
+  "private": true,
   "version": "0.7.13",
   "license": "MIT OR Apache-2.0",
   "description": "An MCP server that gives AI agents the AI-UI SDK's catalogue: themes, brands, design systems, widgets with props, tokens with purposes, icons and guidance (FEAT-004 SDK-14).",

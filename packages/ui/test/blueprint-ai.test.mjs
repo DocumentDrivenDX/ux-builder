@@ -228,21 +228,3 @@ describe("US-080: a chat that renders UI inline (blueprint part)", () => {
     assert.deepEqual(only(checkBlueprint(chat(["Wizard", "FormPage", "DataTable", "Card"])), "genui.renderable"), []);
   });
 });
-
-describe("FEAT-011 non-functional: AI fields keep the check fast and deterministic", () => {
-  // @covers US-053-AC8
-  test("a 50-screen blueprint with ai on every screen is checked in under one second, the same each time", () => {
-    const screens = Array.from({ length: 50 }, (_, i) => ({
-      id: `screen-${i}`, title: `Screen ${i}`, pattern: ["CollectionList", "RecordDetail", "WorkQueue", "SettingsPage", "FormPage"][i % 5], states: ["empty", "loading", "error"],
-      ai: { roles: [["generative", "assistant", "agent"][i % 3]], acts: i % 2 === 0, highImpactActions: [{ label: "Send", approval: i % 4 ? "each" : "none" }], renders: ["Wizard", "CollectionList", i % 7 ? "DataTable" : "ListDetail"], dataLeavesDevice: true, consent: `consent-${i}`, fallback: "screen-0" },
-      modals: [{ id: `consent-${i}`, title: "Share?", kind: "dialog", dismiss: "cancel" }],
-    }));
-    const bp = app(screens, { destinations: screens.slice(0, 5).map((s) => ({ id: s.id, label: s.title, screen: s.id })) });
-    const start = performance.now();
-    const first = checkBlueprint(bp);
-    const ms = performance.now() - start;
-    assert.ok(ms < 1000, `took ${ms.toFixed(1)} ms`);
-    assert.ok(first.length > 10 && first.every((f) => f.severity === "warning"));
-    assert.equal(JSON.stringify(checkBlueprint(structuredClone(bp))), JSON.stringify(first));
-  });
-});

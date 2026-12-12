@@ -42,7 +42,7 @@ test.describe("The site's Reference and Proof pages", () => {
     await open(page, "reference/packages");
     const ui = Object.keys(JSON.parse(read("packages/ui/package.json")).exports);
     await expect(page.getByRole("table", { name: "@ux-builder/ui entry points" }).locator("tbody tr")).toHaveCount(ui.length);
-    for (const i of ["@ux-builder/ui/blueprint", "@ux-builder/ui/assistant/ai-sdk", "@ux-builder/ui/adaptive-cards", "@ux-builder/audit/skill/*"]) await expect(page.getByText(i, { exact: true }).first()).toBeVisible();
+    for (const i of ["@ux-builder/ui/blueprint", "@ux-builder/ui/assistant/ai-sdk", "@ux-builder/ui/adaptive-cards"]) await expect(page.getByText(i, { exact: true }).first()).toBeVisible();
   });
 
   test("Interaction rules: all of them, filtered by family, AI role and check", async ({ page }) => {
