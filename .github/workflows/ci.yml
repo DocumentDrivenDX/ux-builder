@@ -1,6 +1,6 @@
 name: ci
 
-# PR tier (`check`, one ubuntu runner, no browsers): plugin, schemas, lint, catalogue, rules,
+# PR tier (`check`, one ubuntu runner, no browsers): schemas, lint, catalogue, rules,
 # unit tests, build, packed-package and licence checks. Heavy tier (`full`): the complete
 # `npm run check` plus Chromium e2e, Storybook build and tests, and the Pages build. It runs on
 # workflow_dispatch, weekly, and on PRs labelled `ci:full`. Pushes to main are not re-checked
@@ -50,7 +50,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run plugin:check
       - run: npm run schemas
       - run: npm run lint
       - run: node tools/gen-catalogue.mjs --check
