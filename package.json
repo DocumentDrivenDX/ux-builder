@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace @ux-builder/tokens && npm run build --workspace @ux-builder/ui",
+    "build:theme-archives": "node tools/build-theme-archives.mjs",
     "schemas": "node tools/validate-schemas.mjs",
     "test": "node --test 'tools/__tests__/*.test.mjs' 'packages/engine/test/*.test.mjs' 'apps/theme-builder/test/*.test.mjs'",
     "verify": "node tools/verify-equivalence.mjs && node tools/diff-resolved.mjs tools/fixtures/resolved-0.3.0 packages/tokens/dist/resolved",
