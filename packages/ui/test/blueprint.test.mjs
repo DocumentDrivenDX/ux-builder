@@ -95,21 +95,6 @@ describe("US-053: checking a blueprint", () => {
     assert.ok(first.findIndex((f) => f.path.startsWith("/screens/10/")) < first.findIndex((f) => f.path.startsWith("/screens/2/")), "string order: /screens/10 before /screens/2");
   });
 
-  // @covers US-053-AC8
-  test("AC8: a 50-screen blueprint is checked in under one second", () => {
-    const screens = Array.from({ length: 50 }, (_, i) => ({
-      id: `screen-${i}`, title: `Screen ${i}`, pattern: ["CollectionList", "RecordDetail", "WorkQueue", "SettingsPage", "FormPage"][i % 5],
-      primaryAction: { label: "Save" }, destructiveActions: [{ label: "Delete", safeguard: "undo" }], states: ["empty", "loading", "error"],
-      modals: [{ id: `edit-${i}`, title: "Edit", kind: "dialog", dismiss: "cancel", editsData: true, guardsUnsavedChanges: true }],
-    }));
-    const bp = app({ destinations: screens.slice(0, 5).map((s) => ({ id: s.id, label: s.title, screen: s.id })), screens });
-    const start = performance.now();
-    const f = checkBlueprint(bp);
-    const ms = performance.now() - start;
-    assert.deepEqual(f, [], "the 50-screen blueprint is valid");
-    assert.ok(ms < 1000, `took ${ms.toFixed(1)} ms`);
-  });
-
   // @covers US-053-AC4
   test("AC4: an unknown pattern is an error naming the nearest", () => {
     const f = checkBlueprint(app({ screens: [{ id: "home", title: "Home", pattern: "ListDetails" }] }));

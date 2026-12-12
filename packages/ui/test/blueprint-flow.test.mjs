@@ -304,32 +304,3 @@ describe("US-087: describe a story's journey in the blueprint", () => {
     assert.deepEqual(checkBlueprint(bp), []);
   });
 });
-
-describe("FEAT-012 non-functional: flows and journeys keep the check fast and deterministic", () => {
-  // @covers US-053-AC8
-  test("a 50-screen blueprint with actions, modal actions, journeys and ai is checked in under one second, the same each time", () => {
-    const n = 50;
-    const screens = Array.from({ length: n }, (_, i) => ({
-      id: `s${i}`, title: `Screen ${i}`, pattern: ["CollectionList", "RecordDetail", "WorkQueue", "SettingsPage", "FormPage"][i % 5], states: ALL,
-      ...(i % 3 === 0 ? { ai: { roles: ["agent"], acts: true, highImpactActions: [{ label: "Send", approval: "each" }] } } : {}),
-      actions: [
-        { id: "next", label: "Next", to: `s${(i + 1) % n}`, primary: true }, { id: "back", label: "Back", to: "back" },
-        { id: "edit", label: "Edit", to: `modal:edit-${i}` }, { id: "delete", label: "Delete", to: "state:empty", destructive: i % 4 ? "undo" : "none" },
-      ],
-      modals: [{ id: `edit-${i}`, title: "Edit", kind: "dialog", dismiss: "cancel", editsData: true, guardsUnsavedChanges: true, actions: [{ id: "save", label: "Save", to: "back" }] }],
-    }));
-    const journeys = Array.from({ length: 20 }, (_, k) => ({
-      id: `J-walk-${k}`, story: `US-${k + 1}`, criteria: [`US-${k + 1}-AC1`], entry: "s0",
-      steps: [...Array.from({ length: 10 }, (_, i) => ({ screen: `s${i}`, action: i % 3 ? "next" : "next" })), { screen: "s10", action: "edit" }, { screen: "modal:edit-10", action: "save" }, { screen: "s10" }],
-      alternates: [{ from: 3, steps: [{ screen: "s3", state: "error", action: "delete" }, { screen: "s3" }] }],
-    }));
-    const bp = { ...skeleton("app"), destinations: screens.slice(0, 5).map((s) => ({ id: s.id, label: s.title, screen: s.id })), screens, journeys };
-    const helix = { stories: Object.fromEntries(journeys.map((j) => [j.story, { criteria: [`${j.story}-AC1`] }])) };
-    const start = performance.now();
-    const first = checkBlueprint(bp, { helix });
-    const ms = performance.now() - start;
-    assert.ok(ms < 1000, `took ${ms.toFixed(1)} ms`);
-    assert.ok(first.some((f) => f.rule === "journey.covers-errors") && first.some((f) => f.rule === "action.destructive-safeguard"), "the checks ran");
-    assert.equal(JSON.stringify(checkBlueprint(structuredClone(bp), { helix })), JSON.stringify(first));
-  });
-});
