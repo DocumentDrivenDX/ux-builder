@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-174-ask-what-others-see-walk-the-rows
 
+> **Changed 2026-12-12.** The tests of the criteria US-174 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-174-ask-what-others-see-walk-the-rows]]

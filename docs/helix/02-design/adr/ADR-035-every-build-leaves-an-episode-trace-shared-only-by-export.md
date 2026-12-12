@@ -2,7 +2,7 @@
 ddx:
   id: ADR-035
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-023
@@ -16,9 +16,14 @@ ddx:
 
 # ADR-035: Every build leaves an episode trace in the app, shared back only by export
 
+> **Retired 2026-12-12.** The episode trace was removed. Studio keeps the
+> conversations an app was made in, and HELIX's ADRs record a decision and its
+> reason. Nothing replaces patterns found across many builds. This document is
+> kept as a record; the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-22 | **Accepted** 2026-10-22 (operator: "having the full train of thought from the app back to the ux-builder when a new app is created or the ui/ux of an existing app is updating, we can learn from it and optimize"; the trace is committed with the app; full transcripts; every app, clients' included) | Operator | ADR-023, ADR-026, FEAT-016, CONTRACT-007 | Medium |
+| 2026-10-22 | **Retired** 2026-12-12; **Accepted** 2026-10-22 (operator: "having the full train of thought from the app back to the ux-builder when a new app is created or the ui/ux of an existing app is updating, we can learn from it and optimize"; the trace is committed with the app; full transcripts; every app, clients' included) | Operator | ADR-023, ADR-026, FEAT-016, CONTRACT-007 | Medium |
 
 ## Context
 

@@ -24,6 +24,9 @@ ddx:
 
 # Feature Specification: FEAT-007 — Generative UI: bridges, assistant patterns and the licence check
 
+> **Changed 2026-12-12.** The starter and the MCP server were removed. The
+> renderable list is in `catalogue.json` (`propsSchema`).
+
 **Feature ID**: FEAT-007
 **Status**: Specified (ADR-023 accepted 2026-10-19; CopilotKit excluded the same day)
 **Priority**: P1 (bridges, licence check, conversation) / P2 (generative UI, artifacts)

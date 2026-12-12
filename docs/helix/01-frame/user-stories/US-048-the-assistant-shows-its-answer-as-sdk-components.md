@@ -46,7 +46,7 @@ a schema generated from the catalogue. Anything else is a plain fallback.
 
 ## Acceptance Criteria
 
-- [ ] **US-048-AC1** — Given `catalogue.json`, when it is generated, then each component an agent may render is marked `renderable` with a props schema, and `@ux-builder/mcp` serves the list with the schemas.
+- [ ] **US-048-AC1** — Given `catalogue.json`, when it is generated, then each component an agent may render is marked `renderable` with a props schema.
 - [ ] **US-048-AC2** — Given a tool result naming a renderable component with valid props, when it renders, then that SDK component appears in the conversation in the app's theme and works as it does elsewhere.
 - [ ] **US-048-AC3** — Given a tool result naming a component that is not renderable, or with props that fail the schema, when it renders, then a plain fallback says the content could not be shown, and nothing from the result is inserted as HTML or script.
 

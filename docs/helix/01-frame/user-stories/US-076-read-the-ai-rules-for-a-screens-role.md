@@ -43,7 +43,7 @@ Exact rule IDs, fields, markers and check names are proposals in SD-005 and
 CONTRACT-005 *[Amendment 2026-10-21]*; the criteria name them so tests can
 cite them.
 
-- [ ] **US-076-AC1** — Given the installed catalogue, when `rulesFor` (or `get_rules`) is asked for role `agent`, then every rule whose `when.aiRole` includes `agent`, and every rule with no AI condition that matches the other axes, is returned, and no rule for another role only.
+- [ ] **US-076-AC1** — Given the installed catalogue, when `rulesFor` is asked for role `agent`, then every rule whose `when.aiRole` includes `agent`, and every rule with no AI condition that matches the other axes, is returned, and no rule for another role only.
 - [ ] **US-076-AC2** — Given a target with no AI role, when the rules are read, then no rule with a `when.aiRole` condition is returned.
 - [ ] **US-076-AC3** — Given a target of context `view` and role `agent`, when the rules are read, then both the view rules and the agent rules are returned.
 - [ ] **US-076-AC4** — Given any AI rule in the catalogue, when it is read, then it has a statement, rationale, check kind and at least one source with licence and `wording: paraphrased`.

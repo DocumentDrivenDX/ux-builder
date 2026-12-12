@@ -39,6 +39,17 @@ kind: product
 
 # Product Requirements Document — AI-UI SDK
 
+> **Changed 2026-12-12.** These are now false and wait for the rewrite of this
+> document: the app starter, the MCP server, the episode trace and the guided
+> design package were removed. Studio is the way to start an app. **No longer
+> met:** FR-19, FR-43 to FR-45, FR-67 to FR-72, FR-75 to FR-81, FR-87 and
+> FR-89, with checks P1-8 and P1-13 and the first metric below. **Partly
+> met:** FR-33 (no starter), FR-34 (no MCP), FR-60 (no starter; an app
+> declares its modalities in its blueprint), FR-82 to FR-85 (what
+> `ux-builder-blueprint` does) and FR-88 (journey events only). Only tokens
+> and UI are published to npm. FEAT-018 and the retired stories say what does
+> each job now.
+
 > Framed 2026-10-05 from a design conversation with the operator; evolved
 > 2026-10-06 to the decisions recorded in ADR-018 and ADR-019 and the approved
 > builder prototype (AR-2026-10-06-repo). Evidence for the current state:

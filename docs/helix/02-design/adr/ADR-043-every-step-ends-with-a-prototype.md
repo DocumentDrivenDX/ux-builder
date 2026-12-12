@@ -2,7 +2,7 @@
 ddx:
   id: ADR-043
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -18,9 +18,13 @@ ddx:
 
 # ADR-043: Every step ends with a prototype; the person continues, revises or has the agent finish
 
+> **Retired 2026-12-12.** The guided design's step prototypes were removed. In
+> studio the draft app is the prototype. This document is kept as a record;
+> the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-31 | **Accepted** 2026-10-31 (operator: generate a prototype at the end of each step, run an audit and usability round on it before showing it, assume a default theme, and let the person stop and have the rest generated) | Operator | FEAT-018 GDL-84, GDL-85, US-170, US-171, CONTRACT-008 | High |
+| 2026-10-31 | **Retired** 2026-12-12; **Accepted** 2026-10-31 (operator: generate a prototype at the end of each step, run an audit and usability round on it before showing it, assume a default theme, and let the person stop and have the rest generated) | Operator | FEAT-018 GDL-84, GDL-85, US-170, US-171, CONTRACT-008 | High |
 
 ## Context
 

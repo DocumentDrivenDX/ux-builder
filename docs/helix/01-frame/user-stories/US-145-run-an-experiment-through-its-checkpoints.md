@@ -2,7 +2,7 @@
 ddx:
   id: US-145
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -18,11 +18,16 @@ ddx:
 
 # US-145: Run an experiment through its checkpoints
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's `experiment` mode runs a measured
+> comparison. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-64 to GDL-68
 **PRD Requirements**: FR-88
 **Priority**: P2
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

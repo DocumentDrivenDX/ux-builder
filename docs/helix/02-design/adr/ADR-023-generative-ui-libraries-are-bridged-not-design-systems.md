@@ -24,6 +24,9 @@ ddx:
 
 # ADR-023: Generative UI libraries are bridged, not design systems; third-party licences are checked before release
 
+> **Changed 2026-12-12.** The starter and the MCP server were removed; the
+> bridges, the assistant and the licence rules are unchanged.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-19 | **Accepted** 2026-10-19; amended 2026-10-19 (CopilotKit excluded, no telemetry) | Operator; harness team as owner; legal counsel for the licence rules | ADR-011, ADR-013, ADR-016, ADR-017, ADR-020, ADR-021, CONTRACT-003, FEAT-007 | Medium |

@@ -47,7 +47,7 @@ ADR-037 allows generated exploratory prototypes outside the app's source; ADR-02
 - [ ] **US-135-AC2** — Given a generated prototype page, when it is read, then it shows a switcher for each declared state and supported size class, a prototype banner, and the design question the alternative answers.
 - [ ] **US-135-AC3** — Given `--design-system` given twice for the same alternative, when `prototype --explore` runs, then it writes one prototype per design system for the same flow, each named by its design system.
 - [ ] **US-135-AC4** — Given an app source file that imports from `docs/ux-builder/prototypes/`, when lint runs with `ux-builder/no-prototype-import`, then it reports an error naming the import.
-- [ ] **US-135-AC5** — Given notes the person gives after trying a prototype, when the guide records them with `ux-builder-design state set`, then the design state stores them as observations with `source: design-team`, never as user evidence.
+- *US-135-AC5, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given notes the person gives after trying a prototype, when the guide records them with `ux-builder-design state set`, then the design state stores them as observations with `source: design-team`, never as user evidence.
 - [ ] **US-135-AC6** — Given an alternative whose blueprint has a check error, when `prototype --explore` runs, then it exits 1 naming the findings and writes nothing.
 
 ## Edge Cases

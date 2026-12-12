@@ -2,7 +2,7 @@
 ddx:
   id: ADR-039
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -18,9 +18,14 @@ ddx:
 
 # ADR-039: Research evidence and test sessions are kept as masked, consented excerpts; recordings stay with the owner
 
+> **Retired 2026-12-12.** The commands that stored research evidence were
+> removed. HELIX's research plan holds sources, claims and findings, and keeps
+> raw transcripts out of the repository. This document is kept as a record;
+> the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-23 | **Accepted** 2026-10-23 (operator: accepted FEAT-018's proposed decisions D-4 and D-5) | Operator | FEAT-018, ADR-035, ADR-036, CONTRACT-008 | Medium |
+| 2026-10-23 | **Retired** 2026-12-12; **Accepted** 2026-10-23 (operator: accepted FEAT-018's proposed decisions D-4 and D-5) | Operator | FEAT-018, ADR-035, ADR-036, CONTRACT-008 | Medium |
 
 ## Context
 

@@ -42,7 +42,7 @@ The blueprint already covers navigation, patterns, states, size classes and acce
 - [ ] **US-132-AC2** — Given a screen with no `purpose`, when `check` runs, then it reports a warning naming the screen.
 - [ ] **US-132-AC3** — Given a screen with three content items, when `ux-builder-blueprint wireframes` runs, then each wireframe page shows the items labelled in that order, before any placeholder content.
 - [ ] **US-132-AC4** — Given a blueprint with purposes and content, when `ux-builder-blueprint propose` runs, then the wireframe patches list each screen's purpose and content order.
-- [ ] **US-132-AC5** — Given a created app, when the skill's UX design section is read, then it tells the agent to generate information architecture, interaction design and interface design together from the chosen flow, and to fill every screen's purpose and content.
+- *US-132-AC5, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given a created app, when the skill's UX design section is read, then it tells the agent to generate information architecture, interaction design and interface design together from the chosen flow, and to fill every screen's purpose and content.
 
 ## Edge Cases
 

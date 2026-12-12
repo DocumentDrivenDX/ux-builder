@@ -43,7 +43,7 @@ ddx:
 
 - [ ] **US-130-AC1** — Given a fixture blueprint with known counts, when `ux-builder-blueprint score --json` runs, then it returns per journey the steps, screens, modals, required inputs, decisions, navigation hops, check findings and patterns reused versus introduced, each matching the fixture and labelled `predicted`.
 - [ ] **US-130-AC2** — Given three seeded alternatives, when `compare` runs, then the page marks, per journey and dimension, the alternative with the best value.
-- [ ] **US-130-AC3** — Given judgments recorded for each alternative in the design state, when `compare` runs, then the page shows each judgment with its reasoning, labelled a preliminary judgment, not a measured result.
+- [ ] **US-130-AC3** — Given judgments passed for each alternative, when `compareAlternatives` runs, then the page shows each judgment with its reasoning, labelled a preliminary judgment, not a measured result.
 - [ ] **US-130-AC4** — Given the same inputs twice, when `compare` runs both times, then the HTML files are byte-identical.
 - [ ] **US-130-AC5** — Given two alternatives whose `tasks` differ, when `compare` runs, then it exits 1 and names the tasks that differ.
 

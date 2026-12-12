@@ -18,6 +18,9 @@ ddx:
 
 # ADR-026: The UX assessment binds HELIX for intent, inspects the agent's own browser, and only proposes
 
+> **Changed 2026-12-12.** The MCP server's assessment tools were removed;
+> `ux-builder-audit assess` and its skill are unchanged.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-20 | **Accepted** 2026-10-20 (operator: pilot on the theme builder; a shared browser over CDP; build increment 1 and the state proof first; manifest `ux-assessment.yml`; "make sure the manifest aligns with HELIX so it knows where to find HELIX documents") | Operator | FEAT-004, FEAT-008, ADR-025, CONTRACT-004, CONTRACT-006 | Medium |

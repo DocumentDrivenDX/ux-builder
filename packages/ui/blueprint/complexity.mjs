@@ -69,7 +69,7 @@ export function deltaFindings(delta, decisions = []) {
       severity: "warning",
       path: `/journeys/${j.journey}`,
       message: `Journey ${j.journey} grows with no recorded decision naming ${unnamed.map((u) => `${u.kind.replace(/s$/, "")} "${u.item}"`).join(", ")}.`,
-      fix: "Challenge the addition first; if it stays, record why with its five answers: npx ux-builder-trace decide --kind addition --screen <id> --chose <what> --why <why> --goal … --without … --simplest … --assumptions … --validation …",
+      fix: "Challenge the addition first; if it stays, write down why: the goal it serves, what happens without it, the simplest version, what it assumes and how it will be tested.",
     });
   });
   return findings;

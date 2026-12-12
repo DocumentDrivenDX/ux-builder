@@ -2,7 +2,7 @@
 ddx:
   id: ADR-036
   type: adr
-  status: accepted
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -20,9 +20,13 @@ ddx:
 
 # ADR-036: Guided design ships as a local, CLI-first package, with its new artifacts in ux-builder for now
 
+> **Retired 2026-12-12.** `@ux-builder/design` was removed. Studio's App
+> Expert leads the design in conversation, and HELIX holds its documents. This
+> document is kept as a record; the last source is at commit `d73ba8e`.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-23 | **Accepted** 2026-10-23 (operator: accepted FEAT-018's proposed decisions D-3, D-4, D-8 and D-9; "MCP should be optional for this new 'design' package"; "implement this in two stages", new artifact templates and prompts in ux-builder first, HELIX after the concept is tested) | Operator | FEAT-018, ADR-030, ADR-035, CONTRACT-008, SD-006 | Medium |
+| 2026-10-23 | **Retired** 2026-12-12; **Accepted** 2026-10-23 (operator: accepted FEAT-018's proposed decisions D-3, D-4, D-8 and D-9; "MCP should be optional for this new 'design' package"; "implement this in two stages", new artifact templates and prompts in ux-builder first, HELIX after the concept is tested) | Operator | FEAT-018, ADR-030, ADR-035, CONTRACT-008, SD-006 | Medium |
 
 ## Context
 

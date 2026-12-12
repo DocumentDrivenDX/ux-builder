@@ -45,9 +45,9 @@ Alternatives are separate files, `app.blueprint.<name>.json` (ADR-036). `ux-buil
 
 - [ ] **US-129-AC1** — Given an app with `app.blueprint.json`, when `ux-builder-blueprint alternative new map-first` runs, then it writes `app.blueprint.map-first.json` as a copy and refuses (exit 1) if that file exists.
 - [ ] **US-129-AC2** — Given an alternative file with an error, when `ux-builder-blueprint check app.blueprint.map-first.json` runs, then it reports the error exactly as it would for the main blueprint.
-- [ ] **US-129-AC3** — Given three alternatives, when `alternative choose map-first --reason "fewest steps"` runs, then `app.blueprint.json` becomes the map-first content, and the design state lists map-first as `chosen` and the others as `rejected`, each with the reason and date.
+- [ ] **US-129-AC3** — Given three alternatives, when `alternative choose map-first --reason "fewest steps"` runs, then `app.blueprint.json` becomes the map-first content, and every alternative's own file stays as it was.
 - [ ] **US-129-AC4** — Given `alternative choose` without `--reason`, when it runs, then it exits 1 naming the missing reason and changes nothing.
-- [ ] **US-129-AC5** — Given a created app, when the skill's interaction-optimization section is read, then it tells the agent to draft at least two alternatives for every open question about the interaction model and to recommend one.
+- *US-129-AC5, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given a created app, when the skill's interaction-optimization section is read, then it tells the agent to draft at least two alternatives for every open question about the interaction model and to recommend one.
 
 ## Edge Cases
 

@@ -122,7 +122,7 @@ describe("US-048 generated UI is limited to the catalogue's renderable component
     for (const n of ["DataTable", "Card", "Notice", "DescriptionList", "InlineForm"]) assert.ok(RENDERABLE[n], n);
     assert.ok(!marked.some((e) => ["Conversation", "Dialog", "AppShell"].includes(e.name)));
     assert.throws(() => markRenderable([[{ name: "Card", type: "component" }]], { Card: { type: "object" }, Iframe: { type: "object" } }), /renderable\.json names components the catalogue lacks: Iframe/);
-    assert.match(read("AGENTS.md"), /### Assistant[\s\S]*list_renderable/);
+    assert.match(read("AGENTS.md"), /### Assistant[\s\S]*`propsSchema` in `catalogue\.json`/);
   });
 
   // @covers US-048-AC3

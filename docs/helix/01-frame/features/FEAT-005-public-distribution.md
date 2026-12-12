@@ -14,6 +14,10 @@ ddx:
 
 # Feature Specification: FEAT-005 — Public distribution
 
+> **Changed 2026-12-12.** Only `@ux-builder/tokens` and `@ux-builder/ui` are
+> published to npm. `@ux-builder/audit` and `@ux-builder/visuals` are private,
+> and `create-app`, `mcp`, `design` and `trace` were removed.
+
 **Feature ID**: FEAT-005
 **Status**: Specified
 **Priority**: P2

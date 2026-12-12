@@ -2,7 +2,7 @@
 ddx:
   id: US-119
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -18,11 +18,16 @@ ddx:
 
 # US-119: The agent challenges a request and records the five answers
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio's App Expert puts requests in the backlog as
+> now, next or later. Nothing replaces the five recorded answers. This
+> document is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-09, GDL-10, GDL-11
 **PRD Requirements**: FR-78
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -20,6 +20,11 @@ ddx:
 
 # Feature Specification: FEAT-014 — App modalities
 
+> **Changed 2026-12-12.** The starter was removed, so what it asks, builds and
+> drafts (MOD-01, MOD-04, MOD-05) no longer applies: an app declares its
+> modalities in its blueprint, or the audit's `--modality`. The rules, the
+> components and the audit's verdicts are unchanged.
+
 **Feature ID**: FEAT-014
 **Status**: Draft (2026-10-21, with ADR-032)
 **Priority**: P1

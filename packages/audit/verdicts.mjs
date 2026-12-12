@@ -162,7 +162,7 @@ export function modalityVerdicts({ modalities = null, pages = [], rules = {}, fi
       const built = [...new Set(pages.flatMap((p) => p.widths.filter((w) => w.appShell).map((w) => w.appShell.frame ?? "side-nav")))];
       if (chosen && built.length) {
         const other = built.filter((f) => f !== chosen);
-        if (other.length) fixes.push(`The blueprint chose the ${chosen} frame, but AppShell is drawn in the ${other.join(" and ")} frame: pass frame="${chosen}" to AppShell, or record the person's new choice (ux-builder-design modality --frame).`);
+        if (other.length) fixes.push(`The blueprint chose the ${chosen} frame, but AppShell is drawn in the ${other.join(" and ")} frame: pass frame="${chosen}" to AppShell, or record the person's new choice in the blueprint's supports.frame.`);
         else evidence.push(`AppShell in the ${chosen} frame the blueprint chose`);
       }
       return c;

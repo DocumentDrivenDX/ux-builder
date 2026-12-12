@@ -74,7 +74,7 @@ function headings(lines) {
   return out;
 }
 
-/* The heading match: case, punctuation and [placeholders] ignored (as the starter's heading merge). */
+/* The heading match: case, punctuation and [placeholders] ignored (as a heading merge needs). */
 export const key = (s) => s.toLowerCase().replace(/\[[^\]]*\]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 /* A section's own lines: from its heading to the next heading at its level or above. */
@@ -106,11 +106,9 @@ export function unwritten(text, templateText) {
   return ls.every((l, i) => /\[(?!\*\])[^\]]+\]/.test(l) || /^(```|~~~)/.test(l) || /^%%/.test(l) || /^(sequenceDiagram|graph|flowchart|erDiagram|stateDiagram-v2)\b/.test(l) || /^\|[\s:|-]+\|$/.test(l) || (/^\|.*\|$/.test(l) && /^\|[\s:|-]+\|$/.test(ls[i + 1] ?? "")));
 }
 
-/* ------------------------------------------------- the starter's draft */
-/* Ported from @ux-builder/create-app's helix-docs.mjs (FEAT-010 HLA-03,
-   ADR-027): a type's template with ddx: id, type, status and links set, its
-   title replaced and named lines filled. Copied, not imported, so
-   @ux-builder/ui does not depend on the starter. */
+/* ------------------------------------------------- a new document's draft */
+/* A type's template with ddx: id, type, status and links set, its
+   title replaced and named lines filled. */
 function parse(text) {
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
   const rest = fm ? text.slice(fm[0].length) : text;
@@ -207,9 +205,7 @@ export function propose(bp, { blueprintFile = "app.blueprint.json" } = {}) {
   const docs = documents(flowRoot, root);
   const screens = screensOf(bp);
   const journeys = (Array.isArray(bp.journeys) ? bp.journeys : []).filter((j) => j && typeof j === "object" && typeof j.id === "string");
-  const result = { marker: posix(relative(process.cwd(), marker)) || ".helix.yml", flow: flow?.id ?? null, helix: refs ? posix(relative(root, refs)) : null, proposals: [], disagreements: [], current: [], problems: [],
-    // Always empty since HELIX v0.20.0 defines the UX types; kept until packages/design/graph.mjs stops reading it.
-    drafts: [] };
+  const result = { marker: posix(relative(process.cwd(), marker)) || ".helix.yml", flow: flow?.id ?? null, helix: refs ? posix(relative(root, refs)) : null, proposals: [], disagreements: [], current: [], problems: [] };
   if (!refs) result.problems.push(`No installed HELIX templates (${INSTALLED.join(", ")}) under ${posix(relative(process.cwd(), root)) || "."}: new documents and sections are drafted without them.`);
 
   // Documents changed in memory, by path, so two sections of one document compose.

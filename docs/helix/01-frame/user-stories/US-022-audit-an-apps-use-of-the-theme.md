@@ -62,7 +62,7 @@ judgment is wanted.
 - [ ] **US-022-AC7** — Given the `ux-builder-audit` command, when it runs, then it exits 1 on errors (or warnings with `--fail-on warning`, never with `--fail-on never`), 2 on a usage error, and can start the app itself (`--serve`).
 - [ ] **US-022-AC8** — Given app source, when lint runs, then imports of another UI kit, icon set or loader library (`ux-builder/no-foreign-ui`) and a hand-drawn `<svg>` in JSX (`ux-builder/no-inline-svg`) are reported with the SDK's counterpart; a reviewed package or an allowed chart is not.
 - [ ] **US-022-AC9** — Given a theme set inside another (`<html data-theme>` and a provider below it), when it renders, then it shows none of the outer theme's tokens: each theme sets or resets every token (CONTRACT-003).
-- [ ] **US-022-AC10** — Given a fresh starter app, when it is linted and audited as its CI does, then both pass with no errors.
+- *US-022-AC10, retired 2026-12-12: the starter was removed.* Given a fresh starter app, when it is linted and audited as its CI does, then both pass with no errors.
 
 ## Edge Cases
 

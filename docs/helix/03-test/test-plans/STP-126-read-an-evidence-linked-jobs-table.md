@@ -2,7 +2,7 @@
 ddx:
   id: STP-126
   type: story-test-plan
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: US-126
@@ -13,6 +13,11 @@ ddx:
 ---
 
 # Story Test Plan: STP-126-read-an-evidence-linked-jobs-table
+
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this plan
+> tests, was removed, with the tests named here. US-126 says what does its job
+> now. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
 
 ## Story Reference
 

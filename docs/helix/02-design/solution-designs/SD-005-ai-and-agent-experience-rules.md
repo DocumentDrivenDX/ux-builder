@@ -18,6 +18,9 @@ ddx:
 
 # SD-005: AI and agent experience rules
 
+> **Changed 2026-12-12.** The MCP tools (`get_rules`, `check_card`) were
+> removed; `rulesFor` and `checkCard` are unchanged.
+
 ## Scope
 
 FEAT-011, as a draft for the operator's review before any build:

@@ -2,7 +2,7 @@
 ddx:
   id: US-121
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,16 @@ ddx:
 
 # US-121: Make an everyday change in change mode
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's `evolve` mode carries a change through the
+> documents; in studio, validation shows what a change breaks. This document
+> is kept as a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-75
 **PRD Requirements**: FR-76
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

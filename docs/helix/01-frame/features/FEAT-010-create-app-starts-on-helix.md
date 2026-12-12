@@ -2,7 +2,7 @@
 ddx:
   id: FEAT-010
   type: feature-specification
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: prd
@@ -18,8 +18,14 @@ ddx:
 
 # Feature Specification: FEAT-010 — A new app starts on HELIX
 
+> **Retired 2026-12-12.** The starter was removed. Studio is now the way to
+> start an app: a person describes it in a conversation and gets a draft app.
+> HELIX's own install and its `frame` mode set up a repository's documents.
+> Nothing replaces a starter for a React app in code. This document is kept as
+> a record; the last source is at commit `d73ba8e`.
+
 **Feature ID**: FEAT-010
-**Status**: Draft (the document awaits review); specified with ADR-027 and built 2026-10-21 (B-013 to B-016)
+**Status**: Retired 2026-12-12 (was: draft (the document awaits review); specified with ADR-027 and built 2026-10-21 (B-013 to B-016))
 **Priority**: P1
 **Owner**: Operator
 **Covered PRD Subsystem(s)**: App SDK (the starter)

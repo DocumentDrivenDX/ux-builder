@@ -18,6 +18,9 @@ ddx:
 
 # Feature Specification: FEAT-009 — HELIX-aware UX assessment
 
+> **Changed 2026-12-12.** The MCP server was removed, with its optional
+> assessment tools. The skill and `ux-builder-audit assess` are unchanged.
+
 **Feature ID**: FEAT-009
 **Status**: Specified (ADR-026, 2026-10-20); increment 1 built 2026-10-20 (B-001 to B-006); increments 2 and 3 built 2026-10-21 (B-007 to B-012)
 **Priority**: P1 (increment 1: context, traceability, baseline, the agent workflow for those stages, and same-state inspection) / P2 (increment 2: walkthroughs, coverage, findings, document proposals) / P3 (increment 3: run comparison at scale, CI, MCP wrappers)

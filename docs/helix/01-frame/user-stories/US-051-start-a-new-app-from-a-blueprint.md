@@ -2,7 +2,7 @@
 ddx:
   id: US-051
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-008
@@ -12,11 +12,18 @@ ddx:
 
 # US-051: Start a new app from a checked blueprint
 
+> **Retired 2026-12-12.** `@ux-builder/create-app`, the starter this story
+> describes, was removed. Studio is now the way to start an app: a person
+> describes it in a conversation and gets a draft app. HELIX's own install and
+> its `frame` mode set up a repository's documents. Nothing replaces a starter
+> for a React app in code. This document is kept as a record; the last source
+> is at commit `d73ba8e`.
+
 **Feature**: FEAT-008 — Interaction and information architecture: rules, blueprint and audit
 **Feature Requirements**: ADP-01, ADP-03, BLU-03
 **PRD Requirements**: FR-33
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

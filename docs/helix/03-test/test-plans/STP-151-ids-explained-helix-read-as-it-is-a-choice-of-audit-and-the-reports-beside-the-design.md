@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-151-ids-explained-helix-read-as-it-is-a-choice-of-audit-and-the-reports-beside-the-design
 
+> **Changed 2026-12-12.** The tests of the criteria US-151 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-151-ids-explained-helix-read-as-it-is-a-choice-of-audit-and-the-reports-beside-the-design]]

@@ -1,15 +1,15 @@
 /* Where an app's design work lives (FEAT-018 GDL-80, CONTRACT-008 Layout):
-   everything the guided design writes that is not HELIX's, under
-   docs/ux-builder/. The design documents at its top, the blueprint and its
+   everything the blueprint and the audit write that is not HELIX's, under
+   docs/ux-builder/. Design documents at its top, the blueprint and its
    alternatives in blueprint/, exploratory prototypes in prototypes/, HELIX
    proposals in helix-proposals/, comparisons, drawings and wireframes in
-   their own folders. Tool data (the design state, the trace) stays in
-   .ux-builder/.
+   their own folders. The app's principles stay in
+   .ux-builder/principles.json.
 
    An app made before this layout keeps its files where they were
    (app.blueprint.json, docs/ux/, prototype/, helix-proposals/ at the top)
-   until `ux-builder-design migrate` moves them; until then every tool reads
-   them there, and says how to move. */
+   until someone moves them; until then every tool reads them there, and says
+   where they go. */
 
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -45,7 +45,7 @@ export const LEGACY = {
   auditReport: "audit-report",
   runs: "ux-builder-runs",
 };
-export const MIGRATE_HINT = "this app is on the old layout (app.blueprint.json, docs/ux/ at the top); `npx ux-builder-design migrate` moves it under docs/ux-builder/";
+export const MIGRATE_HINT = "this app is on the old layout (app.blueprint.json, docs/ux/ at the top); move it under docs/ux-builder/, with the blueprint at docs/ux-builder/blueprint/app.blueprint.json";
 
 /* The layout an app is on: the old one only when it has old files (docs/ux/,
    app.blueprint*.json at its top) and none of the new. */
@@ -59,8 +59,7 @@ export function layoutOf(app = process.cwd()) {
 
 /* Where the UX assessment's manifest and runs and the UI audit's report go
    (FEAT-018 GDL-82): under docs/ux-builder/ in an app that has it, unless the
-   app still keeps its manifest at its top (an app made before, until
-   `ux-builder-design migrate` moves it); elsewhere at the app's top, as
+   app still keeps its manifest at its top (an app made before); elsewhere at the app's top, as
    before. { manifest, assessments, auditReport, layout }, app-relative. */
 export function reportsOf(app = process.cwd()) {
   const has = (p) => existsSync(join(app, p));
@@ -81,13 +80,3 @@ export const alternativeFile = (layout, name) => (name && name !== "current" ? `
 
 /* A path relative to the app, with forward slashes. */
 export const rel = (app, p) => relative(app, resolve(app, p)).split(sep).join("/");
-
-/* Every app-relative path the guided design may write, on either layout (the write fence). */
-export function writable(path) {
-  const p = String(path);
-  for (const l of [CURRENT, LEGACY]) {
-    if (l === CURRENT && (p === l.docs || p.startsWith(`${l.docs}/`))) return true;
-    if (l === LEGACY && [l.docs, l.prototypes, l.proposals, l.compare, l.runs].some((d) => p.startsWith(`${d}/`))) return true;
-  }
-  return /^app\.blueprint(\.[a-z0-9-]+)?\.json$/.test(p);
-}

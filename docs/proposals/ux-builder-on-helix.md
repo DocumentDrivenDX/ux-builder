@@ -1,5 +1,9 @@
 # **UX Builder on HELIX**
 
+> **Retired 2026-12-12.** HELIX took the document types this proposes
+> (ADR-042), and `@ux-builder/design`, which wrote into them, was removed.
+> This document is kept as a record; the last source is at commit `d73ba8e`.
+
 Oct 27, 2026 · @Stephen Sklarew
 
 ## **The proposal**

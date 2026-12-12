@@ -257,9 +257,9 @@ Within a band: journey importance and breadth, then effort and dependencies.
 A low-confidence P0 or P1 concern is validation work: neither downgrade it
 nor state it as proven harm. Unknown usage stays `unknown`.
 
-## Without the MCP server
+## The SDK's guidance
 
-Everything above works without `@ux-builder/mcp`. The SDK guidance is
+Everything above runs from the commands. The SDK guidance is
 `node_modules/@ux-builder/ui/AGENTS.md` and the catalogue
 `node_modules/@ux-builder/ui/catalogue.json` in the app; quote the version
 `run.json` records (`versions.ui`), which is the app's installed one.

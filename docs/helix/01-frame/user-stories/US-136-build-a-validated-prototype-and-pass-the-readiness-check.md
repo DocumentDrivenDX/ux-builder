@@ -2,7 +2,7 @@
 ddx:
   id: US-136
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -16,11 +16,16 @@ ddx:
 
 # US-136: Build a validated prototype and pass the readiness check
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. In studio the draft app is the prototype, and its
+> checks run before each release. This document is kept as a record; the last
+> source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-44 to GDL-46
 **PRD Requirements**: FR-85
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

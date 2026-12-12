@@ -45,11 +45,11 @@ Observations become findings with `source: human` and the assessment's `F-` IDs 
 
 ## Acceptance Criteria
 
-- [ ] **US-141-AC1** — Given a filled observation sheet, when `observe import <file> --study <study>` runs, then each row becomes a finding with `source: human`, a pseudonym, the task, completed, time, errors, assists and a paraphrased remark, with a stable `F-` key, in the study's run folder (`findings.json`, run output).
-- [ ] **US-141-AC2** — Given a sheet whose remarks contain a name, an email and a phone number, when it is imported, then they are masked before anything is written, and participants appear only by pseudonym.
-- [ ] **US-141-AC3** — Given `transcript add` without `--consent-confirmed`, when it runs, then it refuses, says consent must be confirmed for that session, and writes nothing.
-- [ ] **US-141-AC4** — Given a consented transcript, when `transcript add --study <study>` runs, then it proposes the transcript as a source of the study and only masked, cited excerpts with timestamps for its *Findings*, and records the consent (with the study and its participants) in the design state; an audio or video file is refused.
-- [ ] **US-141-AC5** — Given five imported sessions for one kit, when `ux-builder-design rubric --json` runs, then it reports per task the completion rate, median time, error rate and assists, and the problems seen in two or more sessions.
+- *US-141-AC1, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given a filled observation sheet, when `observe import <file> --study <study>` runs, then each row becomes a finding with `source: human`, a pseudonym, the task, completed, time, errors, assists and a paraphrased remark, with a stable `F-` key, in the study's run folder (`findings.json`, run output).
+- *US-141-AC2, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given a sheet whose remarks contain a name, an email and a phone number, when it is imported, then they are masked before anything is written, and participants appear only by pseudonym.
+- *US-141-AC3, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given `transcript add` without `--consent-confirmed`, when it runs, then it refuses, says consent must be confirmed for that session, and writes nothing.
+- *US-141-AC4, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given a consented transcript, when `transcript add --study <study>` runs, then it proposes the transcript as a source of the study and only masked, cited excerpts with timestamps for its *Findings*, and records the consent (with the study and its participants) in the design state; an audio or video file is refused.
+- *US-141-AC5, retired 2026-12-12: `@ux-builder/design` was removed; FEAT-018 says what does its job now.* Given five imported sessions for one kit, when `ux-builder-design rubric --json` runs, then it reports per task the completion rate, median time, error rate and assists, and the problems seen in two or more sessions.
 - [ ] **US-141-AC6** — Given findings from the agent and from people in one run, when they are listed, then each is labelled `human` (verified observation) or `agent` (recommendation), and no agent recommendation carries `source: human`.
 
 ## Edge Cases

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* The packed-files check. Tests import each package from its source folder,
    so a module left out of package.json "files" passes every test and still
-   breaks the published package (@ux-builder/design 1.1.0 shipped without
-   scope.mjs, finish.mjs, batch.mjs and stepproto.mjs, which index.mjs imports).
+   breaks the published package (one release shipped without four modules
+   its index.mjs imports).
 
    For every published package (packages/*, not private) it lists what
    `npm pack` would ship (scripts not run, so nothing is rebuilt or rewritten)
@@ -10,7 +10,7 @@
 
    - a shipped module statically imports or re-exports a relative path that
      is not shipped (the imports come from Node's own parser, so code written
-     inside strings, such as create-app's generated files, is not counted);
+     inside strings is not counted);
    - a "main", "bin" or non-wildcard "exports" target is not shipped.
 
      node tools/check-packed.mjs   (npm run check runs this) */

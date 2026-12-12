@@ -2,7 +2,7 @@
 ddx:
   id: US-124
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,16 @@ ddx:
 
 # US-124: The agent proposes user hypotheses, labelled as such
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's PRD holds user segments and needs with their
+> evidence; studio's product section holds an app's. This document is kept as
+> a record; the last source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-17
 **PRD Requirements**: FR-81
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

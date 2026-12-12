@@ -16,6 +16,10 @@ ddx:
 
 # Story Test Plan: STP-141-import-observations-and-consented-transcripts
 
+> **Changed 2026-12-12.** The tests of the criteria US-141 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-141-import-observations-and-consented-transcripts]] (Import observations and consented transcripts)

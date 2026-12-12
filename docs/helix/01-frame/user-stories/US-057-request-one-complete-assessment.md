@@ -38,8 +38,8 @@ ADR-026 decision 5: the skill `ux-builder-assess`, shipped with `@ux-builder/aud
 
 - [ ] **US-057-AC1** — Given the skill and a valid manifest, when an agent follows it, then it validates the manifest, collects the documents, records the alignment review, runs the baseline and every later stage the installed version supports, and writes the output package CONTRACT-006 defines.
 - [ ] **US-057-AC2** — Given no browser tool, an app that does not start, an authentication barrier, or a time or step limit reached, when the stage it stops is recorded, then the stage is `blocked` or `partial` with its reason and none of its pairs count as assessed.
-- [ ] **US-057-AC3** — Given no UX Builder MCP server but an installed `@ux-builder/ui`, when the assessment runs, then it completes from the installed guidance and catalogue; deterministic results and agent judgments are labelled by their source in every output.
-- [ ] **US-057-AC4** — Given an app with `@ux-builder/ui` installed, when the assessment reports the SDK version or looks up a pattern, then both come from the app's installed copy; and the MCP server, when used from the app's directory, serves that copy's catalogue and reports its version.
+- [ ] **US-057-AC3** — Given an installed `@ux-builder/ui`, when the assessment runs, then it completes from the installed guidance and catalogue; deterministic results and agent judgments are labelled by their source in every output.
+- [ ] **US-057-AC4** — Given an app with `@ux-builder/ui` installed, when the assessment reports the SDK version or looks up a pattern, then both come from the app's installed copy.
 
 ## Edge Cases
 

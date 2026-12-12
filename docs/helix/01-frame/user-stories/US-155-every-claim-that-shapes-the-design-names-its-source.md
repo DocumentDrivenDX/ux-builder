@@ -2,7 +2,7 @@
 ddx:
   id: US-155
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -14,11 +14,16 @@ ddx:
 
 # US-155: Every claim that shapes the design names its source
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's research plan holds each claim with its
+> source. This document is kept as a record; the last source is at commit
+> `d73ba8e`.
+
 **Feature**: FEAT-018
 **Feature Requirements**: GDL-83
 **PRD Requirements**: FR-81
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

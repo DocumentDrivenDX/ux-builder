@@ -10,6 +10,10 @@ ddx:
 
 # Project Concerns
 
+> **Changed 2026-12-12.** `mcp-server` is no longer active: `@ux-builder/mcp`
+> was removed. The shipped instructions (`AGENTS.md` and the skill) carry the
+> guidance.
+
 Project Concerns declare active cross-cutting context for downstream work. They
 are not principles, requirements, ADRs, test plans, or implementation tasks.
 

@@ -2,7 +2,7 @@
 ddx:
   id: US-149
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -14,11 +14,17 @@ ddx:
 
 # US-149: Keep the design work in docs/ux-builder, and choose the modality first
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX holds the documents; studio's App Expert asks
+> what kind of app it is first. `ux-builder-blueprint` still keeps its files
+> in `docs/ux-builder/`. This document is kept as a record; the last source is
+> at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-80
 **PRD Requirements**: FR-80
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

@@ -18,6 +18,9 @@ ddx:
 
 # ADR-038: Journey events go only to a sink the app supplies; the SDK still reports nothing
 
+> **Changed 2026-12-12.** Decision 4 no longer applies: `ux-builder-design
+> insights` was removed. The events and the app's own sink are unchanged.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-23 | **Accepted** 2026-10-23 (operator: accepted FEAT-018's proposed decision D-1). Clarifies ADR-023 rule 8 and the product vision's "nothing reported" principle; changes neither | Operator | FEAT-018, ADR-023, ADR-035, CONTRACT-004, CONTRACT-008 | Medium |

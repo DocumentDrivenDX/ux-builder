@@ -212,7 +212,7 @@ and widths it was seen in. "Fix every error in `docs/ux-builder/audit-report/rep
 UX (FEAT-009, CONTRACT-006). The agent does the reasoning, guided by the
 skill `skill/ux-builder-assess/SKILL.md` shipped in this package; the
 commands do the deterministic work. An assessment writes only under its
-output path (`docs/ux-builder/assessments/<run>/` by default: beside the manifest at `docs/ux-builder/ux-assessment.yml`; an app without `docs/ux-builder/`, or one that still keeps `ux-assessment.yml` at its top until `ux-builder-design migrate`, keeps both there and its runs in `ux-assessment/<run>/`. Paths inside the manifest are relative to the app, wherever the manifest is) and never changes the app's
+output path (`docs/ux-builder/assessments/<run>/` by default: beside the manifest at `docs/ux-builder/ux-assessment.yml`; an app without `docs/ux-builder/`, or one that still keeps `ux-assessment.yml` at its top, keeps both there and its runs in `ux-assessment/<run>/`. Paths inside the manifest are relative to the app, wherever the manifest is) and never changes the app's
 code or its HELIX documents.
 
 | Command | Does |
@@ -277,5 +277,5 @@ for representative users to confirm.
 
 ## In CI
 
-The starter (`npm create @ux-builder/app`) runs `npm run lint` and `npm run audit`
-in `.github/workflows/ci.yml` and uploads `docs/ux-builder/audit-report` as an artifact.
+Run the app's lint and `ux-builder-audit` in its CI workflow, and upload
+`docs/ux-builder/audit-report` as an artifact.

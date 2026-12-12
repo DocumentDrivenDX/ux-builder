@@ -10,6 +10,14 @@ ddx:
 
 # Product Vision — UX Builder (the AI-UI SDK)
 
+> **Changed 2026-12-12.** The direction below is being rewritten. Already
+> false: the app starter, the MCP server, the episode trace and the guided
+> design package were removed. The design of an app, from an idea to a draft
+> people can try, happens in studio; ux-builder keeps the themes, the widgets
+> and patterns, the rules and the checks. Of the measures, those about the
+> guide (an approved design, a working prototype, `ux-builder-design metrics`)
+> are no longer measured.
+
 > Drafted 2026-10-06 at the operator's request, from the operator's goals
 > (2026-10-05: own the design system, turn logos into themes, start new apps;
 > a first client, then Synaptiq and its clients; React first; brands may

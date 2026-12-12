@@ -46,7 +46,7 @@ the way it offers icons and charts' containers today.
 
 - [ ] **US-168-AC1** — Given an app inside a `ThemeProvider` rendering `<Visual doc={…} />`, when the theme or appearance switches, then the visual's colours are the new theme's, with no new render of the document.
 - [ ] **US-168-AC2** — Given a rendered `<Visual>`, when its accessibility tree is read, then it is one image named by the visual's title and described by its takeaway, and its text equivalent is reachable.
-- [ ] **US-168-AC3** — Given app source using `<Visual>` and, separately, a hand-written `<svg>` diagram, when the lint runs with the starter's configuration, then it reports the hand-written one only.
+- [ ] **US-168-AC3** — Given app source using `<Visual>` and, separately, a hand-written `<svg>` diagram, when the lint runs with the SDK's rules, then it reports the hand-written one only.
 - [ ] **US-168-AC4** — Given a page drawing three documents of different kinds with `<Visual>`, when the audit runs in every theme and appearance, then it reports no error or warning for the visuals; given a page with a hand-drawn `<svg>` diagram, then it still reports that one.
 
 ## Edge Cases

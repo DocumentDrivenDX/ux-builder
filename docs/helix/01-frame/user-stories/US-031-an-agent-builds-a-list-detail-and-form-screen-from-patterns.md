@@ -53,7 +53,7 @@ entries are generated from source so they cannot drift.
 ## Acceptance Criteria
 
 - [ ] **US-031-AC1** — Given the source, when `npm run check` runs, then `catalogue.json` is regenerated with an entry for every pattern naming its slots, states, size-class behaviour and variant points, and a committed copy that differs fails the build.
-- [ ] **US-031-AC2** — Given the MCP server, when an agent lists or looks up patterns, then it receives the same pattern entries as the catalogue.
+- *US-031-AC2, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* Given the MCP server, when an agent lists or looks up patterns, then it receives the same pattern entries as the catalogue.
 - [ ] **US-031-AC3** — Given the agent guidance, when it is tested, then it states when to choose list or list-with-detail, full-page form or quick create, and table or stacked items, and every pattern it names exists in the catalogue.
 - [ ] **US-031-AC4** — Given the agent rules in the catalogue, when read, then they direct agents to compose screens from patterns and layout primitives before writing layout CSS.
 - [ ] **US-031-AC5** — Given a graded sample of 10 agent tasks asking for list, detail and form screens, when the output is reviewed, then at least 9 use the matching patterns and contain no app-written layout CSS, and their pattern stories pass the audit at one width per size class.

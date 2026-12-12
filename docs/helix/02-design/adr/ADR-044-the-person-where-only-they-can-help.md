@@ -16,6 +16,10 @@ ddx:
 
 # ADR-044: The person where only they can help, and one prototype that grows
 
+> **Changed 2026-12-12.** `@ux-builder/design` was removed, so the decisions
+> about the intake, `scope`, step prototypes, reviews and measures no longer
+> apply. The blueprint fields in decision 2 are unchanged.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-31 | **Accepted** 2026-10-31 (operator: implement every recommendation from the VIP List session 2 trial and its what-if test, and fix the bugs found) | Operator | FEAT-018 GDL-86, US-172, ADR-043, CONTRACT-005, CONTRACT-008 | Medium: one simulated person, one run per stopping point |

@@ -8,7 +8,10 @@
    finds "@covers <ID>" citations in tests and checks (anywhere under tools/,
    packages/ and apps/), and fails on a criterion with none, unless
    tools/coverage-exceptions.json lists it with a reason (a criterion checked
-   by review or by an on-demand run rather than in CI). An exception for a
+   by review or by an on-demand run rather than in CI). A story whose
+   frontmatter says "status: deprecated" is retired: what it describes was
+   removed, so its criteria are left out, and a test that still cites one is a
+   stray. An exception for a
    criterion that is now cited, or that no longer exists, also fails, so the
    list only shrinks. */
 
@@ -21,10 +24,14 @@ const STORIES = join(ROOT, "docs/helix/01-frame/user-stories");
 const SEARCH = ["tools", "packages", "apps"];
 const SKIP = new Set(["node_modules", "dist", "fixtures", "storybook-static", "test-results", "build"]);
 
+const retired = (text) => /^ {2}status: deprecated$/m.test(text.split(/^---$/m)[1] ?? "");
+
 export function criteria() {
   const out = new Map();
   for (const f of readdirSync(STORIES).filter((x) => x.endsWith(".md")).sort()) {
-    for (const [, id, text] of readFileSync(join(STORIES, f), "utf8").matchAll(/\*\*(US-\d+-AC\d+)\*\* — (.*)/g)) out.set(id, { story: f, text });
+    const story = readFileSync(join(STORIES, f), "utf8");
+    if (retired(story)) continue;
+    for (const [, id, text] of story.matchAll(/\*\*(US-\d+-AC\d+)\*\* — (.*)/g)) out.set(id, { story: f, text });
   }
   return out;
 }

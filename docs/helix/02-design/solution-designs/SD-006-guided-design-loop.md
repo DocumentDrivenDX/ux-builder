@@ -26,6 +26,12 @@ ddx:
 
 # SD-006: Guided design loop
 
+> **Changed 2026-12-12.** `@ux-builder/design` was removed, with its skill,
+> state, documents, rubric, test kits, insights and change tracing. *Score*,
+> *Compare*, *Simplify*, *Complexity delta*, *Exploratory prototype*,
+> *Heuristic pass and task metrics* and the journey events describe code that
+> stays. FEAT-018 says what does the rest now.
+
 
 *Amended 2026-10-29 by ADR-042: ux-builder writes into HELIX's documents and keeps none of its own beyond the blueprint and the compiled brief; the docs/ux-builder document types below are replaced by their HELIX homes (see ADR-042 decision 2), and `helix.mjs`, `people.mjs`, `studies.mjs` and `migrate-docs.mjs` carry the new paths.*
 

@@ -22,6 +22,10 @@ ddx:
 
 # ADR-042: ux-builder writes into HELIX's documents and keeps none of its own
 
+> **Changed 2026-12-12.** `@ux-builder/design`, whose commands wrote into
+> HELIX, was removed. HELIX is the home of these facts, as decided here;
+> `ux-builder-blueprint propose` still drafts patches to its documents.
+
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
 | 2026-10-29 | **Accepted** 2026-10-29 (operator: "Accept and commit"; plan "UX Builder on HELIX", 2026-10-27, `docs/proposals/ux-builder-on-helix.md`; its open questions answered by the operator 2026-10-28; HELIX's side merged as DocumentDrivenDX/helix#103 and #104, released in v0.20.0) | Operator, Erik (HELIX) | ADR-030, ADR-036, ADR-039, FEAT-018, CONTRACT-008, SD-006 | High |

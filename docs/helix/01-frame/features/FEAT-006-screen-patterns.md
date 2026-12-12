@@ -24,6 +24,9 @@ ddx:
 
 # Feature Specification: FEAT-006 — Screen patterns
 
+> **Changed 2026-12-12.** The MCP server and the starter were removed.
+> `catalogue.json` and the generated guidance still list every pattern.
+
 **Feature ID**: FEAT-006
 **Status**: Specified
 **Priority**: P0 (foundations, navigation, regions, P0 screens) / P1 and P2 per the inventory, admitted by operator decision on 2026-10-19 (ADR-020 amendment)

@@ -19,7 +19,6 @@ import { fileURLToPath } from "node:url";
 import { load } from "../packages/tokens/compose.mjs";
 import eslintPlugin from "../packages/ui/lint/eslint.mjs";
 import { FUTURE_MODALITIES, MODALITIES } from "../packages/ui/blueprint/modalities.mjs";
-import { AGENT_GUIDE } from "../packages/trace/guide.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const UI = join(ROOT, "packages/ui");
@@ -217,7 +216,7 @@ export const RULES = [
   "Run the lint rule ux-builder/no-hard-coded-values (@ux-builder/ui/stylelint, @ux-builder/ui/eslint) with ux-builder/no-foreign-ui, ux-builder/no-inline-svg and ux-builder/ai-neutral-voice (a warning on copy that presents the AI as a person, \"I think…\", or as the actor, \"Copilot, summarize\"; English only), then the theme audit on the running app (npx ux-builder-audit <url>, @ux-builder/audit), and fix what they report.",
   "Select themes with ThemeProvider (theme, appearance) or data-theme and data-appearance on <html>; never restyle per theme in app code.",
   "Compose screens from @ux-builder/ui/patterns before writing any layout CSS: AppShell for the frame, with each screen inside a Page, which gives it the page gutter and width (AppShell's content area and the screen patterns have none of their own; ErrorScreen excepted); CollectionList, ListDetail, RecordDetail, FormPage, QuickEdit, Dashboard, ReportViewer, SettingsPage and ErrorScreen for screens; the regions and the layout primitives (Stack, Cluster, Grid, Page, SplitView) for anything else. Supply content, data and actions through their slots; never fork or restyle a pattern.",
-  "Plan before you build: describe the app or view in its blueprint, docs/ux-builder/blueprint/app.blueprint.json (ux-builder-blueprint init, or the MCP tool get_blueprint_schema), choose its screens from the recipes (list_recipes), and run ux-builder-blueprint check (or check_blueprint) until it reports no errors. Then build, lint and audit. Rules apply by size class, input and context (app or embedded view), and by the app's modalities (supports.modalities: responsive-web, chat, hybrid-chat), never by device.",
+  "Plan before you build: describe the app or view in its blueprint, docs/ux-builder/blueprint/app.blueprint.json (ux-builder-blueprint init), choose its screens from the recipes (interaction.recipes in @ux-builder/ui/catalogue.json), and run ux-builder-blueprint check until it reports no errors. Then build, lint and audit. Rules apply by size class, input and context (app or embedded view), and by the app's modalities (supports.modalities: responsive-web, chat, hybrid-chat), never by device.",
 ];
 
 /* ------------------------------------------- interaction rules (FEAT-008) */
@@ -294,7 +293,7 @@ function reference(cat) {
     "",
     ...cat.patterns.filter((p) => p.tier === "screen").map((p) => `- ${code(`<${p.name}>`)}: ${p.chooseWhen}${p.insteadOf?.length ? ` Choose ${p.insteadOf.map((i) => `${code(`<${i.name}>`)} instead when ${i.when}`).join("; ")}.` : ""}`),
     "",
-    `Every pattern's slots, states, size-class behaviour and variant points are in ${code("catalogue.json")} (${code("patterns")}) and from the MCP tools ${code("list_patterns")} and ${code("get_pattern")}.`,
+    `Every pattern's slots, states, size-class behaviour and variant points are in ${code("catalogue.json")} (${code("patterns")}).`,
     "",
     `Frame an app with ${code("<AppShell>")}: it places the navigation for the screen size (bottom bar and drawer, rail, or side navigation) and keeps the bars from covering focus. Navigation between pages is links (${code("PrimaryNav")}), never a menu; ${code("<MenuButton>")} is for actions.`,
     "",
@@ -316,7 +315,7 @@ function reference(cat) {
     "",
     `${code('<Icon name="…" />')} with one of: ${cat.icons.map(code).join(", ")}. The glyph follows the theme's design system.`,
     "",
-    `Any other icon: ${code(cat.iconLibrary.import)} has all ${cat.iconLibrary.count} Lucide icons by their Lucide name, each with Material, Fluent or Carbon's own glyph where one matches (${cat.iconLibrary.matched.material}, ${cat.iconLibrary.matched.fluent} and ${cat.iconLibrary.matched.carbon}; otherwise Lucide's). Import the ones you use, so the bundle carries only those, and pass one or register them: ${code('import { iconPin, iconPlay } from "@ux-builder/ui/icons"')}, then ${code("<Icon icon={iconPin} />")}, or ${code("registerIcons(iconPin, iconPlay)")} once and ${code('<Icon name="pin" />')}. The export is ${code("icon")} + the name in PascalCase. Find names in ${code("@ux-builder/ui/catalogue.json")} (${code("iconLibrary.icons")}) or with the MCP tool ${code("list_icons")} and a query. Never draw an icon the library has; for one it lacks, ${code("registerIcons({ name, glyphs: { lucide: { viewBox, body } } })")} so it still draws through ${code("Icon")}.`,
+    `Any other icon: ${code(cat.iconLibrary.import)} has all ${cat.iconLibrary.count} Lucide icons by their Lucide name, each with Material, Fluent or Carbon's own glyph where one matches (${cat.iconLibrary.matched.material}, ${cat.iconLibrary.matched.fluent} and ${cat.iconLibrary.matched.carbon}; otherwise Lucide's). Import the ones you use, so the bundle carries only those, and pass one or register them: ${code('import { iconPin, iconPlay } from "@ux-builder/ui/icons"')}, then ${code("<Icon icon={iconPin} />")}, or ${code("registerIcons(iconPin, iconPlay)")} once and ${code('<Icon name="pin" />')}. The export is ${code("icon")} + the name in PascalCase. Find names in ${code("@ux-builder/ui/catalogue.json")} (${code("iconLibrary.icons")}). Never draw an icon the library has; for one it lacks, ${code("registerIcons({ name, glyphs: { lucide: { viewBox, body } } })")} so it still draws through ${code("Icon")}.`,
     "",
     "### Loading and progress",
     "",
@@ -336,17 +335,17 @@ function reference(cat) {
     "|--------|-------|------------|",
     ...cat.assistant.filter((w) => w.type === "component" || w.type === "hook").map((w) => `| ${code(w.type === "hook" ? `${w.name}()` : `<${w.name}>`)} | ${code(sig(w) || "—")} | ${w.purpose.replace(/\|/g, "\\|")} |`),
     "",
-    `A tool result renders UI as ${code("{ component, props }")}, with props as JSON. Only these components may be rendered, and only with props that pass their schema (${code("propsSchema")} in ${code("catalogue.json")}, or the MCP tool ${code("list_renderable")}); anything else shows a plain notice: ${[...cat.widgets, ...cat.patterns, ...cat.assistant].filter((x) => x.renderable).map((x) => code(x.name)).sort().join(", ")}.`,
+    `A tool result renders UI as ${code("{ component, props }")}, with props as JSON. Only these components may be rendered, and only with props that pass their schema (${code("propsSchema")} in ${code("catalogue.json")}); anything else shows a plain notice: ${[...cat.widgets, ...cat.patterns, ...cat.assistant].filter((x) => x.renderable).map((x) => code(x.name)).sort().join(", ")}.`,
     "",
     "### Adaptive Cards",
     "",
-    `An agent built for Microsoft hosts may answer with an Adaptive Card (open-source schema 1.6) instead of a component. Render it with ${code("<AdaptiveCard card onAction />")} from ${code("@ux-builder/ui/adaptive-cards")}: each element becomes an SDK widget in the app's theme, a ColumnSet stacks at compact, and an element outside 1.6 shows its fallback or a plain notice; nothing is inserted as HTML. In a ${code("<Conversation>")}, a tool result ${code('{ type: "adaptive-card", card }')} (or the card itself) is an ${code('"adaptive-card"')} part, and ${code("onCardAction")} receives its actions. ${code("onAction")} gets ${code("{ type, id, verb, data, inputs }")} for Action.Submit and Action.Execute. Mark an action that pays, sends, deletes or publishes with ${code('"data": { "ux-builder": { "highImpact": true, "consequence": "Pay £120.00 to Acme Ltd" } }')}: the user approves it before ${code("onAction")}, and the marker is removed from ${code("data")}. Check every card before the agent sends it with ${code("checkCard(card)")} (also ${code("@ux-builder/ui/adaptive-cards/check")} for Node, or the MCP tool ${code("check_card")}), and fix what it reports: ${cat.interaction.rules.filter((r) => r.checks.some((c) => c.kind === "card")).map((r) => code(r.id)).join(", ")}.`,
+    `An agent built for Microsoft hosts may answer with an Adaptive Card (open-source schema 1.6) instead of a component. Render it with ${code("<AdaptiveCard card onAction />")} from ${code("@ux-builder/ui/adaptive-cards")}: each element becomes an SDK widget in the app's theme, a ColumnSet stacks at compact, and an element outside 1.6 shows its fallback or a plain notice; nothing is inserted as HTML. In a ${code("<Conversation>")}, a tool result ${code('{ type: "adaptive-card", card }')} (or the card itself) is an ${code('"adaptive-card"')} part, and ${code("onCardAction")} receives its actions. ${code("onAction")} gets ${code("{ type, id, verb, data, inputs }")} for Action.Submit and Action.Execute. Mark an action that pays, sends, deletes or publishes with ${code('"data": { "ux-builder": { "highImpact": true, "consequence": "Pay £120.00 to Acme Ltd" } }')}: the user approves it before ${code("onAction")}, and the marker is removed from ${code("data")}. Check every card before the agent sends it with ${code("checkCard(card)")} (also ${code("@ux-builder/ui/adaptive-cards/check")} for Node), and fix what it reports: ${cat.interaction.rules.filter((r) => r.checks.some((c) => c.kind === "card")).map((r) => code(r.id)).join(", ")}.`,
     "",
     ...modalitySection(cat),
     "",
     "### Interaction and screen rules",
     "",
-    `How screens fit together and behave: navigation by size, modals, safeguards, states and emphasis (FEAT-008). Each rule has an ID that the blueprint check and the audit report use. The loop: **plan** the app in its blueprint, ${code("docs/ux-builder/blueprint/app.blueprint.json")} (${code("npx ux-builder-blueprint init")}) from the recipes, **check** it (${code("npx ux-builder-blueprint check")}, or the MCP tool ${code("check_blueprint")}) until it has no errors, **build** from the patterns it names, then **lint** and **audit**. Rules apply by size class, input (${code("coarse")} touch, ${code("fine")} pointer) and context (${code("app")}, or an embedded ${code("view")}), never by device. Get the rules for a target with ${code("rulesFor()")} from ${code("@ux-builder/ui/blueprint")} or the MCP tool ${code("get_rules")}; the full rules, recipes and blueprint schema are in ${code("catalogue.json")} (${code("interaction")}). To document every state, not only the happy path: ${code("npx ux-builder-blueprint draw")} writes each screen's interaction states (a Mermaid ${code("stateDiagram-v2")} and a table of what the user sees, the action available and the announcement), ${code("wireframes")} draws each declared state at each size class, and ${code("propose")} drafts HELIX's interaction-state-diagram, wireframe, screen-flow and user-journey-map documents (as patches where the installed HELIX defines those types, as drafts in its output where not).`,
+    `How screens fit together and behave: navigation by size, modals, safeguards, states and emphasis (FEAT-008). Each rule has an ID that the blueprint check and the audit report use. The loop: **plan** the app in its blueprint, ${code("docs/ux-builder/blueprint/app.blueprint.json")} (${code("npx ux-builder-blueprint init")}) from the recipes, **check** it (${code("npx ux-builder-blueprint check")}) until it has no errors, **build** from the patterns it names, then **lint** and **audit**. Rules apply by size class, input (${code("coarse")} touch, ${code("fine")} pointer) and context (${code("app")}, or an embedded ${code("view")}), never by device. Get the rules for a target with ${code("rulesFor()")} from ${code("@ux-builder/ui/blueprint")}; the full rules, recipes and blueprint schema are in ${code("catalogue.json")} (${code("interaction")}). To document every state, not only the happy path: ${code("npx ux-builder-blueprint draw")} writes each screen's interaction states (a Mermaid ${code("stateDiagram-v2")} and a table of what the user sees, the action available and the announcement), ${code("wireframes")} draws each declared state at each size class, and ${code("propose")} drafts HELIX's interaction-state-diagram, wireframe, screen-flow and user-journey-map documents (as patches where the installed HELIX defines those types, as drafts in its output where not).`,
     "",
     "| Rule | Applies | Checked by | Statement |",
     "|------|---------|------------|-----------|",
@@ -375,7 +374,7 @@ function modalitySection(cat) {
   return [
     "### Modalities",
     "",
-    `An app declares the kind of experience it gives in its blueprint (${code("app.blueprint.json")}): ${code('"supports": { "modalities": ["responsive-web"] }')}, one or more of ${ms.map((m) => code(m.name)).join(", ")} (a blueprint without it is read as ${code("responsive-web")}; ${cat.interaction.futureModalities.map(code).join(", ")} are future and refused). The starter asks for them (${code("npm create @ux-builder/app <dir> -- --modality responsive-web,hybrid-chat")}; an agent passes ${code("--modality")}). Each modality expands to size classes, inputs and AI roles, so ${code("rulesFor({ modalities })")} or ${code("get_rules")} with ${code("modalities")} returns its rules, and ${code("get_guidance")} with ${code("modalities")} names its components. Build with the components for the app's modalities:`,
+    `An app declares the kind of experience it gives in its blueprint (${code("app.blueprint.json")}): ${code('"supports": { "modalities": ["responsive-web"] }')}, one or more of ${ms.map((m) => code(m.name)).join(", ")} (a blueprint without it is read as ${code("responsive-web")}; ${cat.interaction.futureModalities.map(code).join(", ")} are future and refused). Each modality expands to size classes, inputs and AI roles, so ${code("rulesFor({ modalities })")} returns its rules. Build with the components for the app's modalities:`,
     "",
     "| Modality | Shell | Build with | Rule families | Size classes; inputs; AI roles |",
     "|----------|-------|------------|---------------|-------------------------------|",
@@ -407,7 +406,7 @@ function aiSection(cat) {
   return [
     "### AI and agent screens",
     "",
-    `Declare each screen's AI role in the blueprint: a screen where AI generates content, converses or acts has ${code("ai")} in its blueprint, for example ${code('"ai": { "roles": ["agent"], "acts": true, "highImpactActions": [{ "label": "Pay", "approval": "each" }] }')}. The roles are ${cat.interaction.aiRoles.map(code).join(", ")}: ${code("generative")} for AI output inside an ordinary screen, ${code("assistant")} for a conversation, ${code("agent")} where the AI acts for the user. The AI rules apply by declared role and combine with the others, so an embedded agent view gets the view rules and the agent rules. Get them with ${code("rulesFor({ aiRoles })")} or ${code("get_rules")} with ${code("aiRoles")}; a target with no role gets no AI rule. The AI rules by role:`,
+    `Declare each screen's AI role in the blueprint: a screen where AI generates content, converses or acts has ${code("ai")} in its blueprint, for example ${code('"ai": { "roles": ["agent"], "acts": true, "highImpactActions": [{ "label": "Pay", "approval": "each" }] }')}. The roles are ${cat.interaction.aiRoles.map(code).join(", ")}: ${code("generative")} for AI output inside an ordinary screen, ${code("assistant")} for a conversation, ${code("agent")} where the AI acts for the user. The AI rules apply by declared role and combine with the others, so an embedded agent view gets the view rules and the agent rules. Get them with ${code("rulesFor({ aiRoles })")}; a target with no role gets no AI rule. The AI rules by role:`,
     "",
     ...cat.interaction.aiRoles.map((role) => `- **${role}**: ${ai.filter((r) => r.when.aiRole.includes(role)).map((r) => code(r.id)).join(", ")}`),
     ...(any.length ? [`- **any screen**: ${any.map((r) => code(r.id)).join(", ")}`] : []),
@@ -439,18 +438,9 @@ function withRules(text) {
   return text.slice(0, a + RSTART.length) + "\n" + RULES.map((r, i) => `${i + 1}. ${r}`).join("\n") + "\n" + text.slice(b);
 }
 
-/* What the agent records in each episode (FEAT-016 TRC-05, US-107-AC3): the
-   same text as the created app's AGENTS.md, from @ux-builder/trace. */
-const ESTART = "<!-- episode:start -->", EEND = "<!-- episode:end -->";
-function withEpisode(text) {
-  const a = text.indexOf(ESTART), b = text.indexOf(EEND);
-  if (a < 0 || b < a) throw new Error(`missing ${ESTART} … ${EEND}`);
-  return text.slice(0, a + ESTART.length) + "\n" + AGENT_GUIDE + text.slice(b);
-}
-
 export function outputs() {
   const cat = catalogue();
-  const agents = withReference(withEpisode(withRules(read("packages/ui/AGENTS.md"))), reference(cat));
+  const agents = withReference(withRules(read("packages/ui/AGENTS.md")), reference(cat));
   return {
     "packages/ui/catalogue.json": JSON.stringify(cat, null, 2) + "\n",
     "packages/ui/AGENTS.md": agents,

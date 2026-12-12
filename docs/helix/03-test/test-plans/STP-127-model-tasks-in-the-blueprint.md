@@ -14,6 +14,10 @@ ddx:
 
 # Story Test Plan: STP-127-model-tasks-in-the-blueprint
 
+> **Changed 2026-12-12.** The tests of the criteria US-127 marks retired were
+> removed with the packages they tested. The rows for the criteria that remain
+> hold.
+
 ## Story Reference
 
 **User Story**: [[US-127-model-tasks-in-the-blueprint]] (Model tasks in the blueprint)

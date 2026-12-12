@@ -39,11 +39,11 @@ FEAT-014's matrix maps each modality to size classes, inputs, AI roles, componen
 
 ## Acceptance Criteria
 
-- [ ] **US-098-AC1** — Given modalities `["chat"]`, when `rulesFor` or `get_rules` is asked, then it returns the AI rules for `assistant` and the feedback, input and text rules, and not the `nav.*` or `card.*` rules.
+- [ ] **US-098-AC1** — Given modalities `["chat"]`, when `rulesFor` is asked, then it returns the AI rules for `assistant` and the feedback, input and text rules, and not the `nav.*` or `card.*` rules.
 - [ ] **US-098-AC2** — Given `["hybrid-chat"]`, when the rules are read, then the `card.*` and `genui.*` rules are included.
 - [ ] **US-098-AC3** — Given `["responsive-web"]`, when the rules are read, then every app rule for compact to large and coarse and fine input is returned, and no AI rule.
 - [ ] **US-098-AC4** — Given a blueprint with `supports.modalities`, when it is checked, then its `sizeClasses` and `inputs` must include the modalities' (from the matrix), or `blueprint.valid` warns naming the missing ones.
-- [ ] **US-098-AC5** — Given an app's modalities, when the guidance or MCP `get_guidance` is read, then it names the components to build with and the rule families that apply for each modality.
+- [ ] **US-098-AC5** — Given an app's modalities, when the guidance is read, then it names the components to build with and the rule families that apply for each modality.
 
 ## Edge Cases
 

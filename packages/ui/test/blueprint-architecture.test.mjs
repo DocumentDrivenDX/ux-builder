@@ -14,7 +14,6 @@ import { wireframes } from "../blueprint/wireframes.mjs";
 import { makeApp } from "./helix-app.mjs";
 
 const CLI = fileURLToPath(new URL("../blueprint/cli.mjs", import.meta.url));
-const SKILL = readFileSync(new URL("../../design/skill/ux-builder-design/SKILL.md", import.meta.url), "utf8");
 const apps = [];
 after(() => { for (const a of apps) rmSync(a.dir, { recursive: true, force: true }); });
 
@@ -75,12 +74,5 @@ describe("US-132: the experience architecture", () => {
     const wf = readFileSync(join(dir, readdirSync(dir).find((f) => f.endsWith(`-${b.screens[0].id}-wireframe.patch`))), "utf8").split("\n").filter((l) => l.startsWith("+")).map((l) => l.slice(1)).join("\n");
     assert.match(wf, /^- \*\*Purpose\*\*: Review the next entry$/m);
     assert.match(wf, /^- \*\*Content, highest priority first\*\*: 1\. The entry; 2\. Its history \(data\)$/m);
-  });
-
-  // @covers US-132-AC5
-  test("AC5: the skill generates IA, interaction and interface design together from the chosen flow, and fills every screen's purpose and content", () => {
-    const s = SKILL.slice(SKILL.indexOf("## Design the structure"), SKILL.indexOf("## Checkpoints"));
-    assert.match(s, /generate the information architecture, the\s+interaction design and the interface design together/);
-    assert.match(s, /For every screen, fill its `purpose`[\s\S]*and its `content`/);
   });
 });

@@ -46,7 +46,7 @@ or it drifts like a hand-written gallery would.
 - [ ] **US-014-AC2** — Given the guidance file, when it is tested, then every token and widget it names exists in the catalogue.
 - [ ] **US-014-AC3** — Given the guidance, when an agent reads it, then it states: use SDK widgets; use role tokens; never hard-code colours, fonts or radii; run the lint rule; select themes with the provider.
 - [ ] **US-014-AC4** — Given a graded sample of agent tasks, when the output is reviewed, then ≥ 90% of components use SDK widgets and role tokens (PRD metric).
-- [ ] **US-014-AC5** — (P2) Given the MCP server, when an agent lists widgets, tokens or themes, then it receives the catalogue's entries.
+- *US-014-AC5, retired 2026-12-12: the MCP server was removed; the same facts are in `catalogue.json`, and `checkCard` and `ux-builder-blueprint check` make the checks.* (P2) Given the MCP server, when an agent lists widgets, tokens or themes, then it receives the catalogue's entries.
 
 ## Test Scenarios
 

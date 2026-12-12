@@ -2,7 +2,7 @@
 ddx:
   id: US-150
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -14,11 +14,18 @@ ddx:
 
 # US-150: Design first, and build the app in place at the end
 
+> **Retired 2026-12-12.** `@ux-builder/create-app`, the starter this story
+> describes, was removed. Studio is now the way to start an app: a person
+> describes it in a conversation and gets a draft app. HELIX's own install and
+> its `frame` mode set up a repository's documents. Nothing replaces a starter
+> for a React app in code. This document is kept as a record; the last source
+> is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-81
 **PRD Requirements**: FR-76
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

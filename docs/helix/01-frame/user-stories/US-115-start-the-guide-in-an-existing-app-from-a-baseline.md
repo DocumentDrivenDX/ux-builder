@@ -2,7 +2,7 @@
 ddx:
   id: US-115
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,16 @@ ddx:
 
 # US-115: Start the guide in an existing app from a baseline
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's `backfill` mode drafts a product's documents
+> from what exists. This document is kept as a record; the last source is at
+> commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-73, GDL-74
 **PRD Requirements**: FR-76
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

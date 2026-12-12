@@ -2,7 +2,7 @@
 ddx:
   id: US-171
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-018
@@ -14,11 +14,16 @@ ddx:
 
 # US-171: Finish for me
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. Studio fills the rest with sensible defaults and
+> records them as assumptions. This document is kept as a record; the last
+> source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018
 **Feature Requirements**: GDL-85
 **PRD Requirements**: FR-89
 **Priority**: P0
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

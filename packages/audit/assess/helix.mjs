@@ -94,7 +94,7 @@ export function bindCatalog(marker, setting = "auto", { env = process.env, home 
     if (ok(r)) return at("marker", r);
   }
   if (ok(join(marker.repo, "workflows"))) return at("repository", join(marker.repo, "workflows"));
-  // A HELIX skill installed in the project (as @ux-builder/create-app does): its references/ floor.
+  // A HELIX skill installed in the project (.claude/skills/helix/): its references/ floor.
   for (const dir of [join(dirname(marker.file), ".claude/skills/helix/references"), join(marker.repo, ".claude/skills/helix/references")]) if (ok(dir)) return at("project-skill", dir);
   if (env.CLAUDE_PLUGIN_ROOT && ok(join(env.CLAUDE_PLUGIN_ROOT, "workflows"))) return at("plugin", join(env.CLAUDE_PLUGIN_ROOT, "workflows"));
   if (ok(join(home, ".ddx/plugins/helix/workflows"))) return at("plugin", join(home, ".ddx/plugins/helix/workflows"));

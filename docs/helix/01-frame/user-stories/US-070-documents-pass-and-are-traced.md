@@ -2,7 +2,7 @@
 ddx:
   id: US-070
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: FEAT-010
@@ -12,11 +12,18 @@ ddx:
 
 # US-070: The new app's documents pass HELIX's reading and are traced
 
+> **Retired 2026-12-12.** `@ux-builder/create-app`, the starter this story
+> describes, was removed. Studio is now the way to start an app: a person
+> describes it in a conversation and gets a draft app. HELIX's own install and
+> its `frame` mode set up a repository's documents. Nothing replaces a starter
+> for a React app in code. This document is kept as a record; the last source
+> is at commit `d73ba8e`.
+
 **Feature**: FEAT-010 — A new app starts on HELIX
 **Feature Requirements**: HLA-04, HLW-01, HLW-02
 **PRD Requirements**: FR-45
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

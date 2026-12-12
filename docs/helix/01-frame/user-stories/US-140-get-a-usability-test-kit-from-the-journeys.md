@@ -2,7 +2,7 @@
 ddx:
   id: US-140
   type: user-stories
-  status: draft
+  status: deprecated
   links:
     - kind: informed_by
       to: ADR-042
@@ -18,11 +18,17 @@ ddx:
 
 # US-140: Get a usability test kit from the journeys
 
+> **Retired 2026-12-12.** `@ux-builder/design`, the guided design this story
+> describes, was removed. HELIX's research plan asks for scenarios, criteria
+> and a screener, and is taking the facilitator script, consent note and
+> observation sheet as templates. This document is kept as a record; the last
+> source is at commit `d73ba8e`.
+
 **Feature**: FEAT-018 — Guided design loop
 **Feature Requirements**: GDL-54
 **PRD Requirements**: FR-87
 **Priority**: P1
-**Status**: Draft
+**Status**: Retired 2026-12-12 (was: draft)
 
 ## Story
 

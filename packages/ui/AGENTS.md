@@ -14,7 +14,7 @@ to the app, as long as the app follows the rules below.
 4. Run the lint rule ux-builder/no-hard-coded-values (@ux-builder/ui/stylelint, @ux-builder/ui/eslint) with ux-builder/no-foreign-ui, ux-builder/no-inline-svg and ux-builder/ai-neutral-voice (a warning on copy that presents the AI as a person, "I think…", or as the actor, "Copilot, summarize"; English only), then the theme audit on the running app (npx ux-builder-audit <url>, @ux-builder/audit), and fix what they report.
 5. Select themes with ThemeProvider (theme, appearance) or data-theme and data-appearance on <html>; never restyle per theme in app code.
 6. Compose screens from @ux-builder/ui/patterns before writing any layout CSS: AppShell for the frame, with each screen inside a Page, which gives it the page gutter and width (AppShell's content area and the screen patterns have none of their own; ErrorScreen excepted); CollectionList, ListDetail, RecordDetail, FormPage, QuickEdit, Dashboard, ReportViewer, SettingsPage and ErrorScreen for screens; the regions and the layout primitives (Stack, Cluster, Grid, Page, SplitView) for anything else. Supply content, data and actions through their slots; never fork or restyle a pattern.
-7. Plan before you build: describe the app or view in its blueprint, docs/ux-builder/blueprint/app.blueprint.json (ux-builder-blueprint init, or the MCP tool get_blueprint_schema), choose its screens from the recipes (list_recipes), and run ux-builder-blueprint check (or check_blueprint) until it reports no errors. Then build, lint and audit. Rules apply by size class, input and context (app or embedded view), and by the app's modalities (supports.modalities: responsive-web, chat, hybrid-chat), never by device.
+7. Plan before you build: describe the app or view in its blueprint, docs/ux-builder/blueprint/app.blueprint.json (ux-builder-blueprint init), choose its screens from the recipes (interaction.recipes in @ux-builder/ui/catalogue.json), and run ux-builder-blueprint check until it reports no errors. Then build, lint and audit. Rules apply by size class, input and context (app or embedded view), and by the app's modalities (supports.modalities: responsive-web, chat, hybrid-chat), never by device.
 <!-- rules:end -->
 
 ## Setting up
@@ -78,31 +78,6 @@ import { ThemeProvider } from "@ux-builder/ui";
 - Style a widget by targeting its `.piq-*` classes or setting its widget
   tokens; use its props.
 - Check for a theme name in app code to change styles.
-
-<!-- episode:start -->
-## Recording the build
-
-Every UI or UX change is an **episode**, recorded in `.ux-builder/trace/` and committed
-with the code (`@ux-builder/trace`, CONTRACT-007). ux-builder's tools write what they told
-you and every check they ran; you record the rest:
-
-1. **Open an episode** before you change a screen: the MCP tool `start_episode` (its goal,
-   stories, screens and journeys), or `npx ux-builder-trace start --goal "<goal>" --story US-<n> --screen <id>`.
-   If one is still open, end it first.
-2. **Record a decision** at every pattern choice, every departure from the guidance and every
-   workaround for a missing component: the MCP tool `record_decision` (`chose`, `considered`,
-   `why`, `relied`: the rule and story IDs, `departs`, `workaround`, `screen`), or
-   `npx ux-builder-trace decide --chose <what> --why <why> --relied <rule ID>`. Say why in a
-   sentence; never paste code.
-3. **Add the trailer** to every commit made in the episode: end its message with the line
-   `UX-Episode: <episode ID>`.
-4. **End the episode** once its commits are made: the MCP tool `end_episode`, or
-   `npx ux-builder-trace end`. It records the commits, each check's attempts and the audit's
-   verdicts, and warns about a commit without the trailer, or screens changed with no decision.
-
-Nothing in the trace is sent anywhere; the app's owner shares episodes by choice
-(`npx ux-builder-trace export`).
-<!-- episode:end -->
 
 <!-- catalogue:start -->
 ## Reference (generated from the SDK; do not edit by hand)
@@ -244,7 +219,7 @@ A list of records is `<CollectionList>`: give it the current page's rows and kee
 - `<Wizard>`: A task whose steps depend on each other, checked step by step, ending in a review. Choose `<TaskList>` instead when the sections are independent and can be done in any order; `<FormPage>` instead when it fits on one page.
 - `<WorkQueue>`: Working through items one at a time: approvals, triage. Choose `<ListDetail>` instead when users pick items in any order from a list.
 
-Every pattern's slots, states, size-class behaviour and variant points are in `catalogue.json` (`patterns`) and from the MCP tools `list_patterns` and `get_pattern`.
+Every pattern's slots, states, size-class behaviour and variant points are in `catalogue.json` (`patterns`).
 
 Frame an app with `<AppShell>`: it places the navigation for the screen size (bottom bar and drawer, rail, or side navigation) and keeps the bars from covering focus. Navigation between pages is links (`PrimaryNav`), never a menu; `<MenuButton>` is for actions.
 
@@ -282,7 +257,7 @@ Widget tokens (`badge`, `button`, `card`, `check`, `choice-picker`, `field`, `ic
 
 `<Icon name="…" />` with one of: `add`, `arrow-left`, `arrow-right`, `calendar`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `close`, `copy`, `delete`, `download`, `edit`, `error`, `external-link`, `filter`, `help`, `home`, `info`, `lock`, `menu`, `more`, `refresh`, `search`, `settings`, `sort-ascending`, `sort-descending`, `upload`, `user`, `view`, `warning`. The glyph follows the theme's design system.
 
-Any other icon: `@ux-builder/ui/icons` has all 2130 Lucide icons by their Lucide name, each with Material, Fluent or Carbon's own glyph where one matches (422, 408 and 347; otherwise Lucide's). Import the ones you use, so the bundle carries only those, and pass one or register them: `import { iconPin, iconPlay } from "@ux-builder/ui/icons"`, then `<Icon icon={iconPin} />`, or `registerIcons(iconPin, iconPlay)` once and `<Icon name="pin" />`. The export is `icon` + the name in PascalCase. Find names in `@ux-builder/ui/catalogue.json` (`iconLibrary.icons`) or with the MCP tool `list_icons` and a query. Never draw an icon the library has; for one it lacks, `registerIcons({ name, glyphs: { lucide: { viewBox, body } } })` so it still draws through `Icon`.
+Any other icon: `@ux-builder/ui/icons` has all 2130 Lucide icons by their Lucide name, each with Material, Fluent or Carbon's own glyph where one matches (422, 408 and 347; otherwise Lucide's). Import the ones you use, so the bundle carries only those, and pass one or register them: `import { iconPin, iconPlay } from "@ux-builder/ui/icons"`, then `<Icon icon={iconPin} />`, or `registerIcons(iconPin, iconPlay)` once and `<Icon name="pin" />`. The export is `icon` + the name in PascalCase. Find names in `@ux-builder/ui/catalogue.json` (`iconLibrary.icons`). Never draw an icon the library has; for one it lacks, `registerIcons({ name, glyphs: { lucide: { viewBox, body } } })` so it still draws through `Icon`.
 
 ### Loading and progress
 
@@ -313,15 +288,15 @@ Build an assistant from `@ux-builder/ui/assistant`, never from a chat library's 
 | `useAiSdkConversation()` | `chat, { describeApproval } = {}` | Conversation props from the AI SDK chat that useChat returns: messages, onSend, onStop, onRetry, onRegenerate and onDecide. Spread them onto <Conversation>. |
 | `useAssistantUiConversation()` | `thread, { describeApproval } = {}` | Conversation props from an assistant-ui ThreadRuntime: messages, onSend, onStop, onRetry, onRegenerate and onDecide. Spread them onto <Conversation>. |
 
-A tool result renders UI as `{ component, props }`, with props as JSON. Only these components may be rendered, and only with props that pass their schema (`propsSchema` in `catalogue.json`, or the MCP tool `list_renderable`); anything else shows a plain notice: `Card`, `DataTable`, `DescriptionList`, `FormPage`, `InlineForm`, `Notice`, `ProgressBar`, `StatTile`, `StatusPill`, `Wizard`.
+A tool result renders UI as `{ component, props }`, with props as JSON. Only these components may be rendered, and only with props that pass their schema (`propsSchema` in `catalogue.json`); anything else shows a plain notice: `Card`, `DataTable`, `DescriptionList`, `FormPage`, `InlineForm`, `Notice`, `ProgressBar`, `StatTile`, `StatusPill`, `Wizard`.
 
 ### Adaptive Cards
 
-An agent built for Microsoft hosts may answer with an Adaptive Card (open-source schema 1.6) instead of a component. Render it with `<AdaptiveCard card onAction />` from `@ux-builder/ui/adaptive-cards`: each element becomes an SDK widget in the app's theme, a ColumnSet stacks at compact, and an element outside 1.6 shows its fallback or a plain notice; nothing is inserted as HTML. In a `<Conversation>`, a tool result `{ type: "adaptive-card", card }` (or the card itself) is an `"adaptive-card"` part, and `onCardAction` receives its actions. `onAction` gets `{ type, id, verb, data, inputs }` for Action.Submit and Action.Execute. Mark an action that pays, sends, deletes or publishes with `"data": { "ux-builder": { "highImpact": true, "consequence": "Pay £120.00 to Acme Ltd" } }`: the user approves it before `onAction`, and the marker is removed from `data`. Check every card before the agent sends it with `checkCard(card)` (also `@ux-builder/ui/adaptive-cards/check` for Node, or the MCP tool `check_card`), and fix what it reports: `card.actions-few`, `card.wrap`, `card.input-label`, `card.input-error`, `card.heading`, `card.columns-few`, `card.image-alt`, `card.action-titles`, `card.no-hidden-inputs`, `card.version`, `card.high-impact-marked`.
+An agent built for Microsoft hosts may answer with an Adaptive Card (open-source schema 1.6) instead of a component. Render it with `<AdaptiveCard card onAction />` from `@ux-builder/ui/adaptive-cards`: each element becomes an SDK widget in the app's theme, a ColumnSet stacks at compact, and an element outside 1.6 shows its fallback or a plain notice; nothing is inserted as HTML. In a `<Conversation>`, a tool result `{ type: "adaptive-card", card }` (or the card itself) is an `"adaptive-card"` part, and `onCardAction` receives its actions. `onAction` gets `{ type, id, verb, data, inputs }` for Action.Submit and Action.Execute. Mark an action that pays, sends, deletes or publishes with `"data": { "ux-builder": { "highImpact": true, "consequence": "Pay £120.00 to Acme Ltd" } }`: the user approves it before `onAction`, and the marker is removed from `data`. Check every card before the agent sends it with `checkCard(card)` (also `@ux-builder/ui/adaptive-cards/check` for Node), and fix what it reports: `card.actions-few`, `card.wrap`, `card.input-label`, `card.input-error`, `card.heading`, `card.columns-few`, `card.image-alt`, `card.action-titles`, `card.no-hidden-inputs`, `card.version`, `card.high-impact-marked`.
 
 ### Modalities
 
-An app declares the kind of experience it gives in its blueprint (`app.blueprint.json`): `"supports": { "modalities": ["responsive-web"] }`, one or more of `responsive-web`, `chat`, `hybrid-chat` (a blueprint without it is read as `responsive-web`; `ios`, `android`, `macos`, `windows` are future and refused). The starter asks for them (`npm create @ux-builder/app <dir> -- --modality responsive-web,hybrid-chat`; an agent passes `--modality`). Each modality expands to size classes, inputs and AI roles, so `rulesFor({ modalities })` or `get_rules` with `modalities` returns its rules, and `get_guidance` with `modalities` names its components. Build with the components for the app's modalities:
+An app declares the kind of experience it gives in its blueprint (`app.blueprint.json`): `"supports": { "modalities": ["responsive-web"] }`, one or more of `responsive-web`, `chat`, `hybrid-chat` (a blueprint without it is read as `responsive-web`; `ios`, `android`, `macos`, `windows` are future and refused). Each modality expands to size classes, inputs and AI roles, so `rulesFor({ modalities })` returns its rules. Build with the components for the app's modalities:
 
 | Modality | Shell | Build with | Rule families | Size classes; inputs; AI roles |
 |----------|-------|------------|---------------|-------------------------------|
@@ -333,7 +308,7 @@ With several modalities, the app is an `<AppShell>` whose destinations are Home 
 
 ### Interaction and screen rules
 
-How screens fit together and behave: navigation by size, modals, safeguards, states and emphasis (FEAT-008). Each rule has an ID that the blueprint check and the audit report use. The loop: **plan** the app in its blueprint, `docs/ux-builder/blueprint/app.blueprint.json` (`npx ux-builder-blueprint init`) from the recipes, **check** it (`npx ux-builder-blueprint check`, or the MCP tool `check_blueprint`) until it has no errors, **build** from the patterns it names, then **lint** and **audit**. Rules apply by size class, input (`coarse` touch, `fine` pointer) and context (`app`, or an embedded `view`), never by device. Get the rules for a target with `rulesFor()` from `@ux-builder/ui/blueprint` or the MCP tool `get_rules`; the full rules, recipes and blueprint schema are in `catalogue.json` (`interaction`). To document every state, not only the happy path: `npx ux-builder-blueprint draw` writes each screen's interaction states (a Mermaid `stateDiagram-v2` and a table of what the user sees, the action available and the announcement), `wireframes` draws each declared state at each size class, and `propose` drafts HELIX's interaction-state-diagram, wireframe, screen-flow and user-journey-map documents (as patches where the installed HELIX defines those types, as drafts in its output where not).
+How screens fit together and behave: navigation by size, modals, safeguards, states and emphasis (FEAT-008). Each rule has an ID that the blueprint check and the audit report use. The loop: **plan** the app in its blueprint, `docs/ux-builder/blueprint/app.blueprint.json` (`npx ux-builder-blueprint init`) from the recipes, **check** it (`npx ux-builder-blueprint check`) until it has no errors, **build** from the patterns it names, then **lint** and **audit**. Rules apply by size class, input (`coarse` touch, `fine` pointer) and context (`app`, or an embedded `view`), never by device. Get the rules for a target with `rulesFor()` from `@ux-builder/ui/blueprint`; the full rules, recipes and blueprint schema are in `catalogue.json` (`interaction`). To document every state, not only the happy path: `npx ux-builder-blueprint draw` writes each screen's interaction states (a Mermaid `stateDiagram-v2` and a table of what the user sees, the action available and the announcement), `wireframes` draws each declared state at each size class, and `propose` drafts HELIX's interaction-state-diagram, wireframe, screen-flow and user-journey-map documents (as patches where the installed HELIX defines those types, as drafts in its output where not).
 
 | Rule | Applies | Checked by | Statement |
 |------|---------|------------|-----------|
@@ -651,7 +626,7 @@ Recipes (tested combinations of patterns for a job):
 
 ### AI and agent screens
 
-Declare each screen's AI role in the blueprint: a screen where AI generates content, converses or acts has `ai` in its blueprint, for example `"ai": { "roles": ["agent"], "acts": true, "highImpactActions": [{ "label": "Pay", "approval": "each" }] }`. The roles are `generative`, `assistant`, `agent`: `generative` for AI output inside an ordinary screen, `assistant` for a conversation, `agent` where the AI acts for the user. The AI rules apply by declared role and combine with the others, so an embedded agent view gets the view rules and the agent rules. Get them with `rulesFor({ aiRoles })` or `get_rules` with `aiRoles`; a target with no role gets no AI rule. The AI rules by role:
+Declare each screen's AI role in the blueprint: a screen where AI generates content, converses or acts has `ai` in its blueprint, for example `"ai": { "roles": ["agent"], "acts": true, "highImpactActions": [{ "label": "Pay", "approval": "each" }] }`. The roles are `generative`, `assistant`, `agent`: `generative` for AI output inside an ordinary screen, `assistant` for a conversation, `agent` where the AI acts for the user. The AI rules apply by declared role and combine with the others, so an embedded agent view gets the view rules and the agent rules. Get them with `rulesFor({ aiRoles })`; a target with no role gets no AI rule. The AI rules by role:
 
 - **generative**: `ai.disclose`, `ai.not-a-person`, `ai.capabilities`, `ai.fallback`, `ai.stop`, `ai.correct`, `ai.dismiss`, `ai.uncertainty`, `ai.improve-request`, `ai.consent`, `ai.feedback`, `ai.notify-changes`, `ai.inclusive`, `ai.user-initiates`
 - **assistant**: `ai.disclose`, `ai.not-a-person`, `ai.capabilities`, `ai.starters`, `ai.stop`, `ai.correct`, `ai.sources`, `ai.uncertainty`, `ai.improve-request`, `ai.consent`, `ai.feedback`, `ai.memory-visible`, `ai.notify-changes`, `ai.inclusive`, `genui.renderable`, `genui.review-prefill`, `genui.keep-input`, `genui.history`, `ai.user-initiates`, `card.actions-few`, `card.wrap`, `card.input-label`, `card.input-error`, `card.heading`, `card.columns-few`, `card.narrow-first`, `card.reading-order`, `card.image-alt`, `card.image-transparent`, `card.action-titles`, `card.no-hidden-inputs`, `card.version`, `card.sparingly`, `card.high-impact-marked`
