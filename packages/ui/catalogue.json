@@ -20019,6 +20019,14 @@
       "alias0": null
     },
     {
+      "name": "--piq-field-focus-bg",
+      "path": "field.focus-bg",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Fill while the field has focus",
+      "alias0": null
+    },
+    {
       "name": "--piq-field-focus-offset",
       "path": "field.focus-offset",
       "group": "field",
@@ -20049,6 +20057,14 @@
       "tier": "component",
       "purpose": "Minimum height",
       "alias0": "--field-height"
+    },
+    {
+      "name": "--piq-field-hint-fg",
+      "path": "field.hint-fg",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Hint text",
+      "alias0": null
     },
     {
       "name": "--piq-field-invalid-shadow",
@@ -20099,12 +20115,36 @@
       "alias0": "--field-label-transform"
     },
     {
+      "name": "--piq-field-message-font-size",
+      "path": "field.message-font-size",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Size of the hint and the error",
+      "alias0": null
+    },
+    {
+      "name": "--piq-field-multi-radius",
+      "path": "field.multi-radius",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Corner radius of a multi-line field",
+      "alias0": null
+    },
+    {
       "name": "--piq-field-padding-x",
       "path": "field.padding-x",
       "group": "field",
       "tier": "component",
       "purpose": "Horizontal padding",
       "alias0": "--field-pad-x"
+    },
+    {
+      "name": "--piq-field-placeholder-fg",
+      "path": "field.placeholder-fg",
+      "group": "field",
+      "tier": "component",
+      "purpose": "Example text in an empty field",
+      "alias0": null
     },
     {
       "name": "--piq-field-radius",
@@ -20451,6 +20491,30 @@
       "alias0": "--notice-border-width"
     },
     {
+      "name": "--piq-notice-error-tone",
+      "path": "notice.error-tone",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "Colour of an error notice",
+      "alias0": null
+    },
+    {
+      "name": "--piq-notice-info-tone",
+      "path": "notice.info-tone",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "Colour of an information notice",
+      "alias0": null
+    },
+    {
+      "name": "--piq-notice-message-font-size",
+      "path": "notice.message-font-size",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "Size of the message under the title",
+      "alias0": null
+    },
+    {
       "name": "--piq-notice-radius",
       "path": "notice.radius",
       "group": "notice",
@@ -20467,12 +20531,36 @@
       "alias0": "--notice-stripe"
     },
     {
+      "name": "--piq-notice-success-tone",
+      "path": "notice.success-tone",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "Colour of a success notice",
+      "alias0": null
+    },
+    {
       "name": "--piq-notice-tone-mix",
       "path": "notice.tone-mix",
       "group": "notice",
       "tier": "component",
       "purpose": "Share of the tone colour in the fill",
       "alias0": "--notice-tint"
+    },
+    {
+      "name": "--piq-notice-warning-on",
+      "path": "notice.warning-on",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "The mark on a warning notice's colour",
+      "alias0": null
+    },
+    {
+      "name": "--piq-notice-warning-tone",
+      "path": "notice.warning-tone",
+      "group": "notice",
+      "tier": "component",
+      "purpose": "Colour of a warning notice",
+      "alias0": null
     },
     {
       "name": "--piq-page-header-gap",
@@ -21059,6 +21147,22 @@
       "alias0": "--switch-width"
     },
     {
+      "name": "--piq-table-bg",
+      "path": "table.bg",
+      "group": "table",
+      "tier": "component",
+      "purpose": "Fill behind the rows",
+      "alias0": null
+    },
+    {
+      "name": "--piq-table-border",
+      "path": "table.border",
+      "group": "table",
+      "tier": "component",
+      "purpose": "Edge around the whole table",
+      "alias0": null
+    },
+    {
       "name": "--piq-table-cell-padding-x",
       "path": "table.cell-padding-x",
       "group": "table",
@@ -21147,6 +21251,14 @@
       "alias0": "--table-head-transform"
     },
     {
+      "name": "--piq-table-radius",
+      "path": "table.radius",
+      "group": "table",
+      "tier": "component",
+      "purpose": "Corner radius of the whole table",
+      "alias0": null
+    },
+    {
       "name": "--piq-table-row-border",
       "path": "table.row-border",
       "group": "table",
@@ -21176,6 +21288,30 @@
       "group": "table",
       "tier": "component",
       "purpose": "Fill of alternate rows (`transparent` when ruled)",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tabs-count-bg",
+      "path": "tabs.count-bg",
+      "group": "tabs",
+      "tier": "component",
+      "purpose": "Fill of a tab's count",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tabs-count-fg",
+      "path": "tabs.count-fg",
+      "group": "tabs",
+      "tier": "component",
+      "purpose": "Words of a tab's count",
+      "alias0": null
+    },
+    {
+      "name": "--piq-tabs-count-font-size",
+      "path": "tabs.count-font-size",
+      "group": "tabs",
+      "tier": "component",
+      "purpose": "Size of a tab's count",
       "alias0": null
     },
     {
@@ -21439,7 +21575,7 @@
     "version": 1,
     "limits": {
       "compactDestinations": 5,
-      "lineLength": 80
+      "lineLength": 75
     },
     "aiRoles": [
       "generative",
@@ -21469,6 +21605,7 @@
         "ruleFamilies": [
           "nav",
           "layout",
+          "container",
           "modal",
           "action",
           "feedback",
@@ -21924,8 +22061,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "layout.any-orientation",
@@ -21961,8 +22097,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "layout.key-content-first",
@@ -22166,6 +22301,36 @@
           "H4 Consistency and standards"
         ],
         "status": "proposed"
+      },
+      {
+        "id": "layout.carousel-not-essential",
+        "title": "Nothing essential is only in a carousel",
+        "statement": "Nothing people need appears only in a carousel; it is also reachable elsewhere on the page or in navigation.",
+        "rationale": "People often pass over carousels, and rarely see what comes after the first slide.",
+        "scope": "Carousels.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "layout.carousel-not-essential"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "NN/g: Carousel Usability",
+            "url": "https://www.nngroup.com/articles/designing-effective-carousels/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "layout.key-content-first"
+        ],
+        "heuristics": [
+          "H6 Recognition rather than recall",
+          "H1 Visibility of system status"
+        ]
       },
       {
         "id": "modal.only-when-needed",
@@ -22414,8 +22579,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "modal.no-arrival-popup",
@@ -22544,8 +22708,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "action.no-double-submit",
@@ -22594,8 +22757,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "action.distinct-names",
@@ -22646,8 +22808,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "action.verb-labels",
@@ -22782,7 +22943,7 @@
       {
         "id": "action.looks-clickable",
         "title": "Interactive things look interactive",
-        "statement": "Buttons look like buttons and links look like links (colour plus underline or another non-colour cue in body text), and non-interactive elements such as badges and headings do not look clickable.",
+        "statement": "Buttons look like buttons and links look like links (colour plus underline or another non-colour cue in body text), except that a link that is the main step on a page may look like a button, and non-interactive elements such as badges and headings do not look clickable.",
         "rationale": "Flat, unmarked controls make people hunt for what they can do; clickable-looking decoration wastes clicks.",
         "scope": "All screens. Applies to: Buttons, links, cards, badges",
         "checks": [
@@ -22945,6 +23106,177 @@
         "status": "proposed"
       },
       {
+        "id": "action.link-or-button",
+        "title": "Links go somewhere, buttons do something",
+        "statement": "Going somewhere is a link and doing something is a button, and each is built as the matching element, even when a link that is the main step on a page is styled as a button.",
+        "rationale": "A button that only changes the address cannot be opened in a new tab or copied, and a screen reader announces the wrong thing.",
+        "scope": "Links, buttons, clickable cards and rows.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "action.link-or-button"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "lint",
+            "id": "action.link-or-button"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "GOV.UK Design System: Button",
+            "url": "https://design-system.service.gov.uk/components/button/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "nav.links-not-menus"
+        ],
+        "takesPrecedenceOver": [
+          "action.looks-clickable"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
+        "id": "action.fab-main-only",
+        "title": "A floating action button is for the one main action",
+        "statement": "A floating action button is only for a screen's single most important constructive action, such as creating something. There is at most one per screen; it is never used for deleting or for minor actions, and it never covers content or controls.",
+        "rationale": "It floats over everything else, so it draws attention from the rest of the screen and can hide what is under it.",
+        "scope": "Floating action buttons and their menus.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "action.fab-main-only"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "action.fab-main-only"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Material Design 3: Floating action buttons",
+            "url": "https://m3.material.io/components/floating-action-button/guidelines",
+            "licence": "google-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "emphasis.one-primary"
+        ],
+        "heuristics": [
+          "H8 Aesthetic and minimalist design",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "action.split-button-safe-default",
+        "title": "A split button leads with the safe, common action",
+        "statement": "The visible half of a split button is its most common and safest action, and its menu holds only variants of that action. A destructive or unrelated action never goes in the menu.",
+        "rationale": "The two halves sit side by side, so a slip should never cost more than a repeat.",
+        "scope": "Split buttons.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "action.split-button-safe-default"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Material Design 3: Split buttons",
+            "url": "https://m3.material.io/components/split-button/guidelines",
+            "licence": "google-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "action.destructive-styled"
+        ],
+        "heuristics": [
+          "H5 Error prevention",
+          "H4 Consistency and standards"
+        ]
+      },
+      {
+        "id": "action.menu-contents",
+        "title": "Menus hold extras, not the main action",
+        "statement": "An action needed for the screen's main task is visible, not only inside a menu. Menus group related actions, and destructive ones come last, after a divider.",
+        "rationale": "An action inside a menu is found only by people who think to look there.",
+        "scope": "Menu buttons, action menus, overflow menus.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "action.menu-contents"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "action.menu-contents"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Material Design 3: Menus",
+            "url": "https://m3.material.io/components/menus/guidelines",
+            "licence": "google-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "action.destructive-styled"
+        ],
+        "heuristics": [
+          "H6 Recognition rather than recall",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "action.chip-roles",
+        "title": "A row of chips does one job",
+        "statement": "One row of chips does one job: assist, filter, input or suggestion. Chips never replace the primary button.",
+        "rationale": "Chips look alike whatever they do, so mixing jobs in a row makes the result of a tap hard to predict.",
+        "scope": "Chips.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "action.chip-roles"
+          }
+        ],
+        "severity": "info",
+        "sources": [
+          {
+            "title": "Material Design 3: Chips",
+            "url": "https://m3.material.io/components/chips/guidelines",
+            "licence": "google-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P6",
+        "dependsOn": [
+          "emphasis.one-primary"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H6 Recognition rather than recall"
+        ]
+      },
+      {
         "id": "feedback.status-in-place",
         "title": "Show status where it belongs",
         "statement": "Show the status of something next to it, passively; interrupt with an alert only for critical, actionable information.",
@@ -23033,8 +23365,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H9 Help users recognise, diagnose and recover from errors"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "feedback.offline-state",
@@ -23414,6 +23745,84 @@
         "status": "proposed"
       },
       {
+        "id": "feedback.right-channel",
+        "title": "Each message uses one channel",
+        "statement": "Each message uses one channel, chosen by urgency and place: beside the item when it is about that item, a notice for the result of an action, a toast only for a passing confirmation, and a dialog only when work cannot go on. The same message never appears twice on a screen, except an error summary that links to its fields. A confirmation dialog is a decision, not a message, and stays allowed.",
+        "rationale": "Repeated or badly placed messages are ignored, and the important ones with them.",
+        "scope": "Toasts, notices, callouts, error summaries, dialogs and notifications.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "feedback.right-channel"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "GOV.UK Design System: Notification banner",
+            "url": "https://design-system.service.gov.uk/components/notification-banner/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "NN/g: Indicators, Validations, and Notifications",
+            "url": "https://www.nngroup.com/articles/indicators-validations-notifications/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "feedback.toast-transient-only"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H8 Aesthetic and minimalist design"
+        ]
+      },
+      {
+        "id": "feedback.badge-needs-attention",
+        "title": "A badge means something needs the person",
+        "statement": "A badge marks something real that is new or needs the person. It clears once seen or dealt with, and is never used to draw people to promotions or features.",
+        "rationale": "A badge that never clears, or that advertises, teaches people to ignore every badge.",
+        "scope": "Count badges, dot badges, app icon badges.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "feedback.badge-needs-attention"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "journey",
+            "id": "badge-clears"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Apple HIG: Notifications",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/notifications",
+            "licence": "apple-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "NN/g: Indicators, Validations, and Notifications",
+            "url": "https://www.nngroup.com/articles/indicators-validations-notifications/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "feedback.status-in-place"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H8 Aesthetic and minimalist design"
+        ]
+      },
+      {
         "id": "loading.show-something",
         "title": "Show something while content loads",
         "statement": "Show placeholder content, such as a skeleton, as soon as a region starts loading; never leave it blank.",
@@ -23467,6 +23876,42 @@
         ],
         "heuristics": [
           "H1 Visibility of system status"
+        ]
+      },
+      {
+        "id": "loading.by-duration",
+        "title": "Loading feedback matches the wait",
+        "statement": "An empty area shows a skeleton as soon as it starts loading. A loading indicator for an action appears only after about 1 second. Anything expected to take more than 10 seconds shows progress and a way to cancel.",
+        "rationale": "A spinner that flashes for a moment distracts, and a long wait with no progress looks like a failure.",
+        "scope": "Loading indicators, skeletons, progress bars.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "loading.by-duration"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "loading.by-duration"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "NN/g: Response Times: The 3 Important Limits",
+            "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "loading.show-something"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H3 User control and freedom"
         ]
       },
       {
@@ -23733,8 +24178,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.motion-alternative",
@@ -23761,8 +24205,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.no-surprise-change",
@@ -23804,8 +24247,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.single-key-shortcuts",
@@ -23832,8 +24274,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.hover-content",
@@ -23869,8 +24310,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.keyboard-all",
@@ -23918,8 +24358,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.visible-label",
@@ -23967,8 +24406,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.example-not-value",
@@ -24024,8 +24462,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.focus-order",
@@ -24061,8 +24498,7 @@
         "heuristics": [
           "H4 Consistency and standards",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.label-in-name",
@@ -24098,8 +24534,7 @@
         "heuristics": [
           "H4 Consistency and standards",
           "H2 Match between system and the real world"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.name-role-state",
@@ -24141,8 +24576,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.simple-pointer",
@@ -24184,8 +24618,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "input.file-upload-clear",
@@ -24311,9 +24744,81 @@
         "status": "proposed"
       },
       {
+        "id": "input.segmented-few",
+        "title": "A segmented control switches a few views",
+        "statement": "A segmented control switches between two to five views or filters of the same content, with short noun labels. Different sections use tabs, and more than five options use a dropdown.",
+        "rationale": "Segmented controls and tabs look alike; keeping one job for each lets people predict what a press will change.",
+        "scope": "Segmented controls, content switchers.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "input.segmented-few"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "input.segmented-few"
+          }
+        ],
+        "severity": "info",
+        "sources": [
+          {
+            "title": "Carbon Design System: Content switcher",
+            "url": "https://carbondesignsystem.com/components/content-switcher/usage/",
+            "licence": "Apache-2.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P6",
+        "dependsOn": [
+          "form.choice-control"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H6 Recognition rather than recall"
+        ]
+      },
+      {
+        "id": "input.slider-approximate",
+        "title": "A slider is for rough values",
+        "statement": "A slider is for a rough value in a modest range, and always has a number field beside it. A stepper is for small changes, and its value can also be typed.",
+        "rationale": "An exact value is hard to set by dragging, above all by touch.",
+        "scope": "Sliders, steppers.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "input.slider-approximate"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "input.slider-approximate"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Carbon Design System: Slider",
+            "url": "https://carbondesignsystem.com/components/slider/usage/",
+            "licence": "Apache-2.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "input.simple-pointer"
+        ],
+        "heuristics": [
+          "H7 Flexibility and efficiency of use",
+          "H5 Error prevention"
+        ]
+      },
+      {
         "id": "text.line-length",
         "title": "Keep lines of prose readable",
-        "statement": "Keep running text to at most 80 characters per line, 40 to 60 where possible, by limiting the measure rather than shrinking the type.",
+        "statement": "Keep running text to 45 to 75 characters per line, about 66 where possible, by limiting the measure rather than shrinking the type. On a narrow screen lines may be shorter.",
         "rationale": "Long lines make it hard to find the start of the next one.",
         "checks": [
           {
@@ -24388,8 +24893,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.heading-order",
@@ -24431,8 +24935,7 @@
         "heuristics": [
           "H4 Consistency and standards",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.link-purpose",
@@ -24484,8 +24987,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.no-images-of-text",
@@ -24521,8 +25023,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.not-sensory-only",
@@ -24558,8 +25059,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H2 Match between system and the real world"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.readable-size",
@@ -24601,8 +25101,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.page-title",
@@ -24638,8 +25137,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.spacing-adjustable",
@@ -24675,8 +25173,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "text.generated-plain",
@@ -26689,6 +27186,113 @@
         ]
       },
       {
+        "id": "ai.no-emotional-pressure",
+        "title": "The AI lets people leave",
+        "statement": "The AI never uses guilt, neediness, fear of missing out or an ignored goodbye to keep someone in a conversation. A goodbye ends it.",
+        "rationale": "Emotional pressure at the moment of leaving works on people even when they notice it, and it costs their trust.",
+        "when": {
+          "aiRole": [
+            "generative",
+            "assistant",
+            "agent"
+          ]
+        },
+        "checks": [
+          {
+            "kind": "review",
+            "id": "ai.no-emotional-pressure"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "De Freitas et al.: Emotional manipulation by AI companions",
+            "url": "https://arxiv.org/abs/2508.19258",
+            "licence": "CC-BY-4.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "ai.declared"
+        ],
+        "heuristics": [
+          "H3 User control and freedom"
+        ]
+      },
+      {
+        "id": "ai.no-flattery",
+        "title": "The AI does not flatter",
+        "statement": "The AI does not agree or praise to please. It says when it disagrees, or when the evidence points the other way.",
+        "rationale": "People act on what they are told; agreement meant only to please leads them to poor decisions.",
+        "when": {
+          "aiRole": [
+            "generative",
+            "assistant",
+            "agent"
+          ]
+        },
+        "checks": [
+          {
+            "kind": "review",
+            "id": "ai.no-flattery"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Kran et al.: DarkBench, benchmarking dark patterns in large language models",
+            "url": "https://arxiv.org/abs/2503.10728",
+            "licence": "CC-BY-4.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "ai.declared"
+        ],
+        "heuristics": [
+          "H2 Match between system and the real world",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "ai.commercial-interest",
+        "title": "The AI says when its maker gains",
+        "statement": "When the AI recommends something its maker or a partner profits from, it says so beside the recommendation, and does not rank it higher for that reason.",
+        "rationale": "A recommendation reads as neutral advice unless the interest behind it is shown.",
+        "when": {
+          "aiRole": [
+            "generative",
+            "assistant",
+            "agent"
+          ]
+        },
+        "checks": [
+          {
+            "kind": "review",
+            "id": "ai.commercial-interest"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Kran et al.: DarkBench, benchmarking dark patterns in large language models",
+            "url": "https://arxiv.org/abs/2503.10728",
+            "licence": "CC-BY-4.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "ai.declared"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
         "id": "card.actions-few",
         "title": "A card has few primary actions",
         "statement": "A card offers few primary actions, usually one to three and never more than six.",
@@ -27409,8 +28013,7 @@
         "heuristics": [
           "H7 Flexibility and efficiency of use",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "nav.consistent-placement",
@@ -27452,8 +28055,7 @@
         "heuristics": [
           "H4 Consistency and standards",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "nav.consistent-help",
@@ -27495,8 +28097,7 @@
         "heuristics": [
           "H10 Help and documentation",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "nav.back-works",
@@ -27832,6 +28433,54 @@
           "H3 User control and freedom"
         ],
         "status": "proposed"
+      },
+      {
+        "id": "nav.tabs-peers",
+        "title": "Tabs hold parallel sections",
+        "statement": "Tabs hold parallel sections of one subject that people view one at a time. They are not used for steps in order, for content people need to compare, or as the main navigation of an app, and tabs are never put inside tabs.",
+        "rationale": "Content behind another tab is out of sight, so comparing it or following it in order means remembering it.",
+        "scope": "Tabs within a page.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "nav.tabs-peers"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "nav.tabs-peers"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "GOV.UK Design System: Tabs",
+            "url": "https://design-system.service.gov.uk/components/tabs/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Carbon Design System: Tabs",
+            "url": "https://carbondesignsystem.com/components/tabs/usage/",
+            "licence": "Apache-2.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "NN/g: Tabs, Used Right",
+            "url": "https://www.nngroup.com/articles/tabs-used-right/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "nav.where-am-i"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H6 Recognition rather than recall"
+        ]
       },
       {
         "id": "screen.details-asked",
@@ -28869,8 +29518,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "theme.focus-ring",
@@ -28929,8 +29577,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "theme.small-text-floor",
@@ -28983,8 +29630,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "theme.name-kept",
@@ -29910,8 +30556,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "audit.every-screen",
@@ -30027,8 +30672,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "notify.relevant-batched",
@@ -30201,8 +30845,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "review.apply-then-record",
@@ -30238,8 +30881,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "review.carry-derived",
@@ -30590,8 +31232,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.genuine-reviews",
@@ -30624,8 +31265,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.honest-urgency",
@@ -30664,8 +31304,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.no-confirmshaming",
@@ -30713,8 +31352,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.plain-opt-in",
@@ -30762,8 +31400,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.reject-as-easy",
@@ -30815,8 +31452,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.total-price-upfront",
@@ -30864,8 +31500,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.extras-opt-in",
@@ -30911,8 +31546,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.private-by-default",
@@ -30954,8 +31588,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.account-deletion",
@@ -31003,8 +31636,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H10 Help and documentation"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.cancel-as-easy",
@@ -31052,8 +31684,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H4 Consistency and standards"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.trial-reminder",
@@ -31101,8 +31732,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H3 User control and freedom"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "trust.no-nagging",
@@ -31170,6 +31800,407 @@
         "status": "proposed"
       },
       {
+        "id": "trust.refuse-deceptive",
+        "title": "Deceptive designs are not built",
+        "statement": "When a request would deceive, pressure or trap people, the agent does not build it, whoever asks. It names the pattern, says who it harms, offers an honest alternative and records the exchange.",
+        "rationale": "A builder that produces a dark pattern on request spreads it to everyone who uses the app.",
+        "scope": "Every request made to ux-builder, at any stage.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.refuse-deceptive"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "guide",
+            "id": "trust-refuse-deceptive"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "EU Digital Services Act, Art. 25: online interface design",
+            "url": "https://www.eu-digital-services-act.com/Digital_Services_Act_Article_25.html",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "heuristics": [
+          "H5 Error prevention",
+          "H3 User control and freedom"
+        ]
+      },
+      {
+        "id": "trust.equal-choice",
+        "title": "Declining is as easy as accepting",
+        "statement": "Wherever people are asked to accept an offer, upgrade, permission, data sharing or paid extra, declining is as easy to see, read and press as accepting, and the close button is visible at once. Ordinary actions such as Save and Cancel keep the primary and secondary styles.",
+        "rationale": "Making one answer louder than the other steers people into choices they did not mean to make.",
+        "scope": "Offers, upgrades, permission requests, data sharing, paid extras.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.equal-choice"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "trust-choice-equal"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "EU Digital Services Act, Art. 25: online interface design",
+            "url": "https://www.eu-digital-services-act.com/Digital_Services_Act_Article_25.html",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "theme.applied"
+        ],
+        "takesPrecedenceOver": [
+          "emphasis.one-primary"
+        ],
+        "heuristics": [
+          "H3 User control and freedom",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "trust.no-forced-action",
+        "title": "People are not forced into something unrelated",
+        "statement": "People are never made to do something unrelated to their goal to continue, such as sharing contacts, agreeing to marketing, installing an app or inviting others. Each consent is asked separately.",
+        "rationale": "Consent given to get past a barrier is not a real choice.",
+        "scope": "Any task; sign-up, checkout and onboarding above all.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.no-forced-action"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "blueprint",
+            "id": "trust.no-forced-action"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "flow.reachable"
+        ],
+        "heuristics": [
+          "H3 User control and freedom",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "trust.no-obstruction",
+        "title": "The way out is as easy as the way in",
+        "statement": "Leaving, getting a refund, downgrading, opting out or reaching a person takes no more steps than the opposite action, and is found where people would look. One confirmation step to prevent accidental loss is allowed.",
+        "rationale": "Barriers on the way out keep people who no longer want to be there, and cost trust when they notice.",
+        "scope": "Accounts, plans, orders, preferences and support.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.no-obstruction"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "journey",
+            "id": "trust-exit-path"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "EU Digital Services Act, Art. 25: online interface design",
+            "url": "https://www.eu-digital-services-act.com/Digital_Services_Act_Article_25.html",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "flow.reachable"
+        ],
+        "heuristics": [
+          "H3 User control and freedom",
+          "H7 Flexibility and efficiency of use"
+        ]
+      },
+      {
+        "id": "trust.recurring-disclosed",
+        "title": "Recurring charges are clear before they start",
+        "statement": "Before any recurring charge starts, with or without a trial, the amount, how often it is charged, the renewal date and how to cancel appear beside the button that agrees to it.",
+        "rationale": "People who did not know a charge would repeat were never really asked.",
+        "scope": "Subscriptions, memberships and other recurring payments.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.recurring-disclosed"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "journey",
+            "id": "trust-recurring-notice"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "15 U.S.C. 8403: negative option marketing on the internet",
+            "url": "https://www.law.cornell.edu/uscode/text/15/8403",
+            "licence": "public-domain",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "flow.reachable"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "trust.comparable-options",
+        "title": "Plans and products can be compared",
+        "statement": "Where an app offers a choice of plans or products, they can be compared on the same facts, in the same units and period, on one screen. The cheapest or free option is never hidden.",
+        "rationale": "Options described in different terms push people to the one that is promoted rather than the one that fits.",
+        "scope": "Pricing pages, plan pickers, product lists.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.comparable-options"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "data.readable-formats"
+        ],
+        "heuristics": [
+          "H6 Recognition rather than recall",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
+        "id": "trust.honest-price-claims",
+        "title": "Discounts and free offers are real",
+        "statement": "A discount or 'was' price reflects a price really charged, and savings are calculated from it. Nothing says 'free' if payment is needed. Anything bought with points, credits or tokens also shows its price in real money.",
+        "rationale": "An invented saving or a hidden price makes people spend on a false understanding.",
+        "scope": "Prices, discounts, free offers, virtual currency.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.honest-price-claims"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "16 CFR 233.1 (FTC): former price comparisons",
+            "url": "https://www.law.cornell.edu/cfr/text/16/233.1",
+            "licence": "public-domain",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "16 CFR 251.1 (FTC): use of the word \"free\"",
+            "url": "https://www.law.cornell.edu/cfr/text/16/251.1",
+            "licence": "public-domain",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "trust.total-price-upfront"
+        ],
+        "heuristics": [
+          "H2 Match between system and the real world",
+          "H5 Error prevention"
+        ]
+      },
+      {
+        "id": "trust.no-disguise",
+        "title": "Nothing pretends to be something else",
+        "statement": "Nothing pretends to be something else: no advert drawn as a control, no fake system alert, no false notification badge, and no close button that opens an offer.",
+        "rationale": "A disguised control turns a careful press into one the person never chose.",
+        "scope": "All screens.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.no-disguise"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "trust-no-disguise"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "trust.ads-labelled"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
+        "id": "trust.no-compulsion",
+        "title": "Nothing is built to keep people hooked",
+        "statement": "No feature is built to keep people using the product against their interest. The next item does not play by default, feeds have natural stopping points, and no streak or reward is lost as a penalty for stopping.",
+        "rationale": "Designs that work on compulsion take time and attention people did not choose to give.",
+        "scope": "Feeds, media, games, rewards, notifications.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.no-compulsion"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "trust-no-autoplay-next"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "Deceptive Patterns: types of deceptive pattern",
+            "url": "https://www.deceptive.design/types",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "European Commission: guidelines on the protection of minors under the DSA",
+            "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "takesPrecedenceOver": [
+          "nav.infinite-scroll-safe"
+        ],
+        "heuristics": [
+          "H3 User control and freedom"
+        ]
+      },
+      {
+        "id": "trust.protect-children",
+        "title": "Children are protected",
+        "statement": "When children are likely to use the product, there is no pressure to buy, no advertising targeted at them, privacy settings start private, and explanations are plain enough for them to follow.",
+        "rationale": "Children are less able to spot persuasion or to judge what they are giving away.",
+        "scope": "Products that children are likely to use.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "trust.protect-children"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "blueprint",
+            "id": "trust.protect-children"
+          }
+        ],
+        "severity": "error",
+        "sources": [
+          {
+            "title": "European Commission: guidelines on the protection of minors under the DSA",
+            "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "EU Digital Services Act, Art. 28: online protection of minors",
+            "url": "https://www.eu-digital-services-act.com/Digital_Services_Act_Article_28.html",
+            "licence": "publisher-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "16 CFR 312.4 (COPPA Rule): notices are clear and understandable",
+            "url": "https://www.law.cornell.edu/cfr/text/16/312.4",
+            "licence": "public-domain",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P1",
+        "dependsOn": [
+          "trust.private-by-default"
+        ],
+        "heuristics": [
+          "H2 Match between system and the real world",
+          "H5 Error prevention"
+        ]
+      },
+      {
         "id": "media.captions",
         "title": "Video has captions and audio has a transcript",
         "statement": "Every video with speech or meaningful sound has accurate captions, and every audio-only recording has a transcript. Auto-generated captions are reviewed before publishing.",
@@ -31194,8 +32225,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "media.image-alt",
@@ -31240,8 +32270,7 @@
         "heuristics": [
           "H2 Match between system and the real world",
           "H6 Recognition rather than recall"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "media.no-autoplay-sound",
@@ -31280,8 +32309,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "color.not-alone",
@@ -31323,13 +32351,12 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "color.red-reserved",
         "title": "Red is reserved for errors, warnings and destruction",
-        "statement": "Red, and hues close to it, is used only for errors, critical warnings and destructive actions. If the theme's brand primary is red, primary buttons, links, selection and focus use a non-red token instead, and the theme keeps a separate danger colour that is clearly distinct from the brand.",
+        "statement": "Red, and hues close to it, is used only for errors, critical warnings, destructive actions and low scores (data.score-bands). If the theme's brand primary is red, primary buttons, links, selection and focus use a non-red token instead, and the theme keeps a separate danger colour that is clearly distinct from the brand.",
         "rationale": "People read red as 'stop, something is wrong, or this will delete something'. A red Save button or a red selected row makes routine actions look dangerous and real errors invisible among them.",
         "scope": "Any screen; especially themes whose brand colour is red. Applies to: Buttons, links, selection, status, alerts",
         "checks": [
@@ -31510,8 +32537,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "motion.no-flashing",
@@ -31541,8 +32567,7 @@
         "heuristics": [
           "H8 Aesthetic and minimalist design",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "motion.pause-control",
@@ -31584,8 +32609,7 @@
         "heuristics": [
           "H3 User control and freedom",
           "H8 Aesthetic and minimalist design"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "data.chart-alternative",
@@ -31627,8 +32651,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H1 Visibility of system status"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "data.readable-formats",
@@ -31822,6 +32845,195 @@
         "status": "proposed"
       },
       {
+        "id": "data.marker-one-meaning",
+        "title": "Each kind of marker keeps one meaning",
+        "statement": "Each kind of marker keeps one job across the app: a status pill for state, a tag for a category or warning, an info pill for a neutral fact, and a level tag for an assessment level. An item shows as few as it needs, and none looks clickable unless it is.",
+        "rationale": "Markers look alike, so people learn them only when each always means the same thing.",
+        "scope": "Status pills, tags, info pills, level tags, status icons.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "data.marker-one-meaning"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "GOV.UK Design System: Tag",
+            "url": "https://design-system.service.gov.uk/components/tag/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Carbon Design System: Tag",
+            "url": "https://carbondesignsystem.com/components/tag/usage/",
+            "licence": "Apache-2.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "color.status-consistent"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H8 Aesthetic and minimalist design"
+        ]
+      },
+      {
+        "id": "data.right-collection",
+        "title": "The collection fits what people do with it",
+        "statement": "A table is used to compare items by the same facts, a list to find one item among many, and cards to browse items of mixed content. Cards are not used where people need to scan or compare.",
+        "rationale": "Cards take more room and put the same fact in a different place each time, which makes comparing slow.",
+        "scope": "Tables, lists, card and image grids.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "data.right-collection"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "NN/g: Cards: UI-Component Definition",
+            "url": "https://www.nngroup.com/articles/cards-component/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "NN/g: Data Tables: Four Major User Tasks",
+            "url": "https://www.nngroup.com/articles/data-tables/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "data.table-scannable"
+        ],
+        "heuristics": [
+          "H7 Flexibility and efficiency of use",
+          "H6 Recognition rather than recall"
+        ]
+      },
+      {
+        "id": "data.table-narrow",
+        "title": "Tables adapt to small screens",
+        "statement": "On a compact screen a table keeps the columns that identify and compare, and moves the rest to a detail view or becomes a list. If it must scroll sideways, only the table scrolls and its first column stays visible.",
+        "rationale": "A table squeezed or cut off on a phone loses which row is which.",
+        "when": {
+          "sizeClass": [
+            "compact"
+          ]
+        },
+        "scope": "Data tables on compact screens.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "data.table-narrow"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "data.table-narrow"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "WCAG 2.2: Understanding SC 1.4.10 Reflow (data tables)",
+            "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+            "licence": "W3C",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P3",
+        "dependsOn": [
+          "theme.reflow"
+        ],
+        "heuristics": [
+          "H6 Recognition rather than recall",
+          "H7 Flexibility and efficiency of use"
+        ]
+      },
+      {
+        "id": "data.figure-in-context",
+        "title": "Headline figures show what they mean",
+        "statement": "Every headline figure shows its unit and its period. It also shows what it is compared with, and when it was last updated, where those exist and matter to the decision.",
+        "rationale": "A number alone cannot be judged as good, bad or current.",
+        "scope": "Stat tiles, gauges, progress rings, summary cards.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "data.figure-in-context"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "ux-builder rules workbook: owner decisions, 24 Dec 2026",
+            "url": "https://github.com/DocumentDrivenDX/ux-builder/tree/main/guidelines/workbook",
+            "licence": "own",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "NN/g: Dashboards: making charts and graphs easier to understand",
+            "url": "https://www.nngroup.com/articles/dashboards-preattentive/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "data.readable-formats"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
+        "id": "data.score-bands",
+        "title": "Scores are coloured by their value",
+        "statement": "A score is coloured by its value, never with one colour per chart: low red, medium yellow, and high the theme's high-score colour (Arctic in the Synaptiq themes). The number and its band are always written in words too.",
+        "rationale": "Colour by value lets people find the weak areas at a glance, and the words keep it readable without colour.",
+        "scope": "Gauges, score charts, level meters, score summary cards.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "data.score-bands"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "data.score-bands"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "ux-builder rules workbook: owner decisions, 24 Dec 2026",
+            "url": "https://github.com/DocumentDrivenDX/ux-builder/tree/main/guidelines/workbook",
+            "licence": "own",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "color.not-alone",
+          "color.red-reserved"
+        ],
+        "takesPrecedenceOver": [
+          "color.status-consistent"
+        ],
+        "heuristics": [
+          "H1 Visibility of system status",
+          "H4 Consistency and standards"
+        ]
+      },
+      {
         "id": "form.field-errors",
         "title": "Errors appear at the field and say how to fix them",
         "statement": "A validation error is shown next to its field, in text as well as colour, says what is wrong and how to fix it, and is announced to assistive technology. When validation runs is covered by form.validate-on-leave.",
@@ -31868,8 +33080,7 @@
         "heuristics": [
           "H9 Help users recognise, diagnose and recover from errors",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "form.input-type",
@@ -31905,8 +33116,7 @@
         "heuristics": [
           "H5 Error prevention",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "form.no-reentry",
@@ -31952,8 +33162,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H7 Flexibility and efficiency of use"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "form.error-summary",
@@ -32659,8 +33868,7 @@
         "heuristics": [
           "H6 Recognition rather than recall",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "auth.timeout-warned",
@@ -32702,8 +33910,7 @@
         "heuristics": [
           "H1 Visibility of system status",
           "H5 Error prevention"
-        ],
-        "status": "proposed"
+        ]
       },
       {
         "id": "auth.password-rules-upfront",
@@ -32803,7 +34010,7 @@
       {
         "id": "auth.recovery-path",
         "title": "Forgetting a password is easy to recover from",
-        "statement": "The sign-in screen has a visible 'Forgot password?' link. The reset link lasts long enough to use, works on another device, and after resetting, the person lands where they were going, signed in.",
+        "statement": "The sign-in screen has a visible 'Forgot password?' link. The reset link lasts long enough to use, works on another device, and after resetting, the person signs in with the new password and lands where they were going.",
         "rationale": "Password reset is one of the most used flows in any product; when it fails people abandon purchases or create duplicate accounts.",
         "scope": "Products with password sign-in. Applies to: Sign-in, password reset",
         "checks": [
@@ -33574,6 +34781,39 @@
         "status": "proposed"
       },
       {
+        "id": "help.disclosure-not-essential",
+        "title": "Nothing essential is folded away",
+        "statement": "Content that most people need, and any error, price or consequence, is never folded away. A disclosure holds detail that only some people want, and its summary line says what is inside.",
+        "rationale": "People do not open what they do not know they need, so folded-away content is missed.",
+        "scope": "Disclosures, accordions, Show more.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "help.disclosure-not-essential"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "GOV.UK Design System: Details",
+            "url": "https://design-system.service.gov.uk/components/details/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "GOV.UK Design System: Accordion",
+            "url": "https://design-system.service.gov.uk/components/accordion/",
+            "licence": "OGL-3.0",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P3",
+        "heuristics": [
+          "H6 Recognition rather than recall",
+          "H1 Visibility of system status"
+        ]
+      },
+      {
         "id": "onboarding.skippable",
         "title": "Onboarding is short, skippable and can be found again",
         "statement": "Intro tours and carousels can be skipped from the first screen, take no more than a few steps and can be replayed from help. Teaching happens in context, when the person first meets a feature, rather than up front.",
@@ -33660,6 +34900,60 @@
         "status": "proposed"
       },
       {
+        "id": "platform.system-surfaces-native",
+        "title": "System surfaces belong to native apps",
+        "statement": "Home-screen widgets, controls, snippets, live activities, edit menus and action sheets are designed only for a native app, and use the system's own. A web app never draws an imitation of them.",
+        "rationale": "An imitation behaves differently from the real one, and breaks what people expect of their device.",
+        "scope": "Widgets, controls, snippets, live activities, edit menus, action sheets.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "platform.system-surfaces-native"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "blueprint",
+            "id": "platform.system-surfaces-native"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Apple HIG: Widgets",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/widgets",
+            "licence": "apple-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Apple HIG: Live Activities",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+            "licence": "apple-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Apple HIG: Action sheets",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets",
+            "licence": "apple-terms",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "ux-builder rules workbook: owner decisions, 24 Dec 2026",
+            "url": "https://github.com/DocumentDrivenDX/ux-builder/tree/main/guidelines/workbook",
+            "licence": "own",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "platform.native-conventions"
+        ],
+        "heuristics": [
+          "H4 Consistency and standards",
+          "H2 Match between system and the real world"
+        ]
+      },
+      {
         "id": "perf.vitals-budget",
         "title": "Pages meet a speed budget on ordinary devices",
         "statement": "On a mid-range phone and a typical mobile connection, the main content appears within 2.5 seconds (LCP) and the page responds to input within 200 ms (INP) for at least 75% of visits. The budget is checked before release.",
@@ -33702,6 +34996,78 @@
           "H7 Flexibility and efficiency of use"
         ],
         "status": "proposed"
+      },
+      {
+        "id": "container.right-surface",
+        "title": "Use the lightest surface that fits",
+        "statement": "Use the lightest surface that does the job: a popover for a little more about one thing, a sheet for detail that needs the page beside it, a dialog for one short decision, and a page for anything with several steps or complex choices.",
+        "rationale": "A surface heavier than the task hides the page people are working from; one too light for it cramps the work and loses it by accident.",
+        "scope": "Popovers, side sheets, bottom sheets, dialogs and full-screen dialogs.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "container.right-surface"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "Carbon Design System: Modal",
+            "url": "https://carbondesignsystem.com/components/modal/usage/",
+            "licence": "Apache-2.0",
+            "wording": "paraphrased"
+          },
+          {
+            "title": "Apple HIG: Modality",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/modality",
+            "licence": "apple-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "modal.only-when-needed"
+        ],
+        "heuristics": [
+          "H3 User control and freedom",
+          "H8 Aesthetic and minimalist design"
+        ]
+      },
+      {
+        "id": "container.card-one-target",
+        "title": "A clickable card leads to one place",
+        "statement": "A clickable card leads to one place. Any second action sits apart from the card's main target, has its own label, and is never nested inside another control.",
+        "rationale": "Nested targets cause wrong taps and are announced as one confusing control by screen readers.",
+        "scope": "Cards, item cards, recommendation cards.",
+        "checks": [
+          {
+            "kind": "review",
+            "id": "container.card-one-target"
+          }
+        ],
+        "plannedChecks": [
+          {
+            "kind": "audit",
+            "id": "container.card-one-target"
+          }
+        ],
+        "severity": "warning",
+        "sources": [
+          {
+            "title": "NN/g: Cards: UI-Component Definition",
+            "url": "https://www.nngroup.com/articles/cards-component/",
+            "licence": "nngroup-terms",
+            "wording": "paraphrased"
+          }
+        ],
+        "priority": "P5",
+        "dependsOn": [
+          "action.looks-clickable"
+        ],
+        "heuristics": [
+          "H5 Error prevention",
+          "H4 Consistency and standards"
+        ]
       }
     ],
     "recipes": [

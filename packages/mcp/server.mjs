@@ -118,7 +118,8 @@ export function answerSummary(result, cat) {
         if (knownComponents.has(v)) components.add(v);
         if (knownRecipes.has(v) && /^(id|recipe|recipes)$/.test(key ?? "")) recipes.add(v);
       } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
-      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, k);
+      // A rule named only as one that another rule takes precedence over was not returned itself.
+      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "takesPrecedenceOver") walk(x, k);
     };
     walk(data);
   } else {

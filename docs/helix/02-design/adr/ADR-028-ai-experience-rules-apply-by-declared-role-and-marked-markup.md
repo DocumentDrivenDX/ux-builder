@@ -75,6 +75,9 @@ citation (SD-005 *Sources*). Three questions arise:
    (`genui.*`).
 5. **Warnings first.** Every AI check is a warning, in the blueprint as
    well as the audit, for at least one minor release (as ADR-025 decision 4).
+   *[Amended 2026-12-24, owner]* One rule is an error from the start:
+   `ai.no-emotional-pressure`. It has no automated check, so a reviewer
+   records the verdict.
 6. **Voice is linted.** `ux-builder/ai-neutral-voice` in the SDK's ESLint
    plugin warns on copy that presents the AI as a person or as the actor.
    Strings can opt out for a deliberate persona.
