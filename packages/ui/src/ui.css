@@ -740,6 +740,8 @@
 /* The edge is an outline drawn over the cells, so it takes no room and the last
    row's rule does not double it. */
 .piq-table-wrap { overflow-x: auto; border-radius: var(--piq-table-radius, 0); background: var(--piq-table-bg, transparent); outline: var(--piq-table-border, 0 none); outline-offset: -1px; }
+/* A wrapper that scrolls takes keyboard focus; its edge must not hide the ring. */
+.piq-table-wrap:focus-visible { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); }
 .piq-table {
   width: 100%;
   border-collapse: collapse;

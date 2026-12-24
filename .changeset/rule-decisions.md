@@ -1,6 +1,7 @@
 ---
 "@ux-builder/ui": minor
 "@ux-builder/audit": patch
+"@ux-builder/mcp": patch
 ---
 
 34 new interaction rules (334 in all), decided one by one by the owner on 24 December 2026. 13 are against dark patterns:
@@ -13,3 +14,5 @@ The 62 proposed safety (P1) and accessibility (P2) rules are now accepted. Rewor
 in after a reset, as OWASP advises), `action.looks-clickable` (a page's main link may look like a button),
 `color.red-reserved` (low scores may be red) and `text.line-length`: 45 to 75 characters. The audit's `line-length` check now
 warns above 75 characters a line, not 80.
+
+The MCP trace no longer counts a rule that is only named in another rule's precedence.

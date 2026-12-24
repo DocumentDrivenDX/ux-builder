@@ -461,7 +461,9 @@
 .piq-collection__fields { display: grid; gap: var(--piq-space-1); min-inline-size: 0; }
 .piq-collection__primary { margin: 0; color: var(--piq-color-text-strong); font-weight: var(--piq-font-weight-strong); overflow-wrap: anywhere; }
 .piq-collection__field { margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); overflow-wrap: anywhere; }
-.piq-collection__table-wrap { display: none; overflow-x: auto; }
+.piq-collection__table-wrap { display: none; overflow-x: auto; border-radius: var(--piq-table-radius, 0); background: var(--piq-table-bg, transparent); outline: var(--piq-table-border, 0 none); outline-offset: -1px; }
+/* A wrapper that scrolls takes keyboard focus; its edge must not hide the ring. */
+.piq-collection__table-wrap:focus-visible { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); }
 .piq-collection__table tr[data-selected] { background: var(--piq-nav-item-selected-bg); }
 .piq-collection__table [data-priority="false"] { display: none; }
 .piq-collection__select,
