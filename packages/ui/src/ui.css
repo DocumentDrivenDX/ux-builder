@@ -241,9 +241,10 @@
   color: var(--piq-color-text-strong);
   font: var(--piq-font-weight-regular) var(--piq-font-size-body) / var(--piq-line-height-body) var(--piq-font-body);
 }
-.piq-field__input::placeholder { color: var(--piq-color-text-muted); opacity: 1; }
+.piq-field__input::placeholder { color: var(--piq-field-placeholder-fg, var(--piq-color-text-muted)); opacity: 1; }
 .piq-field__input:hover:not(:disabled) { border-bottom-color: var(--piq-field-border-hover, var(--piq-color-border)); }
 .piq-field__input:focus-visible {
+  background-color: var(--piq-field-focus-bg, var(--piq-field-bg, var(--piq-color-surface)));
   outline: var(--piq-field-focus-outline, var(--piq-focus-ring));
   outline-offset: var(--piq-field-focus-offset, var(--piq-focus-offset));
   box-shadow: var(--piq-field-focus-shadow, none);
@@ -253,8 +254,8 @@
   border-color: var(--piq-state-closed);
   box-shadow: var(--piq-field-invalid-shadow, none);
 }
-.piq-field__hint { color: var(--piq-color-text-muted); font-size: var(--piq-font-size-label); }
-.piq-field__error { color: var(--piq-state-closed); font-size: var(--piq-font-size-label); }
+.piq-field__hint { color: var(--piq-field-hint-fg, var(--piq-color-text-muted)); font-size: var(--piq-field-message-font-size, var(--piq-font-size-label)); }
+.piq-field__error { color: var(--piq-state-closed); font-size: var(--piq-field-message-font-size, var(--piq-font-size-label)); }
 
 /* ---------------------------------------------------------------- checkbox */
 
@@ -303,6 +304,7 @@
 .piq-field__input--multi {
   min-height: calc(var(--piq-field-height, var(--piq-button-height)) * 2);
   padding-block: var(--piq-space-2);
+  border-radius: var(--piq-field-multi-radius, var(--piq-field-radius, var(--piq-radius-control)));
   resize: vertical;
 }
 
@@ -557,7 +559,8 @@
    the stripe, the tint and the tinted edge all come from it, so a theme
    chooses the anatomy and the tone chooses the hue. */
 .piq-notice {
-  --_tone: var(--piq-color-structure);
+  --_tone: var(--piq-notice-info-tone, var(--piq-color-structure));
+  --_on: var(--piq-color-surface);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--piq-space-1) var(--piq-space-3);
@@ -570,9 +573,9 @@
   color: var(--piq-color-text);
 }
 .piq-notice--accent { --_tone: var(--piq-color-accent); }
-.piq-notice--success { --_tone: var(--piq-state-live); }
-.piq-notice--warning { --_tone: var(--piq-state-limited); }
-.piq-notice--error { --_tone: var(--piq-state-closed); }
+.piq-notice--success { --_tone: var(--piq-notice-success-tone, var(--piq-state-live)); }
+.piq-notice--warning { --_tone: var(--piq-notice-warning-tone, var(--piq-state-limited)); --_on: var(--piq-notice-warning-on, var(--piq-color-surface)); }
+.piq-notice--error { --_tone: var(--piq-notice-error-tone, var(--piq-state-closed)); }
 .piq-notice__mark {
   display: grid;
   place-items: center;
@@ -581,11 +584,11 @@
   margin-top: 0.15em;
   border-radius: 50%;
   background: var(--_tone);
-  color: var(--piq-color-surface);
+  color: var(--_on);
   font: var(--piq-font-weight-strong) var(--piq-font-size-label) / 1 var(--piq-font-body);
 }
 .piq-notice__title { margin: 0; color: var(--piq-color-text-strong); font-weight: var(--piq-font-weight-strong); }
-.piq-notice__body { grid-column: 2; margin: 0; }
+.piq-notice__body { grid-column: 2; margin: 0; font-size: var(--piq-notice-message-font-size, inherit); }
 
 /* ------------------------------------------------------------------- toast */
 
@@ -734,7 +737,9 @@
 
 /* -------------------------------------------------------------- data table */
 
-.piq-table-wrap { overflow-x: auto; }
+/* The edge is an outline drawn over the cells, so it takes no room and the last
+   row's rule does not double it. */
+.piq-table-wrap { overflow-x: auto; border-radius: var(--piq-table-radius, 0); background: var(--piq-table-bg, transparent); outline: var(--piq-table-border, 0 none); outline-offset: -1px; }
 .piq-table {
   width: 100%;
   border-collapse: collapse;
@@ -955,8 +960,9 @@ th[aria-sort="descending"] .piq-table__arrow { opacity: 1; }
 .piq-tabs__count {
   padding-inline: var(--piq-space-2);
   border-radius: var(--piq-pill-radius, var(--piq-radius-control));
-  background: var(--piq-color-surface-sunken);
-  font-size: var(--piq-font-size-small);
+  background: var(--piq-tabs-count-bg, var(--piq-color-surface-sunken));
+  color: var(--piq-tabs-count-fg, inherit);
+  font-size: var(--piq-tabs-count-font-size, var(--piq-font-size-small));
   font-variant-numeric: tabular-nums;
 }
 .piq-tabs__panel { padding-block: var(--piq-space-4); }

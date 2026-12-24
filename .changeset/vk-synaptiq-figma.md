@@ -1,0 +1,16 @@
+---
+"@ux-builder/tokens": minor
+"@ux-builder/ui": minor
+---
+
+vk-synaptiq matches the Synaptiq Design System in Figma again.
+
+- Fields: a soft 1px edge, the surface as their fill while focused, 16px corners when multi-line, quieter example text, and
+  hints and errors at 18px.
+- Tables: 20px text in 62px rows, 18px sentence-case column names, white rows and an edge with 8px corners.
+- Notices take the status colours (blue, green, Amber, Lava), with an Iron mark on Amber.
+- Secondary buttons have an outline of 3:1 or more in light; menus 8px above and below their rows; counts are 14px, and a
+  tab's count is the count badge.
+- Headings use Zilla Slab's real SemiBold; the browser was thickening the 500 weight.
+
+New optional tokens under `field`, `notice`, `tabs` and `table` (CONTRACT-001); a theme that sets none looks as before.
