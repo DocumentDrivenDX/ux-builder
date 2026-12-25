@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/theme.schema.json",
-  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, edgeless fields, Arctic titles and the Synaptiq icon library. One red only (owner, 2026-12-10): Lava, for warnings, errors and destructive actions; links, labels and selection are Arctic.",
+  "$description": "Copy of synaptiq to adjust on the vk/adjustments branch. Synaptiq: the Synaptiq brand on its own anatomy, reverse-engineered from synaptiq.ai (HubSpot theme CSS, read 2026-10-06: Quicksand body, Lust and Museo Slab headings, 3px calls to action, #F7F6F7 fields) and the Synaptiq Design System (tokens, 2-4px radii, Soil-tinted shadows, ALL-CAPS captions tracked 0.08em, no gradients). Licensed faces are replaced by the brand guide's own Google alternates. Atlas's look (2026-11-19): wider spacing, pill controls, a major-second type scale from a 20px body, 20px card corners, fields with a soft edge, Arctic titles and the Synaptiq icon library. One red only (owner, 2026-12-10): Lava, for warnings, errors and destructive actions; links, labels and selection are Arctic.",
   "name": "vk-synaptiq",
   "title": "vk-Synaptiq",
   "brand": "vk-synaptiq",
@@ -32,7 +32,8 @@
         "source": "bundled",
         "weights": [
           300,
-          500
+          500,
+          600
         ],
         "license": "OFL-1.1"
       },
@@ -122,40 +123,44 @@
       "space": {
         "1": {
           "$value": "8px",
-          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "8px, the half step for closely related items (theme.spacing-grid), in px so it stays put at any text size."
         },
         "2": {
           "$value": "8px",
-          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "8px, the half step for closely related items (theme.spacing-grid), in px so it stays put at any text size."
         },
         "3": {
           "$value": "16px",
-          "$description": "Atlas: 16px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "4": {
-          "$value": "24px",
-          "$description": "Atlas: 24px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$value": "32px",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "5": {
           "$value": "32px",
-          "$description": "Atlas: 32px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "6": {
           "$value": "48px",
-          "$description": "Atlas: 48px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "48px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "7": {
           "$value": "64px",
-          "$description": "Atlas: 64px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "64px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "8": {
           "$value": "80px",
-          "$description": "Atlas: 80px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "80px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
+        },
+        "gutter-compact": {
+          "$value": "{space.3}",
+          "$description": "16px page margins on a phone; the default, space.4, is 32px here and would leave too little room."
         }
       },
       "size": {
         "measure": {
-          "$value": "65ch"
+          "$value": "56ch"
         },
         "content-form": {
           "$value": "45rem",
@@ -227,8 +232,8 @@
           "$description": "Small buttons are 32px high (Figma library, 2026-11-19); the SDK default is 26px."
         },
         "padding-x": {
-          "$value": "1.6875rem",
-          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+          "$value": "{space.4}",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 27px."
         },
         "font-weight": {
           "$value": "{font-weight.strong}"
@@ -264,8 +269,8 @@
           "$value": "{color.accent}"
         },
         "secondary-border": {
-          "$value": "1px solid {color.highlight}",
-          "$description": "Arctic outline at rest and on hover, as in the Figma library (2026-11-25); the deepened-Arctic label names the button."
+          "$value": "1px solid color-mix(in srgb, {color.accent} 57%, {color.highlight})",
+          "$description": "Arctic, 57% of the way to the accent (#7190A8), for 3:1 on white and on the page (Figma color/control-edge, 2026-12-23)."
         },
         "ghost-fg": {
           "$value": "{color.accent}",
@@ -321,8 +326,8 @@
           "$value": "999px"
         },
         "font-size": {
-          "$value": "0.7734rem",
-          "$description": "Atlas: 0.6875rem at Atlas's former 18px root, kept at the 16px root (12.375px)."
+          "$value": "0.875rem",
+          "$description": "14px, in a 22px badge (Figma library's Count badge)."
         }
       },
       "tag": {
@@ -386,30 +391,44 @@
       },
       "field": {
         "height": {
-          "$value": "44px"
+          "$value": "{button.height}",
+          "$description": "48px, the same height as a button, so the two line up side by side (theme.control-sizes-aligned; owner, 2026-12-25); was 44px."
         },
         "padding-x": {
-          "$value": "0.9844rem",
-          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+          "$value": "{space.3}",
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 15.75px."
         },
         "bg": {
           "$value": "{color.surface-sunken}",
           "$description": "The site's form fields sit on #F7F6F7."
         },
+        "focus-bg": {
+          "$value": "{color.surface}",
+          "$description": "The field turns to the surface while it has focus (Figma library)."
+        },
+        "placeholder-fg": {
+          "$value": "{color.text-subtle}",
+          "$description": "The example text is quieter than an answer (Figma library): 5.2:1 in light, 7.6:1 in dark."
+        },
         "border": {
-          "$value": "0 solid transparent",
-          "$description": "No edge (Atlas, 2026-11-19): the darker bottom edge read as a drop shadow; the grey fill marks the field."
+          "$value": "1px solid color-mix(in srgb, {color.text-subtle} 37.6%, {color.border})",
+          "$description": "A soft 1px edge, #AAAAAA, kept under 3:1 by choice (owner, 2026-12-23; Figma color/field-edge); replaces no edge."
         },
         "border-bottom": {
-          "$value": "0 solid transparent",
-          "$description": "No edge (Atlas)."
+          "$value": "{field.border}",
+          "$description": "The same edge on every side."
         },
         "radius": {
           "$value": "{pill.radius}",
-          "$description": "One-line inputs are pills (Atlas); multi-line inputs keep 20px corners in the app."
+          "$description": "One-line inputs are pills (Atlas); multi-line inputs have their own corners, field.multi-radius."
+        },
+        "multi-radius": {
+          "$value": "16px",
+          "$description": "16px corners on a multi-line field (owner, 2026-11-19; Figma radius/field-multi)."
         },
         "border-hover": {
-          "$value": "{color.text-muted}"
+          "$value": "color-mix(in srgb, {color.text-subtle} 37.6%, {color.border})",
+          "$description": "The edge does not change on hover: a darker bottom edge read as a drop shadow (Atlas, 2026-11-19)."
         },
         "focus-outline": {
           "$value": "2px solid {color.accent}"
@@ -421,8 +440,15 @@
           "$value": "none"
         },
         "invalid-shadow": {
-          "$value": "inset 0 0 0 2px {state.closed}",
-          "$description": "A 2px red edge on an invalid field (Figma library, 2026-11-19); was 1px."
+          "$value": "inset 0 0 0 1px {state.closed}",
+          "$description": "With the field's own 1px edge, a 2px red edge on an invalid field (Figma library, 2026-11-19)."
+        },
+        "hint-fg": {
+          "$value": "{color.text-subtle}"
+        },
+        "message-font-size": {
+          "$value": "{font-size.small}",
+          "$description": "Hints and errors at 18px (Figma library); were 14px."
         },
         "label-fg": {
           "$value": "{color.text-muted}"
@@ -530,8 +556,8 @@
           "$value": "{color.surface}"
         },
         "padding-y": {
-          "$value": "0.2813rem",
-          "$description": "Atlas: 0.25rem at Atlas's former 18px root, kept at the 16px root (4.5px)."
+          "$value": "{space.1}",
+          "$description": "8px above and below the rows (Figma library)."
         },
         "item-height": {
           "$value": "40px"
@@ -551,8 +577,8 @@
       },
       "choice-picker": {
         "height": {
-          "$value": "max(40px, 2.5rem)",
-          "$description": "40px, growing with the text size."
+          "$value": "calc({button.height} - 2px)",
+          "$description": "Each option is 46px, so with its 1px outline the control is 48px, the same height as buttons and fields (theme.control-sizes-aligned; owner, 2026-12-25); options were 40px."
         },
         "radius": {
           "$value": "{pill.radius}",
@@ -573,8 +599,8 @@
           "$description": "None: the chosen segment's pill is the only division (Atlas)."
         },
         "padding-x": {
-          "$value": "1.125rem",
-          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+          "$value": "{space.3}",
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 18px."
         },
         "option-bg": {
           "$value": "transparent"
@@ -609,8 +635,8 @@
           "$value": "1px solid {color.border}"
         },
         "padding": {
-          "$value": "1.6875rem",
-          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+          "$value": "{space.4}",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 27px."
         }
       },
       "notice": {
@@ -633,6 +659,26 @@
         },
         "tone-mix": {
           "$value": "10%"
+        },
+        "info-tone": {
+          "$value": "{color.status-info}",
+          "$description": "The status colours, as in the Figma library; were the pills' state colours."
+        },
+        "success-tone": {
+          "$value": "{color.status-positive}"
+        },
+        "warning-tone": {
+          "$value": "{color.status-caution}"
+        },
+        "warning-on": {
+          "$value": "{color.on-primary-fill}",
+          "$description": "The mark on Amber is Iron: white would be 1.8:1."
+        },
+        "error-tone": {
+          "$value": "{color.status-negative}"
+        },
+        "message-font-size": {
+          "$value": "{font-size.small}"
         }
       },
       "toast": {
@@ -686,18 +732,20 @@
       },
       "table": {
         "font-size": {
-          "$value": "0.9844rem",
-          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+          "$value": "{font-size.body}",
+          "$description": "20px, as the page's text (Figma library); was 15.75px."
         },
         "row-height": {
-          "$value": "48px"
+          "$value": "62px",
+          "$description": "A line of text with 16px above and below (Figma library); was 48px."
         },
         "header-height": {
-          "$value": "44px"
+          "$value": "35px",
+          "$description": "51px with the cell's 8px above and below (Figma library); was 44px, 60px in all."
         },
         "cell-padding-x": {
-          "$value": "1.125rem",
-          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+          "$value": "{space.3}",
+          "$description": "16px (Figma library)."
         },
         "cell-padding-y": {
           "$value": "0"
@@ -706,23 +754,23 @@
           "$value": "{color.surface-sunken}"
         },
         "header-fg": {
-          "$value": "{color.text-muted}"
+          "$value": "{color.text-strong}"
         },
         "header-font-size": {
-          "$value": "{font-size.label}"
+          "$value": "{font-size.small}",
+          "$description": "18px in sentence case (Figma library); was 14px capitals."
         },
         "header-font-weight": {
           "$value": "{font-weight.strong}"
         },
         "header-letter-spacing": {
-          "$value": "0.08em"
+          "$value": "normal"
         },
         "header-text-transform": {
-          "$value": "uppercase"
+          "$value": "none"
         },
         "header-border": {
-          "$value": "2px solid {color.border}",
-          "$description": "The design system's 2px rule."
+          "$value": "1px solid {color.border}"
         },
         "row-hover-bg": {
           "$value": "color-mix(in srgb, {color.text-strong} 2.5%, color-mix(in srgb, {color.surface-sunken} 75%, {color.surface}))",
@@ -731,6 +779,17 @@
         "row-stripe-bg": {
           "$value": "color-mix(in srgb, {color.surface-sunken} 75%, {color.surface})",
           "$description": "Alternate rows a grey 25% lighter than the header row's (Atlas)."
+        },
+        "border": {
+          "$value": "1px solid {color.border}",
+          "$description": "An edge around the whole table (Figma library)."
+        },
+        "radius": {
+          "$value": "{radius.control}"
+        },
+        "bg": {
+          "$value": "{color.surface}",
+          "$description": "Rows sit on the surface, whatever the page behind them (Figma library)."
         }
       },
       "progress": {
@@ -750,7 +809,7 @@
         },
         "gap": {
           "$value": "{space.3}",
-          "$description": "Atlas: 16px under a page title, on the 8-16-24-32-48-64-80 scale (was 20px, off the scale)."
+          "$description": "16px under a page title, on the 16px grid (theme.spacing-grid)."
         }
       },
       "icon": {
@@ -767,6 +826,18 @@
         "bar-height": {
           "$value": "4.5rem",
           "$description": "Atlas: 4rem at Atlas's former 18px root, kept at the 16px root (72px)."
+        }
+      },
+      "tabs": {
+        "count-bg": {
+          "$value": "{badge.bg}",
+          "$description": "A tab's count is the Count badge (Figma library)."
+        },
+        "count-fg": {
+          "$value": "{badge.fg}"
+        },
+        "count-font-size": {
+          "$value": "{badge.font-size}"
         }
       }
     },
@@ -838,6 +909,21 @@
           "info-edge": {
             "$value": "{color.highlight}",
             "$description": "In dark, a 1px Arctic edge around the Iron info pill, the one near-black fill, which would vanish on the dark grounds (1.0 to 1.3:1); Arctic is 7.2:1 on Iron and 9.1:1 on Blackwood (owner, 2026-12-11)."
+          }
+        },
+        "field": {
+          "border": {
+            "$value": "1px solid color-mix(in srgb, {color.text-subtle} 32.5%, {color.border})",
+            "$description": "#616161, as a card's edge in dark (Figma color/field-edge)."
+          },
+          "border-hover": {
+            "$value": "color-mix(in srgb, {color.text-subtle} 32.5%, {color.border})"
+          }
+        },
+        "button": {
+          "secondary-border": {
+            "$value": "1px solid {color.highlight}",
+            "$description": "Arctic as it is, already over 3:1 on dark."
           }
         }
       }

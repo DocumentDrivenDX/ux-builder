@@ -501,6 +501,14 @@
       "tier": "component",
       "css0": "field-radius"
     },
+    "field.multi-radius": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.placeholder-fg": {
+      "tier": "component",
+      "css0": null
+    },
     "field.chevron": {
       "tier": "component",
       "css0": null
@@ -1215,6 +1223,66 @@
     },
     "radius.diagram-node": {
       "tier": "role",
+      "css0": null
+    },
+    "field.focus-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.hint-fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "field.message-font-size": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.info-tone": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.success-tone": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.warning-tone": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.warning-on": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.error-tone": {
+      "tier": "component",
+      "css0": null
+    },
+    "notice.message-font-size": {
+      "tier": "component",
+      "css0": null
+    },
+    "tabs.count-bg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tabs.count-fg": {
+      "tier": "component",
+      "css0": null
+    },
+    "tabs.count-font-size": {
+      "tier": "component",
+      "css0": null
+    },
+    "table.border": {
+      "tier": "component",
+      "css0": null
+    },
+    "table.radius": {
+      "tier": "component",
+      "css0": null
+    },
+    "table.bg": {
+      "tier": "component",
       "css0": null
     }
   }

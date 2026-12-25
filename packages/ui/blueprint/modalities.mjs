@@ -13,7 +13,7 @@ export const MODALITIES = {
     aiRoles: [],
     shell: "AppShell with an empty Home screen",
     components: ["@ux-builder/ui", "@ux-builder/ui/patterns"],
-    ruleFamilies: ["nav", "layout", "modal", "action", "feedback", "loading", "screen", "emphasis", "input", "text", "view", "pattern", "flow", "journey", "theme", "form", "data", "search", "auth", "help", "onboarding", "notify", "perf", "platform", "color", "motion", "media", "trust"],
+    ruleFamilies: ["nav", "layout", "container", "modal", "action", "feedback", "loading", "screen", "emphasis", "input", "text", "view", "pattern", "flow", "journey", "theme", "form", "data", "search", "auth", "help", "onboarding", "notify", "perf", "platform", "color", "motion", "media", "trust"],
     widths: [390, 768, 1280],
   },
   chat: {

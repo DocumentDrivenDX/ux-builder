@@ -53,7 +53,7 @@ export const FIXES = {
   "modal-contract": "Give the dialog a title (aria-labelledby its heading), a Close or Cancel button, and close it on Escape; the SDK's Dialog does all three.",
   "one-primary-action": "Keep one primary button in each region or dialog; make the others secondary.",
   "nav-per-breakpoint": "Use the SDK's AppShell: a bottom bar of up to five destinations when narrow, a standing rail or side navigation when wide.",
-  "line-length": "Limit the measure of prose, for example with max-inline-size: 70ch.",
+  "line-length": "Limit the measure of prose, for example with max-inline-size: 52ch.",
   "ai-disclose": "Label AI-made content as such: the Conversation's disclosure, or data-piq-ai-label on its region.",
   "ai-stop": "Offer Stop or Pause beside the AI's status while it works (the Conversation's composer does).",
   "ai-correct": "Offer Retry, Regenerate, Edit or Undo on AI-made content.",
@@ -138,7 +138,7 @@ export const sdkRulesIn = (page, uiCss) => page.evaluate((css) => {
    interaction limits, and axe. */
 export function prepare(cwd = process.cwd(), { contrast = true } = {}) {
   const files = sdkFiles(cwd);
-  return { ...files, limits: files.interaction?.limits ?? { compactDestinations: 5, lineLength: 80 }, axeSource: contrast !== false ? readFileSync(own.resolve("axe-core/axe.min.js"), "utf8") : null };
+  return { ...files, limits: files.interaction?.limits ?? { compactDestinations: 5, lineLength: 75 }, axeSource: contrast !== false ? readFileSync(own.resolve("axe-core/axe.min.js"), "utf8") : null };
 }
 
 /* The size-class checks, run in the page at the current width (SDK-20):
@@ -255,7 +255,7 @@ export function interactionChecks({ ignore, rules, limits, widths }) {
       const lines = Math.round(inner / lh);
       if (lines < 2) continue;
       const cpl = Math.round(t.length / lines);
-      if (cpl > limits.lineLength) add("line-length", e, `lines run to about ${cpl} characters; keep prose to ${limits.lineLength} or fewer (limit the measure, for example with max-inline-size: 70ch)`, { ruleId: "text.line-length", property: "characters-per-line", value: String(cpl) });
+      if (cpl > limits.lineLength) add("line-length", e, `lines run to about ${cpl} characters; keep prose to ${limits.lineLength} or fewer (limit the measure, for example with max-inline-size: 52ch)`, { ruleId: "text.line-length", property: "characters-per-line", value: String(cpl) });
     }
   }
   return findings;
