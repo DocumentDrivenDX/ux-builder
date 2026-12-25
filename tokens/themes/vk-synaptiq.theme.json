@@ -391,7 +391,8 @@
       },
       "field": {
         "height": {
-          "$value": "44px"
+          "$value": "{button.height}",
+          "$description": "48px, the same height as a button, so the two line up side by side (theme.control-sizes-aligned; owner, 2026-12-25); was 44px."
         },
         "padding-x": {
           "$value": "{space.3}",
