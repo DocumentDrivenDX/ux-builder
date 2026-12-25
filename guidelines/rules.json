@@ -8471,6 +8471,56 @@
       "status": "proposed"
     },
     {
+      "id": "theme.spacing-grid",
+      "title": "vk-synaptiq spaces in steps of 16",
+      "statement": "In the vk-synaptiq theme every gap, padding and margin, across and down, is a multiple of 16 px: 16, 32, 48, 64 or 80. The one half step, 8 px, is only for closely related items and tight insides, such as a label and its field, an icon and its words, buttons in a row, or a menu's top and bottom edge. Small marks (pills, tags, level meters) may be tighter inside. 24 px is not a step.",
+      "rationale": "One step size makes screens built by different people line up, and leaves little to choose: 8 px says these belong together, 16 px or more says they are separate.",
+      "scope": "The vk-synaptiq theme and apps that use it; other themes keep their own scale (layout.spacing-scale). Applies to: Spacing and padding tokens, and layout spacing in apps",
+      "checks": [
+        {
+          "kind": "review",
+          "id": "theme.spacing-grid"
+        },
+        {
+          "kind": "theme",
+          "id": "theme-spacing-grid"
+        }
+      ],
+      "plannedChecks": [
+        {
+          "kind": "audit",
+          "id": "theme-spacing-grid"
+        }
+      ],
+      "severity": "warning",
+      "sources": [
+        {
+          "title": "ux-builder vk-synaptiq theme: owner decision, 25 Dec 2026",
+          "url": "https://github.com/DocumentDrivenDX/ux-builder/blob/main/tokens/themes/vk-synaptiq.theme.json",
+          "licence": "own",
+          "wording": "paraphrased"
+        },
+        {
+          "title": "NN/g: Proximity Principle in Visual Design",
+          "url": "https://www.nngroup.com/articles/gestalt-proximity/",
+          "licence": "nngroup-terms",
+          "wording": "paraphrased"
+        }
+      ],
+      "priority": "P5",
+      "dependsOn": [
+        "theme.applied"
+      ],
+      "takesPrecedenceOver": [
+        "theme.density-levels",
+        "layout.spacing-scale"
+      ],
+      "heuristics": [
+        "H4 Consistency and standards",
+        "H8 Aesthetic and minimalist design"
+      ]
+    },
+    {
       "id": "theme.weights",
       "title": "Weights carry emphasis the same way in every appearance",
       "statement": "Strong text and table headers use weight 600 or more, primary button labels 500 or more, and the same weights are used in light and dark. If dark text looks too heavy, the theme lowers its tone, not its weight.",

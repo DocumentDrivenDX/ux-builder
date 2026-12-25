@@ -25,6 +25,7 @@ export const CHECKS = {
   "theme-dark-appearance": "theme.dark-appearance",
   "theme-weights": "theme.weights",
   "theme-families": "theme.families-limited",
+  "theme-spacing-grid": "theme.spacing-grid",
 };
 
 export const MARGIN = 4.7;          // theme.contrast-margin: "about 4.7:1 or more"
@@ -32,6 +33,9 @@ export const RING_CONTRAST = 3;     // theme.focus-ring
 export const TIER_STEP = 1.1;       // theme.text-tiers: neighbouring tiers at least 1.1:1 apart
 export const SURFACE_STEP = 1.25;   // theme.surface-separation
 export const DARK_SHADOW_ALPHA = 0.3; // theme.surface-separation: dark shadows "around 0.4 to 0.5"; 0.3 is the least that counts
+
+/* theme.spacing-grid: the themes that keep a spacing grid, and its step in px. Half a step is allowed, no other fraction. */
+export const SPACING_GRID = { "vk-synaptiq": 16 };
 
 const px = (v) => {
   const m = /^(-?\d*\.?\d+)(px|rem|em)?$/.exec(String(v ?? "").trim());
@@ -199,6 +203,21 @@ export function checkTheme({ light, dark }) {
     if (light[k] !== undefined && dark[k] !== undefined && String(light[k]) !== String(dark[k])) {
       out.push({ appearance: "dark", check: "theme-weights", key: `${k} light/dark`, message: `--${k} is ${light[k]} in light and ${dark[k]} in dark; the same weight in both (lower the tone, not the weight)` });
     }
+  }
+  return out;
+}
+
+/* Findings against a theme's spacing grid, on one appearance's tokens (spacing is the same in both). A theme with no
+   grid has none. Small marks (pills, tags) are tighter inside, and letter-spacing is type. */
+export function checkSpacing(theme, tokens) {
+  const step = SPACING_GRID[theme];
+  if (!step || !tokens) return [];
+  const out = [];
+  for (const [k, v] of Object.entries(tokens)) {
+    if (!/^piq-(?:space-|.*-(?:padding|gap|margin)(?:-[xy])?$)/.test(k) || /^piq-(?:pill|tag|badge)-/.test(k)) continue;
+    const n = px(v);
+    if (n === null) out.push({ check: "theme-spacing-grid", key: k, message: `--${k} is ${v}, not one length; multiples of ${step} px, or ${step / 2} px` });
+    else if (n % step !== 0 && n !== step / 2) out.push({ check: "theme-spacing-grid", key: k, message: `--${k} is ${n} px; multiples of ${step} px, or ${step / 2} px between closely related items` });
   }
   return out;
 }

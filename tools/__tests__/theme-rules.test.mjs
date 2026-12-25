@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { CHECKS, checkAppearance, checkTheme, isRed } from "../theme-rules.mjs";
+import { CHECKS, checkAppearance, checkSpacing, checkTheme, isRed } from "../theme-rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -102,6 +102,21 @@ describe("the theme checks", () => {
     assert.ok(f.some((x) => x.check === "theme-dark-appearance" && x.key === "piq-color-accent"));
     assert.ok(f.some((x) => x.check === "theme-dark-appearance" && x.key === "piq-shadow-card"));
     assert.ok(f.some((x) => x.check === "theme-weights" && x.key.startsWith("piq-font-weight-strong")));
+  });
+});
+
+describe("theme.spacing-grid", () => {
+  const keys = (theme, t) => checkSpacing(theme, t).map((f) => f.key);
+
+  test("vk-synaptiq spaces in 16s, with 8 as the half step", () => {
+    assert.deepEqual(keys("vk-synaptiq", { "piq-space-1": "8px", "piq-space-3": "1rem", "piq-card-padding": "32px", "piq-table-cell-padding-y": "0", "piq-page-header-gap": "16px" }), []);
+    assert.deepEqual(keys("vk-synaptiq", { "piq-space-4": "24px", "piq-field-padding-x": "15.75px", "piq-space-gutter-compact": "4px", "piq-menu-padding-y": "1em 2em" }),
+      ["piq-space-4", "piq-field-padding-x", "piq-space-gutter-compact", "piq-menu-padding-y"]);
+  });
+
+  test("small marks and letter-spacing are left alone, and so are themes with no grid", () => {
+    assert.deepEqual(keys("vk-synaptiq", { "piq-pill-padding": "0.3em 0.8em", "piq-tag-padding-x": "6px", "piq-letter-spacing-label": "0.08em", "piq-font-size-body": "20px" }), []);
+    assert.deepEqual(keys("vk-plain", { "piq-space-4": "20px" }), []);
   });
 });
 

@@ -123,35 +123,39 @@
       "space": {
         "1": {
           "$value": "8px",
-          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "8px, the half step for closely related items (theme.spacing-grid), in px so it stays put at any text size."
         },
         "2": {
           "$value": "8px",
-          "$description": "Atlas: 8px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "8px, the half step for closely related items (theme.spacing-grid), in px so it stays put at any text size."
         },
         "3": {
           "$value": "16px",
-          "$description": "Atlas: 16px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "4": {
-          "$value": "24px",
-          "$description": "Atlas: 24px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$value": "32px",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "5": {
           "$value": "32px",
-          "$description": "Atlas: 32px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "6": {
           "$value": "48px",
-          "$description": "Atlas: 48px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "48px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "7": {
           "$value": "64px",
-          "$description": "Atlas: 64px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "64px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
         },
         "8": {
           "$value": "80px",
-          "$description": "Atlas: 80px on the 8-16-24-32-48-64-80 scale, in px so it stays put at any text size."
+          "$description": "80px, on the 16px grid (theme.spacing-grid, 2026-12-25), in px so it stays put at any text size."
+        },
+        "gutter-compact": {
+          "$value": "{space.3}",
+          "$description": "16px page margins on a phone; the default, space.4, is 32px here and would leave too little room."
         }
       },
       "size": {
@@ -228,8 +232,8 @@
           "$description": "Small buttons are 32px high (Figma library, 2026-11-19); the SDK default is 26px."
         },
         "padding-x": {
-          "$value": "1.6875rem",
-          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+          "$value": "{space.4}",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 27px."
         },
         "font-weight": {
           "$value": "{font-weight.strong}"
@@ -390,8 +394,8 @@
           "$value": "44px"
         },
         "padding-x": {
-          "$value": "0.9844rem",
-          "$description": "Atlas: 0.875rem at Atlas's former 18px root, kept at the 16px root (15.75px)."
+          "$value": "{space.3}",
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 15.75px."
         },
         "bg": {
           "$value": "{color.surface-sunken}",
@@ -594,8 +598,8 @@
           "$description": "None: the chosen segment's pill is the only division (Atlas)."
         },
         "padding-x": {
-          "$value": "1.125rem",
-          "$description": "Atlas: 1rem at Atlas's former 18px root, kept at the 16px root (18px)."
+          "$value": "{space.3}",
+          "$description": "16px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 18px."
         },
         "option-bg": {
           "$value": "transparent"
@@ -630,8 +634,8 @@
           "$value": "1px solid {color.border}"
         },
         "padding": {
-          "$value": "1.6875rem",
-          "$description": "Atlas: 1.5rem at Atlas's former 18px root, kept at the 16px root (27px)."
+          "$value": "{space.4}",
+          "$description": "32px, on the 16px grid (theme.spacing-grid, 2026-12-25); was 27px."
         }
       },
       "notice": {
@@ -804,7 +808,7 @@
         },
         "gap": {
           "$value": "{space.3}",
-          "$description": "Atlas: 16px under a page title, on the 8-16-24-32-48-64-80 scale (was 20px, off the scale)."
+          "$description": "16px under a page title, on the 16px grid (theme.spacing-grid)."
         }
       },
       "icon": {
