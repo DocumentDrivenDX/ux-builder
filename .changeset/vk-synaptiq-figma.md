@@ -10,6 +10,7 @@ vk-synaptiq matches the Synaptiq Design System in Figma again.
   hints and errors at 18px.
 - Fields are 48px high (were 44px), the same as buttons, so the two line up side by side; multi-line fields start at 96px
   (were 88px).
+- Segmented controls are 48px high with their outline (were 42px), the same as buttons and fields.
 - Tables: 20px text in 62px rows, 18px sentence-case column names, white rows and an edge with 8px corners.
 - Notices take the status colours (blue, green, Amber, Lava), with an Iron mark on Amber.
 - Secondary buttons have an outline of 3:1 or more in light; menus 8px above and below their rows; counts are 14px, and a

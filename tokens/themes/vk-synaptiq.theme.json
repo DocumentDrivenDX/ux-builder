@@ -577,8 +577,8 @@
       },
       "choice-picker": {
         "height": {
-          "$value": "max(40px, 2.5rem)",
-          "$description": "40px, growing with the text size."
+          "$value": "calc({button.height} - 2px)",
+          "$description": "Each option is 46px, so with its 1px outline the control is 48px, the same height as buttons and fields (theme.control-sizes-aligned; owner, 2026-12-25); options were 40px."
         },
         "radius": {
           "$value": "{pill.radius}",
