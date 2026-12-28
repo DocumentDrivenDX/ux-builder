@@ -26,7 +26,7 @@ ddx:
 
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-19 | **Accepted** 2026-10-19; amended 2026-10-19 (CopilotKit excluded, no telemetry) | Operator; harness team as owner; legal counsel for the licence rules | ADR-011, ADR-013, ADR-016, ADR-017, ADR-020, ADR-021, CONTRACT-003, FEAT-007 | Medium |
+| 2026-10-19 | **Accepted** 2026-10-19; amended 2026-10-19 (CopilotKit excluded, no telemetry) and 2026-12-28 (no copyleft in what ships; the other exceptions approved by Erik LaBianca) | Operator; harness team as owner; legal counsel for the licence rules | ADR-011, ADR-013, ADR-016, ADR-017, ADR-020, ADR-021, CONTRACT-003, FEAT-007 | Medium |
 
 ## Context
 
@@ -145,7 +145,8 @@ Rules:
      BSD-3-Clause, 0BSD, CC0-1.0 (fonts stay under ADR-017's rules);
    - fails, naming the package and its licence, on anything else, including
      an unknown, missing or `SEE LICENSE IN` licence, unless the package is in
-     a reviewed exception list with counsel's approval and a date;
+     a reviewed exception list that names who approved it and when. A copyleft
+     licence is not excepted: the package is replaced (2026-12-28);
    - fails when a vendored Apache-2.0 file has lost its notice or its
      licence text is not shipped;
    - fails when an SDK package declares no `license` field;

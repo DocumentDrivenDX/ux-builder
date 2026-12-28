@@ -149,8 +149,8 @@ a drawing that clips text, runs an edge through a box or falls below contrast fa
 ### Non-Functional Requirements
 
 No browser, network or randomness at render time; output byte-identical across runs. Runs in
-Node 20+ and in the browser (Storybook). Licences checked (ADR-023 rule 7; elkjs as an
-exception awaiting counsel).
+Node 20+ and in the browser (Storybook). Licences checked (ADR-023 rule 7;
+`@dagrejs/dagre` is MIT).
 
 ## User Stories
 

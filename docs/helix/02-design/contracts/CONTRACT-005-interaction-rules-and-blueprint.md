@@ -73,9 +73,9 @@ the findings of a blueprint check or an audit by rule ID.
 | `dependsOn` | string[] | no | Rule IDs that must pass before this rule is judged; no cycles |
 | `takesPrecedenceOver` | string[] | no | Rule IDs this rule wins over when they clash; never a rule at a higher priority |
 | `scope` | string | no | Where the rule applies, in words, when `when` and `appliesTo` cannot say it |
-| `plannedChecks` | array | no | Each `{ "kind", "id" }`: an automated check a proposed rule is meant to get (kinds add `journey`, `metrics`, `trace`, `guide`, `prototype`). Not yet built, so `checks` is a `review` meanwhile |
+| `plannedChecks` | array | no | Each `{ "kind", "id" }`: an automated check a rule is meant to get (kinds add `journey`, `metrics`, `trace`, `guide`, `prototype`). Not yet built, so `checks` is a `review` meanwhile |
 | `heuristics` | string[] | no | Nielsen's usability heuristics the rule bears on (`"H1 Visibility of system status"`) |
-| `status` | `"proposed"` | no | Not yet reviewed into the SDK's rules; its `checks` are reviews only |
+| `status` | `"proposed"` | no | Not yet reviewed into the SDK's rules; its `checks` keep a review. Absent: accepted |
 
 `severity` also allows `"info"`, and `sources[].licence` also allows
 `"OGL-3.0"`, `"public-domain"`, `"CC-BY-SA-2.5"`, `"CC-BY-SA-4.0"`,
@@ -83,7 +83,7 @@ the findings of a blueprint check or an audit by rule ID.
 of these are paraphrased.
 
 `rules.json` also holds `version` (1) and `limits`: `compactDestinations`
-(5) and `lineLength` (80), the numbers rules refer to; `priorities`, each
+(5) and `lineLength` (75), the numbers rules refer to; `priorities`, each
 `{ "id", "name", "protects", "ruleOfThumb" }` from P0 (Gate) to P6
 (Refinement); and `clashOrder`, the steps that decide which of two
 clashing rules wins: dependencies first, then the higher priority, then

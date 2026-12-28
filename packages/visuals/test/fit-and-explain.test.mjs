@@ -24,9 +24,9 @@ test("@covers US-163-AC1 a pipeline given a width wraps into rows that fit it, w
 });
 
 test("@covers US-163-AC1 a drawing wider than the width it was given warns, and one that fits does not", async () => {
-  const tight = await draw(wide(), { theme: "vk-praxis", width: 300 });
+  const tight = await draw(wide(), { theme: "vk-praxis", width: 120 });
   const warning = tight.warnings.find((w) => w.code === "WIDTH_EXCEEDED");
-  assert.ok(warning && warning.message.includes("300px"), JSON.stringify(tight.warnings));
+  assert.ok(warning && warning.message.includes("120px"), JSON.stringify(tight.warnings));
   const network = await draw(small(), { theme: "vk-praxis", width: 100 });
   assert.ok(codes(network).includes("WIDTH_EXCEEDED"), "a form with no wrapping of its own warns");
   assert.deepEqual(codes(await draw(small(), { theme: "vk-praxis", width: 1000 })), []);

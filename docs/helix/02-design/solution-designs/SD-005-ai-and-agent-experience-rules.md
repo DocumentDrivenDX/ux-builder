@@ -137,6 +137,16 @@ class of the conversation region (FEAT-011 AIB-03).
 | `ai.declared` | A screen that shows AI content declares its AI role in the blueprint | (any) | Au | own (ADR-028) |
 | `ai.user-initiates` | Labels keep the user as the one who starts an action ("Summarize", "Summarize with Assistant"), not the AI ("Assistant, summarize") | G, A, Ag | L | MSL (built for intent) |
 
+### Honesty and influence
+
+Added by the owner's decision, 2026-12-24.
+
+| ID | Statement | Roles | Checks | Sources |
+|---|---|---|---|---|
+| `ai.no-emotional-pressure` | The AI never uses guilt, neediness, fear of missing out or an ignored goodbye to keep someone in a conversation; a goodbye ends it. An error, not a warning | G, A, Ag | R | De Freitas et al. (CC BY 4.0) |
+| `ai.no-flattery` | The AI does not agree or praise to please, and says when it disagrees or the evidence points the other way | G, A, Ag | R | Kran et al., DarkBench (CC BY 4.0) |
+| `ai.commercial-interest` | The AI says when its maker or a partner profits from what it recommends, and does not rank it higher for that reason | G, A, Ag | R | Kran et al., DarkBench (CC BY 4.0) |
+
 ### Adaptive Cards
 
 These apply to Adaptive Cards rendered on `assistant` and `agent` screens
@@ -161,8 +171,8 @@ rendered card with the rest of the page.
 | `card.sparingly` | An agent sends a card only when it helps; cards that scroll out of view lose their use | A, Ag | R | TMS (frequency) |
 | `card.high-impact-marked` | An action that pays, sends, deletes or publishes is marked high-impact so the host asks for approval | A, Ag | C | own (ADR-029), APL (confirm significant actions) |
 
-Total: 48 rules: 31 with an automated check (blueprint, audit, lint or
-card) and 17 review only.
+Total: 51 rules: 31 with an automated check (blueprint, audit, lint or
+card) and 20 review only.
 
 *[Build note 2026-10-21 — FEAT-011 step 1]* In `guidelines/rules.json`:
 - `ai.user-initiates` also cites ADR-028 (own). Its only source above was

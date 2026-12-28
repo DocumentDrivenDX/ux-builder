@@ -19,7 +19,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { CHECKS, checkAppearance, checkTheme, findingId } from "./theme-rules.mjs";
+import { CHECKS, checkAppearance, checkSpacing, checkTheme, findingId } from "./theme-rules.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { values: args } = parseArgs({ options: {
@@ -39,6 +39,8 @@ for (const theme of names) {
   if (!ap.light && !ap.dark) { console.error(`check-theme-rules: no resolved tokens for ${theme} in ${RESOLVED}; run npm run build`); process.exit(2); }
   for (const [appearance, tokens] of Object.entries(ap)) if (tokens) for (const f of checkAppearance(tokens)) findings.push({ theme, appearance, ...f });
   for (const f of checkTheme(ap)) findings.push({ theme, ...f });
+  const first = ap.light ? "light" : "dark";
+  for (const f of checkSpacing(theme, ap[first])) findings.push({ theme, appearance: first, ...f });
 }
 for (const f of findings) { f.id = findingId(f.theme, f.appearance, f); f.rule = CHECKS[f.check]; }
 

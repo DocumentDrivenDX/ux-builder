@@ -15,8 +15,8 @@
    - an SDK package declares no licence of its own;
    - a package's THIRD-PARTY-NOTICES.md is missing or out of date.
 
-   An exception approved by counsel passes; one awaiting counsel warns until
-   its review date and fails after it. Development-only dependencies are not
+   An approved exception passes (approvedBy and approved say who and when);
+   one awaiting approval warns until its review date and fails after it. Development-only dependencies are not
    shipped, so they are counted, not checked.
 
      node tools/check-licences.mjs           check (npm run check runs this)

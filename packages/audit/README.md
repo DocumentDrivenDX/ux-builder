@@ -39,7 +39,7 @@ range on another is not met by the version installed.
 | `outside-theme` | warning | Nothing visible is outside the themed element, where it would never change. |
 | `brand` | error / warning | The page's favicon is the theme's; a theme with a logo has `<Logo />` on the page. |
 | `fonts` | warning / note | The fonts the SDK ships are loaded; notes fonts fetched from Google. |
-| `contrast` | error / warning | Text meets WCAG AA (axe's colour-contrast). In the app's markup, an error; inside an SDK widget, a warning for the SDK team. A logo's text is exempt. |
+| `contrast` | error / warning | Text meets WCAG AA (1.4.3): each text against what is painted behind it, opacities included. Text over a picture or gradient, a single character and disabled controls are not measured. In the app's markup, an error; inside an SDK widget, a warning for the SDK team. A logo's text is exempt. |
 | `theme-applied` | error | Each theme's CSS is on the page and applies. |
 | `reflow` | warning | With `--width`: the page does not scroll sideways at the audited width, naming the widest element (WCAG 1.4.10 at 320px). A region that scrolls by itself is fine. |
 | `target-size` | warning | With `--width`: pointer targets are at least the theme's minimum target size (WCAG 2.5.8); inline links in a sentence are exempt, and a checkbox counts its label. |
@@ -48,7 +48,7 @@ range on another is not met by the version installed.
 | `modal-contract` | warning | An open modal has an accessible name, a Close, Cancel or Done control, and closes on Escape (rules `modal.titled`, `modal.dismiss`). Escape is tried last, once per page. |
 | `one-primary-action` | warning | At most one primary button per dialog, or in `main` (rule `emphasis.one-primary`). |
 | `nav-per-breakpoint` | warning | With `--width`: below 600px, primary navigation shows no more than five destinations; from 840px it is not hidden behind a menu button (rules `nav.compact-destinations`, `nav.standing-at-expanded`). Breadcrumbs and navigation inside `main` are left out. |
-| `line-length` | warning | Paragraphs and list items average no more than 80 characters per line (rule `text.line-length`). |
+| `line-length` | warning | Paragraphs and list items average no more than 75 characters per line (rule `text.line-length`). |
 | `ai-disclose` | warning | AI-generated content (`data-piq-ai="generated"`) has a visible disclosure: its own, an ancestor's `data-piq-ai-label`, or an `aria-describedby` label (rule `ai.disclose`). |
 | `ai-correct` | warning | Generated content has a retry, regenerate, edit or undo control in or beside it (rule `ai.correct`). |
 | `ai-stop` | warning | A busy AI status region (`data-piq-ai="status"`, `aria-busy="true"`) has a reachable Stop or Pause control in or beside it (rule `ai.stop`). |

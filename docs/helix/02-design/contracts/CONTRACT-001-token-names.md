@@ -277,10 +277,15 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--field-label-weight` | `field.label-font-weight` | `--piq-field-label-font-weight` | M3, Fluent, Carbon | Label weight |
 | `--field-label-tracking` | `field.label-letter-spacing` | `--piq-field-label-letter-spacing` | M3, Fluent, Carbon | Label letter spacing |
 | `--field-label-transform` | `field.label-text-transform` | `--piq-field-label-text-transform` | M3, Fluent, Carbon | Label case |
+| — | `field.multi-radius` | `--piq-field-multi-radius` | optional; else `field.radius` in `ui.css` | Corner radius of a multi-line field |
+| — | `field.placeholder-fg` | `--piq-field-placeholder-fg` | optional; else `color.text-muted` in `ui.css` | Example text in an empty field |
 | — | `field.chevron` | `--piq-field-chevron` | optional; else none (the drawn chevron) in `ui.css` | A dropdown's own chevron: a mask image painted in the field's ink, in place of the drawn one |
 | — | `field.chevron-width` | `--piq-field-chevron-width` | optional; else 0.75em in `ui.css` | Width of the theme's chevron |
 | — | `field.chevron-height` | `--piq-field-chevron-height` | optional; else 0.45em in `ui.css` | Height of the theme's chevron |
 | — | `field.chevron-inset` | `--piq-field-chevron-inset` | optional; else the field's padding + 2px in `ui.css` | Distance of the theme's chevron from the field's end |
+| — | `field.focus-bg` | `--piq-field-focus-bg` | optional; else `field.bg` in `ui.css` | Fill while the field has focus |
+| — | `field.hint-fg` | `--piq-field-hint-fg` | optional; else `color.text-muted` in `ui.css` | Hint text |
+| — | `field.message-font-size` | `--piq-field-message-font-size` | optional; else `font-size.label` in `ui.css` | Size of the hint and the error |
 
 #### `check` (6)
 
@@ -364,6 +369,12 @@ themes set the token today (`all` = all six; others fall back in `ui.css`).
 | `--notice-edge-mix` | `notice.border-tone-mix` | `--piq-notice-border-tone-mix` | carbon, fluentui | Share of the tone colour in the border |
 | `--notice-bg` | `notice.bg` | `--piq-notice-bg` | M3, Fluent, Carbon | Fill before tinting |
 | `--notice-tint` | `notice.tone-mix` | `--piq-notice-tone-mix` | M3, Fluent, Carbon | Share of the tone colour in the fill |
+| — | `notice.info-tone` | `--piq-notice-info-tone` | optional; else `color.structure` in `ui.css` | Colour of an information notice |
+| — | `notice.success-tone` | `--piq-notice-success-tone` | optional; else `state.live` in `ui.css` | Colour of a success notice |
+| — | `notice.warning-tone` | `--piq-notice-warning-tone` | optional; else `state.limited` in `ui.css` | Colour of a warning notice |
+| — | `notice.warning-on` | `--piq-notice-warning-on` | optional; else `color.surface` in `ui.css` | The mark on a warning notice's colour |
+| — | `notice.error-tone` | `--piq-notice-error-tone` | optional; else `state.closed` in `ui.css` | Colour of an error notice |
+| — | `notice.message-font-size` | `--piq-notice-message-font-size` | optional; else the text around it in `ui.css` | Size of the message under the title |
 
 #### `toast` (8)
 
@@ -511,12 +522,18 @@ gets the point's default, which is also the `ui.css` fallback.
 | — | `tabs.tab-bg-selected` | `--piq-tabs-tab-bg-selected` | every theme, from its `tabs` variant | Fill of the selected tab (`transparent` when underlined) |
 | — | `tabs.tab-radius` | `--piq-tabs-tab-radius` | every theme, from its `tabs` variant | Corner radius of a tab |
 | — | `tabs.tab-padding-x` | `--piq-tabs-tab-padding-x` | every theme, from its `tabs` variant | Tab horizontal padding |
+| — | `tabs.count-bg` | `--piq-tabs-count-bg` | optional; else `color.surface-sunken` in `ui.css` | Fill of a tab's count |
+| — | `tabs.count-fg` | `--piq-tabs-count-fg` | optional; else the tab's text in `ui.css` | Words of a tab's count |
+| — | `tabs.count-font-size` | `--piq-tabs-count-font-size` | optional; else `font-size.small` in `ui.css` | Size of a tab's count |
 | — | `page-header.title-font-size` | `--piq-page-header-title-font-size` | every theme, from its `page-header` variant | Size of the page title |
 | — | `page-header.padding-y` | `--piq-page-header-padding-y` | every theme, from its `page-header` variant | Space above and below the header |
 | — | `page-header.gap` | `--piq-page-header-gap` | every theme, from its `page-header` variant | Space between title, status and actions |
 | — | `page-header.title-fg` | `--piq-page-header-title-fg` | optional; else `color.text-strong` | Colour of the page title |
 | — | `table.row-stripe-bg` | `--piq-table-row-stripe-bg` | every theme, from its `table` variant | Fill of alternate rows (`transparent` when ruled) |
 | — | `table.row-border` | `--piq-table-row-border` | every theme, from its `table` variant | Rule between rows (`none` when banded) |
+| — | `table.bg` | `--piq-table-bg` | optional; else none in `ui.css` | Fill behind the rows |
+| — | `table.border` | `--piq-table-border` | optional; else none in `ui.css` | Edge around the whole table |
+| — | `table.radius` | `--piq-table-radius` | optional; else 0 in `ui.css` | Corner radius of the whole table |
 
 #### Tokens added for diagrams and charts *[Amended 2026-10-22 — FEAT-017]*
 

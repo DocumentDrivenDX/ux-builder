@@ -39,7 +39,7 @@ describe("US-098: the modalities choose the rules and components", () => {
     const got = ids({ context: "app", modalities: ["responsive-web"] });
     const expected = ids({ context: "app", sizeClasses: ["compact", "medium", "expanded", "large"], inputs: ["coarse", "fine"] }).filter((id) => !AI.test(id));
     assert.deepEqual(got, expected);
-    assert.ok(got.includes("nav.compact-destinations") && got.includes("nav.standing-at-expanded") && got.includes("input.touch-targets") && got.includes("input.focus-visible"));
+    assert.ok(got.includes("nav.compact-destinations") && got.includes("nav.standing-at-expanded") && got.includes("input.touch-targets") && got.includes("input.focus-visible") && got.includes("container.right-surface"));
     assert.deepEqual(got.filter((id) => AI.test(id)), []);
   });
 

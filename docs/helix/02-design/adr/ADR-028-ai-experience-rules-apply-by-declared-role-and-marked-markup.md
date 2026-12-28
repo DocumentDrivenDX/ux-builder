@@ -75,6 +75,9 @@ citation (SD-005 *Sources*). Three questions arise:
    (`genui.*`).
 5. **Warnings first.** Every AI check is a warning, in the blueprint as
    well as the audit, for at least one minor release (as ADR-025 decision 4).
+   *[Amended 2026-12-24, owner]* One rule is an error from the start:
+   `ai.no-emotional-pressure`. It has no automated check, so a reviewer
+   records the verdict.
 6. **Voice is linted.** `ux-builder/ai-neutral-voice` in the SDK's ESLint
    plugin warns on copy that presents the AI as a person or as the actor.
    Strings can opt out for a deliberate persona.
@@ -92,7 +95,8 @@ citation (SD-005 *Sources*). Three questions arise:
    - Microsoft Learn's preview, AI-generated agent pages may support a rule
      but never be its only source.
    - ADR-025's counsel waiver extends to these sources. The counsel brief
-     lists them, and counsel's answer is a tracked bead.
+     lists them, and counsel's answer is a tracked bead. Apple's and Google's
+     were approved on 2026-12-28 (ADR-025 *Amendment*).
 
 ## Alternatives Considered
 

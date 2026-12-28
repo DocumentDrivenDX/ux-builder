@@ -215,7 +215,8 @@ peer dependency tree and `licenses/vendored.json`.
 LIC-02. It passes only MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD
 and CC0-1.0, and fails on any other, unknown, missing or `SEE LICENSE IN`
 licence, naming the package, version and licence, unless the package is in a
-dated exception list approved by counsel.
+dated exception list that names who approved it. A copyleft licence is not
+excepted: the package is replaced.
 LIC-03. Vendored third-party source is recorded in `licenses/vendored.json`
 (source, version, licence, changed files); the check fails when a vendored
 file has lost its copyright notice, a changed file lacks its "Changed by"
@@ -313,9 +314,10 @@ reviewed exception.
    declare `MIT OR Apache-2.0`, as an open-source project.
 2. Is any vendor-hosted service (such as assistant-cloud) acceptable for
    an adopting organization's data, and under what approval? (Default: none.)
-3. Counsel's decision on the exceptions awaiting review in
-   `licenses/exceptions.json` (axe-core MPL-2.0; MIT-0, Python-2.0 and
-   BlueOak-1.0.0 through eslint and stylelint), by 2026-11-18.
+3. Which licences off the allow-list are acceptable? Decided 2026-12-28:
+   MIT-0, Python-2.0 and BlueOak-1.0.0 (through eslint and stylelint),
+   approved by Erik LaBianca and recorded in `licenses/exceptions.json`. No
+   copyleft: axe-core (MPL-2.0) and elkjs (EPL-2.0) were removed.
 4. Should `third-party-licences` become an active project concern
    (`docs/helix/01-frame/concerns.md`)?
 5. Which approvals must be recorded outside the conversation (for example in

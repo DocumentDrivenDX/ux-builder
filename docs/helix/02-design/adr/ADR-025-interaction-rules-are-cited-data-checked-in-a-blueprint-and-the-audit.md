@@ -26,7 +26,7 @@ ddx:
 
 | Date | Status | Deciders | Related | Confidence |
 |------|--------|----------|---------|------------|
-| 2026-10-20 | **Accepted** 2026-10-20 (operator: "update all the relevant helix docs to prepare for implementation then develop it") | Operator; harness team for the Praxis rules; legal counsel for PRV-02 (operator waiver for the first release, 2026-10-21: see *Amendment*) | ADR-020, ADR-021, ADR-023, ADR-024, FEAT-008, CONTRACT-004, CONTRACT-005 | Medium |
+| 2026-10-20 | **Accepted** 2026-10-20 (operator: "update all the relevant helix docs to prepare for implementation then develop it") | Operator; harness team for the Praxis rules; legal counsel for PRV-02 (operator waiver for the first release, 2026-10-21; Apple's and Google's sources approved by Erik LaBianca, 2026-12-28: see *Amendment*) | ADR-020, ADR-021, ADR-023, ADR-024, FEAT-008, CONTRACT-004, CONTRACT-005 | Medium |
 
 ## Context
 
@@ -138,6 +138,14 @@ Toolkit, Google PAIR (CC BY-NC-SA 4.0), Apple's generative AI guidance and
 Cheng et al. (IUI '26, CC BY-NC-ND 4.0), and the Adaptive Cards hub and
 Copilot Studio's card accessibility tips (ADR-029). The counsel brief lists them.
 Counsel's answer is tracked as DDx bead `ux-builder-78483e2c` until resolved.
+
+*[Approved 2026-12-28 14:44 EST]*: Erik LaBianca approved the rules restated from
+Apple's and Google's guidelines, as written: the 87 rules of the 335 that cite
+Apple's Human Interface Guidelines, Material Design, Android Developers, the
+People + AI Guidebook or another Google source. The approval does not cover
+the other publishers the rules cite, such as Microsoft, Nielsen Norman Group and
+the research papers. Their review stays open under the same bead, and the
+waiver above still lets them ship.
 
 ## Concern Impact
 

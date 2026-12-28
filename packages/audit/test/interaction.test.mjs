@@ -43,7 +43,7 @@ const PAGES = {
   "/many-destinations.html": page(`<nav id="top" aria-label="Primary">${links(7)}</nav><nav aria-label="Breadcrumb" class="piq-breadcrumbs">${links(7)}</nav><main><p>Home</p></main>`),
   "/menu-nav.html": page(`<header><button id="menu" aria-haspopup="dialog" aria-label="Menu" aria-controls="drawer">☰</button></header>
     <div id="drawer" hidden><nav aria-label="Primary">${links(4)}</nav></div><main><p>Home</p></main>`),
-  "/lines.html": page(`<main><p id="wide">${LONG}</p><p id="narrow" style="max-inline-size: 60ch">${LONG}</p></main>`),
+  "/lines.html": page(`<main><p id="wide">${LONG}</p><p id="narrow" style="max-inline-size: 52ch">${LONG}</p></main>`),
 };
 
 before(async () => {
@@ -117,7 +117,7 @@ describe("US-054: the audit checks structure and interaction", () => {
     const f = of(await run(["/lines.html"]), "line-length");
     assert.equal(f.length, 1);
     assert.equal(f[0].selector, "#wide");
-    assert.ok(Number(f[0].value) > 80, f[0].value);
+    assert.ok(Number(f[0].value) > 75, f[0].value);
     assert.match(f[0].message, new RegExp(`about ${f[0].value} characters`));
   });
 

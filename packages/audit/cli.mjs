@@ -20,7 +20,7 @@
      --wait <selector>     wait for this element before auditing each page
      --ignore <selector>   leave these elements out (repeat; elements with data-audit-ignore always are)
      --off <check>         turn a check off (repeat), e.g. --off token-radii
-     --no-contrast         skip axe's colour-contrast check
+     --no-contrast         skip the text contrast check
      --out <dir>           where the report goes (default: docs/ux-builder/audit-report in an app with
                            docs/ux-builder/, else audit-report)
      --fail-on <level>     error (default), warning or never: what makes the exit code 1

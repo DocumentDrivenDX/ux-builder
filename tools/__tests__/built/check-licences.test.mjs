@@ -60,15 +60,18 @@ test("US-049-AC1: every published SDK package's production, peer and optional tr
   assert.equal(ui.vendored.length, 5, "the four bundled icon sets and the Adaptive Cards schema are recorded");
   assert.ok(ui.vendored.some((v) => v.name === "Adaptive Cards JSON Schema 1.6" && v.licence === "MIT"), "the vendored card schema (ADR-029)");
   const audit = packages.find((p) => p.name === "@ux-builder/audit");
-  assert.ok(audit.third.some((t) => t.name === "axe-core"), "production dependencies are read");
-  assert.ok(packages.find((p) => p.name === "@ux-builder/visuals").third.some((t) => t.name === "elkjs"), "the layout engine visuals ships (ADR-042)");
+  assert.ok(audit.third.some((t) => t.name === "playwright"), "production dependencies are read");
+  assert.ok(packages.find((p) => p.name === "@ux-builder/visuals").third.some((t) => t.name === "@dagrejs/dagre"), "the layout engine visuals ships (ADR-042)");
+  // Nothing that ships is copyleft, whatever the exceptions say (decided 2026-12-28).
+  const copyleft = packages.flatMap((p) => p.third.filter((t) => /GPL|MPL|EPL|CDDL|EUPL|OSL|SSPL/.test(t.licence) && !evaluate(t.licence).choice).map((t) => `${p.name}: ${t.name}`));
+  assert.deepEqual(copyleft, []);
   // A dependency of a dependency, installed where that dependency is.
   const root = repo({ deps: [{ name: "a", license: "MIT", dependencies: { b: "*" } }, { name: "b", nested: "a", license: "GPL-3.0" }] });
   assert.match(scan(root).errors.join("\n"), /b@1\.0\.0 is licensed GPL-3\.0/);
 });
 
 // @covers US-049-AC2
-test("US-049-AC2: a licence off the allow-list, unknown, missing or SEE LICENSE IN fails, naming package, version and licence; counsel's exception passes", () => {
+test("US-049-AC2: a licence off the allow-list, unknown, missing or SEE LICENSE IN fails, naming package, version and licence; an approved exception passes", () => {
   const root = repo({ deps: [
     { name: "ok-mit", license: "MIT", file: MIT },
     { name: "dual", license: "(MIT OR GPL-3.0)" },

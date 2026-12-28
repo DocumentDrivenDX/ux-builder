@@ -4,6 +4,7 @@
 **From**: the ux-builder maintainers
 **Prepared**: 2026-10-21, from `guidelines/rules.json` as it stands on the FEAT-009 branch
 **Decision asked for**: whether the rules below may ship in `@ux-builder/ui` (in `catalogue.json`, `AGENTS.md` and the Claude Code skill) and be served over MCP, as written, or what must change first.
+**Status**: the rules restated from Apple's and Google's guidelines were approved as written by Erik LaBianca, 2026-12-28 14:44 EST (ADR-025 *Amendment*). The other sources are still to be reviewed.
 
 ## What ships
 

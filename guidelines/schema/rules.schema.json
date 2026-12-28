@@ -238,7 +238,7 @@
         "plannedChecks": {
           "type": "array",
           "minItems": 1,
-          "description": "Automated checks a proposed rule is meant to get; not yet built, so the rule is reviewed meanwhile",
+          "description": "Automated checks a rule is meant to get; not yet built, so the rule is reviewed meanwhile",
           "items": {
             "type": "object",
             "additionalProperties": false,

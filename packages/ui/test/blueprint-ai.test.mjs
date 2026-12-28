@@ -56,11 +56,11 @@ describe("US-076: the AI rules for a screen's role", () => {
   // @covers US-076-AC4
   test("AC4: every AI rule has a statement, rationale, check kind and a paraphrased, licensed source", () => {
     const licences = new Set(["apple-terms", "microsoft-terms", "CC-BY-4.0", "CC-BY-NC-SA-4.0", "CC-BY-NC-ND-4.0", "W3C", "own"]);
-    assert.equal(AI.length, 48, "SD-005 has 48 rules");
+    assert.equal(AI.length, 51, "SD-005 has 51 rules");
     for (const r of AI) {
       assert.ok(r.title && r.statement && r.rationale, `${r.id} has a title, statement and rationale`);
       assert.ok(r.checks.length && r.checks.every((c) => ["blueprint", "audit", "lint", "card", "review"].includes(c.kind) && c.id), `${r.id} has a check kind`);
-      assert.equal(r.severity, "warning", `${r.id} is a warning (ADR-028 decision 5)`);
+      assert.equal(r.severity, r.id === "ai.no-emotional-pressure" ? "error" : "warning", `${r.id}'s severity (ADR-028 decision 5, amended 2026-12-24)`);
       assert.ok(r.sources.length >= 1, `${r.id} cites a source`);
       for (const s of r.sources) {
         assert.ok(licences.has(s.licence), `${r.id}: ${s.licence}`);
