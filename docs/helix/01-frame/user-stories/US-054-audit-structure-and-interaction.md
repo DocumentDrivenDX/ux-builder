@@ -48,6 +48,7 @@ ADR-025 decision 4. The audit already runs every theme, appearance and width (SD
 ## Edge Cases
 
 - `data-audit-ignore` excludes an element from these checks.
+- A list item that is a card (a title, tags and text): each block of text is measured by itself, on the lines it is drawn on.
 - A dialog the page does not open is not opened by the audit.
 
 ## Test Scenarios

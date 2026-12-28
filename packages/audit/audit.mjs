@@ -279,13 +279,36 @@ function packageVersions(cwd) {
   return Object.fromEntries([["@ux-builder/audit", VERSION], ["@ux-builder/ui", v.uiUsedByAudit], ["@ux-builder/tokens", v.tokens]].filter(([, x]) => x));
 }
 
-/* A finding's identity across audits, for the baseline (FEAT-008 AUD-03). */
 const checkOf = (f) => f.check ?? f.rule;
-const baselineKey = (f) => [checkOf(f), f.url, f.selector ?? "", f.selector ? "" : f.message ?? ""].join("|");
+/* A rule of the app's stylesheets that breaks the theme is one fault,
+   however many pages load it. */
+const STYLESHEET_CHECKS = new Set(["token-overrides", "widget-overrides"]);
+const siteOf = (url) => { try { return new URL(url).origin; } catch { return url; } };
+/* The pages a finding, or a baseline's entry, is on. */
+export const pagesOf = (f) => f.urls ?? [f.url];
+
+/* Findings about the same stylesheet rule on several pages become one: the
+   first page's, with every page in `urls` and every run. */
+export function oncePerStyleRule(findings) {
+  const first = new Map(), out = [];
+  for (const f of findings) {
+    const key = STYLESHEET_CHECKS.has(checkOf(f)) ? JSON.stringify([checkOf(f), siteOf(f.url), f.rule_selector, f.value, f.message]) : null;
+    const g = key && first.get(key);
+    if (!g) { const own = key ? { ...f, runs: [...f.runs] } : f; if (key) first.set(key, own); out.push(own); continue; }
+    g.urls = [...pagesOf(g), f.url];
+    g.runs = [...new Set([...g.runs, ...f.runs])];
+  }
+  return out;
+}
+
+/* A finding's identity across audits, for the baseline (FEAT-008 AUD-03).
+   A stylesheet rule's is the same on every page, so a baseline written when
+   it was reported once a page still covers it. */
+const baselineKey = (f) => [checkOf(f), STYLESHEET_CHECKS.has(checkOf(f)) ? siteOf(f.url) : f.url, f.selector ?? "", f.selector ? "" : f.message ?? ""].join("|");
 
 /* The findings as a baseline file, in a stable order (CONTRACT-004). */
 export function toBaseline(report) {
-  const findings = report.findings.filter((f) => f.severity !== "info").map((f) => ({ rule: checkOf(f), url: f.url, selector: f.selector ?? null, ...(f.selector ? {} : { message: f.message }), runs: [...f.runs].sort() }));
+  const findings = report.findings.filter((f) => f.severity !== "info").map((f) => ({ rule: checkOf(f), url: f.url, ...(f.urls ? { urls: f.urls } : {}), selector: f.selector ?? null, ...(f.selector ? {} : { message: f.message }), runs: [...f.runs].sort() }));
   findings.sort((a, b) => a.rule.localeCompare(b.rule) || a.url.localeCompare(b.url) || (a.selector ?? "").localeCompare(b.selector ?? "") || (a.message ?? "").localeCompare(b.message ?? ""));
   return { tool: "ux-builder-audit", version: VERSION, findings };
 }
@@ -293,6 +316,7 @@ export function toBaseline(report) {
 /* Order and count the findings; mark a colour that is the same in every
    theme as hard-coded. */
 function report({ urls, runs, findings, interaction = null, baseline = null, modalities = null, pages = [], blueprint = null, rules = {}, contrast = true, manifest = null, versions = null }) {
+  findings = oncePerStyleRule(findings);
   enrich(findings, interaction);
   for (const f of findings) {
     if (f.preview) f.message += ` — in the preview ${f.preview}`;
@@ -305,12 +329,13 @@ function report({ urls, runs, findings, interaction = null, baseline = null, mod
     const known = new Map();
     for (const b of baseline.findings ?? []) {
       if (!RULES[b.rule]) { ignored.push(b); continue; }
-      known.set(baselineKey(b), b);
+      const k = baselineKey(b), had = known.get(k);
+      known.set(k, had ? { ...had, urls: [...new Set([...pagesOf(had), ...pagesOf(b)])] } : b);
     }
     const seen = new Set();
     findings = findings.filter((f) => { const k = baselineKey(f); if (f.severity !== "info" && known.has(k)) { seen.add(k); baselined++; return false; } return true; });
     // Only pages audited this time can tell whether a finding is fixed.
-    resolved = [...known.entries()].filter(([k, b]) => !seen.has(k) && urls.includes(b.url)).map(([, b]) => b);
+    resolved = [...known.entries()].filter(([k, b]) => !seen.has(k) && pagesOf(b).every((u) => urls.includes(u))).map(([, b]) => b);
   }
   findings.sort((a, b) => SEVERITY.indexOf(a.severity) - SEVERITY.indexOf(b.severity) || a.rule.localeCompare(b.rule) || a.id - b.id);
   const summary = { error: 0, warning: 0, info: 0, byRule: {}, byRuleId: {}, ...(baseline ? { baselined, resolved: resolved.length } : {}) };
@@ -322,7 +347,7 @@ function report({ urls, runs, findings, interaction = null, baseline = null, mod
     const r = ruleFor(check, ruleId, byCheck);
     const id = r?.id ?? ruleId ?? null;
     const cited = (r?.sources ?? sources ?? []).map(({ title, url }) => ({ title, url }));
-    const page = pageOf.get(rest.url);
+    const page = rest.urls ? null : pageOf.get(rest.url); // on several pages: no one screen
     return { id: rest.id, check, ruleId: id, rule: id ? { id, title: r?.title ?? null, statement: r?.statement ?? statement ?? RULES[check], sources: cited } : null, sources: cited, ...rest, ...(page?.screen ? { screen: page.screen } : {}) };
   });
   // With the blueprint's journeys: the journey and step of each finding's

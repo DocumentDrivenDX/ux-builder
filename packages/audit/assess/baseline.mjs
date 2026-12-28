@@ -126,7 +126,7 @@ export async function baseline({ manifest, resolved, out, run, now = new Date(),
     }
     const checkOf = (f) => f.check ?? f.rule;
     const all = [...report.findings, ...asIs].filter((f) => f.severity !== "info" || checkOf(f) === "theme-applied");
-    const isAdoption = (f) => ADOPTION.has(checkOf(f)) || (CONFORMANCE.includes(checkOf(f)) && bare.includes(f.url));
+    const isAdoption = (f) => ADOPTION.has(checkOf(f)) || (CONFORMANCE.includes(checkOf(f)) && (f.urls ?? [f.url]).every((u) => bare.includes(u)));
     audited = {
       report: "audit/report.json", ...(asIs.length || bare.length ? { asIs: "audit/as-is.json" } : {}),
       urls, widths: a.widths ?? [], off, unsupported, pagesNotOnSdk: bare,

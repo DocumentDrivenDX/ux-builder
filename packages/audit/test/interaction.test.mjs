@@ -43,6 +43,14 @@ const PAGES = {
   "/many-destinations.html": page(`<nav id="top" aria-label="Primary">${links(7)}</nav><nav aria-label="Breadcrumb" class="piq-breadcrumbs">${links(7)}</nav><main><p>Home</p></main>`),
   "/menu-nav.html": page(`<header><button id="menu" aria-haspopup="dialog" aria-label="Menu" aria-controls="drawer">☰</button></header>
     <div id="drawer" hidden><nav aria-label="Primary">${links(4)}</nav></div><main><p>Home</p></main>`),
+  "/cards.html": page(`<main style="width: 340px"><ul>
+    <li id="card"><h3>Prebill review</h3><p>${LONG}</p><div><span>Billing</span> <span>Partner</span></div><p>${LONG}</p></li>
+    <li id="hides"><p>Shown text.</p><div style="display: none">${LONG}${LONG}</div><p>More shown text.</p></li>
+    <li id="closed"><details><summary>Why</summary><p>${LONG}</p></details></li></ul></main>`),
+  "/card-wide.html": page(`<main><ul><li><h3>Prebill review</h3><p id="wide-in-card">${LONG}<a href="#x">a link in the text</a> <b>and bold</b><sup>1</sup></p></li></ul></main>`),
+  "/restyle-a.html": page(`<style>.piq-btn { border-radius: 3px; } .mine { --piq-color-accent: red; }</style><main><p class="mine">A</p></main>`),
+  "/restyle-b.html": page(`<style>.piq-btn { border-radius: 3px; } .mine { --piq-color-accent: red; }</style><main><p class="mine">B</p></main>`),
+  "/restyle-c.html": page(`<style>.piq-btn { border-radius: 3px; } .piq-card { border-radius: 5px; }</style><main><p>C</p></main>`),
   "/lines.html": page(`<main><p id="wide">${LONG}</p><p id="narrow" style="max-inline-size: 60ch">${LONG}</p></main>`),
 };
 
@@ -121,6 +129,14 @@ describe("US-054: the audit checks structure and interaction", () => {
     assert.match(f[0].message, new RegExp(`about ${f[0].value} characters`));
   });
 
+  // @covers US-054-AC5
+  test("AC5: a card's lines are counted as drawn, a block of text at a time; hidden text is not counted", async () => {
+    assert.deepEqual(of(await run(["/cards.html"], { widths: [390] }), "line-length"), []);
+    const f = of(await run(["/card-wide.html"]), "line-length");
+    assert.deepEqual(f.map((x) => x.selector), ["#wide-in-card"], "the paragraph, not the card around it");
+    assert.ok(Number(f[0].value) > 80 && Number(f[0].value) < 400, f[0].value);
+  });
+
   // @covers US-054-AC6
   test("AC6: findings carry their rule and sources, the HTML links them, and they are warnings that exit 0", async () => {
     const r = await run(["/two-modals.html", "/primary.html"]);
@@ -138,6 +154,45 @@ describe("US-054: the audit checks structure and interaction", () => {
     assert.equal(cli.status, 0, cli.stderr + cli.stdout);
     const json = JSON.parse(readFileSync(join(out, "report.json"), "utf8"));
     assert.ok(json.findings.some((f) => f.check === "one-primary-action" && f.ruleId === "emphasis.one-primary" && f.sources.length));
+  });
+});
+
+describe("a stylesheet's rule is one finding, however many pages load it", () => {
+  const PAGES3 = ["/restyle-a.html", "/restyle-b.html", "/restyle-c.html"];
+  const btn = (r) => r.findings.filter((f) => f.rule_selector === ".piq-btn");
+
+  test("one finding with its pages and runs, one count, and one place in the report", async () => {
+    const r = await run(PAGES3, { widths: [390, 1280] });
+    assert.equal(btn(r).length, 1);
+    assert.deepEqual(btn(r)[0].urls, PAGES3.map((p) => `${base}${p}`));
+    assert.equal(btn(r)[0].url, `${base}/restyle-a.html`);
+    assert.deepEqual(btn(r)[0].runs, ["vk-praxis-carbon/light@390", "vk-praxis-carbon/light@1280"]);
+    assert.equal(of(r, "widget-overrides").length, 2);
+    assert.equal(r.summary.byRule["widget-overrides"], 2);
+    assert.deepEqual(of(r, "token-overrides").map((f) => f.urls.length), [2]);
+    const card = r.findings.find((f) => f.rule_selector === ".piq-card");
+    assert.equal(card.urls, undefined, "on one page: as before");
+    assert.equal(new Set(r.findings.map((f) => f.id)).size, r.findings.length);
+    const html = renderHtml(r);
+    assert.match(html, /<h2>On several pages<\/h2>/);
+    assert.equal(html.split(`id="f-${btn(r)[0].id}"`).length, 2, "one anchor");
+    assert.equal(html.split(`<span class="id">#${btn(r)[0].id}</span>`).length, 2, "shown once");
+    assert.match(html, /Its 3 pages/);
+  });
+
+  test("a baseline written once a page still covers it, and a partial run does not call it resolved", async () => {
+    const r = await run(PAGES3);
+    const now = toBaseline(r);
+    assert.deepEqual(now.findings.find((f) => f.message?.includes('".piq-btn"')).urls, PAGES3.map((p) => `${base}${p}`));
+    const old = { ...now, findings: now.findings.flatMap(({ urls, ...f }) => (urls ?? [f.url]).map((url) => ({ ...f, url }))) };
+    assert.ok(old.findings.length > now.findings.length);
+    for (const baseline of [now, old]) {
+      const again = await run(PAGES3, { baseline });
+      assert.deepEqual([again.summary.error, again.summary.warning, again.summary.resolved], [0, 0, 0]);
+    }
+    const gone = { ...now, findings: [...now.findings, { rule: "widget-overrides", url: `${base}/restyle-a.html`, urls: [`${base}/restyle-a.html`, `${base}/restyle-b.html`], selector: null, message: "gone", runs: [] }] };
+    assert.equal((await run(["/restyle-a.html"], { baseline: gone })).summary.resolved, 0, "a page it was on was not audited");
+    assert.equal((await run(PAGES3, { baseline: gone })).summary.resolved, 1);
   });
 });
 

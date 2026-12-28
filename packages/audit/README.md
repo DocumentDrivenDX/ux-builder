@@ -33,7 +33,7 @@ range on another is not met by the version installed.
 | `token-fonts` | error | Text is set in one of the theme's fonts. |
 | `token-radii` | warning | Corners use one of the theme's radii (or are fully round). |
 | `token-overrides` | error | No app stylesheet sets `--piq-*` tokens; the theme does. |
-| `widget-overrides` | warning | No app stylesheet restyles an SDK widget, even under the SDK's own selector. |
+| `widget-overrides` | warning | No app stylesheet restyles an SDK widget, even under the SDK's own selector. A rule of a stylesheet (this check and `token-overrides`) is one finding however many pages load it; `urls` lists them. |
 | `sdk-widgets` | error / warning | No icon (`<svg>`) or logo image the app draws itself (errors); no diagram or chart the app draws as its own `<svg>`, where `<Visual>` from `@ux-builder/visuals/react` draws it (a warning; `.chart` or `data-audit-chart` opts out); no native button, field, checkbox, table, progress bar or endless animation where the SDK has a widget (warnings). |
 | `foreign-components` | warning | No other UI kit's components (Material UI, Ant Design, Chakra, Carbon React, Fluent UI, Mantine, Blueprint, PrimeReact). |
 | `outside-theme` | warning | Nothing visible is outside the themed element, where it would never change. |
@@ -48,7 +48,7 @@ range on another is not met by the version installed.
 | `modal-contract` | warning | An open modal has an accessible name, a Close, Cancel or Done control, and closes on Escape (rules `modal.titled`, `modal.dismiss`). Escape is tried last, once per page. |
 | `one-primary-action` | warning | At most one primary button per dialog, or in `main` (rule `emphasis.one-primary`). |
 | `nav-per-breakpoint` | warning | With `--width`: below 600px, primary navigation shows no more than five destinations; from 840px it is not hidden behind a menu button (rules `nav.compact-destinations`, `nav.standing-at-expanded`). Breadcrumbs and navigation inside `main` are left out. |
-| `line-length` | warning | Paragraphs and list items average no more than 80 characters per line (rule `text.line-length`). |
+| `line-length` | warning | Paragraphs and list items average no more than 80 characters per line (rule `text.line-length`), counted on the lines as drawn, each block of text by itself. |
 | `ai-disclose` | warning | AI-generated content (`data-piq-ai="generated"`) has a visible disclosure: its own, an ancestor's `data-piq-ai-label`, or an `aria-describedby` label (rule `ai.disclose`). |
 | `ai-correct` | warning | Generated content has a retry, regenerate, edit or undo control in or beside it (rule `ai.correct`). |
 | `ai-stop` | warning | A busy AI status region (`data-piq-ai="status"`, `aria-busy="true"`) has a reachable Stop or Pause control in or beside it (rule `ai.stop`). |

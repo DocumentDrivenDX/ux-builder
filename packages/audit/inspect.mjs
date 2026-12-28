@@ -245,15 +245,33 @@ export function interactionChecks({ ignore, rules, limits, widths }) {
     }
   }
   if (rules["line-length"] !== false) {
-    for (const e of document.querySelectorAll("p, li")) {
-      if (skip(e) || !visible(e) || e.closest("nav, pre, code, table, [role=navigation]")) continue;
-      const t = text(e);
-      if (t.length < limits.lineLength * 2) continue;
-      const cs = getComputedStyle(e);
-      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
-      const inner = e.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      const lines = Math.round(inner / lh);
-      if (lines < 2) continue;
+    // The lines as drawn, a block of text at a time: a card's title, tags and text are not one run of prose.
+    const blockOf = (n) => { let b = n.parentElement; while (b.parentElement && /^(inline|contents)$/.test(getComputedStyle(b).display)) b = b.parentElement; return b; };
+    const blocks = new Map(); // block → { t: its shown text, lines: how many it takes, top, bottom: of its last line }
+    const range = document.createRange();
+    for (const root of document.querySelectorAll("p, li")) {
+      if (root.parentElement.closest("p, li") || skip(root) || !visible(root) || text(root).length < limits.lineLength * 2) continue;
+      const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        range.selectNodeContents(n);
+        const boxes = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        if (!boxes.length || !visible(n.parentElement)) continue;
+        const b = blockOf(n);
+        const at = blocks.get(b) ?? { t: "", lines: 0, top: 0, bottom: 0 };
+        blocks.set(b, at);
+        at.t += n.data;
+        for (const r of boxes) {
+          // On the line already counted when either one's middle is within the other: a link, or small raised text.
+          const mid = (r.top + r.bottom) / 2, last = (at.top + at.bottom) / 2;
+          if (at.lines && ((mid > at.top && mid < at.bottom) || (last > r.top && last < r.bottom))) continue;
+          at.lines++; at.top = r.top; at.bottom = r.bottom;
+        }
+      }
+    }
+    for (const [e, at] of blocks) {
+      if (skip(e) || e.closest("nav, pre, code, table, [role=navigation]")) continue;
+      const t = at.t.replace(/\s+/g, " ").trim(), { lines } = at;
+      if (lines < 2 || t.length < limits.lineLength * 2) continue;
       const cpl = Math.round(t.length / lines);
       if (cpl > limits.lineLength) add("line-length", e, `lines run to about ${cpl} characters; keep prose to ${limits.lineLength} or fewer (limit the measure, for example with max-inline-size: 70ch)`, { ruleId: "text.line-length", property: "characters-per-line", value: String(cpl) });
     }

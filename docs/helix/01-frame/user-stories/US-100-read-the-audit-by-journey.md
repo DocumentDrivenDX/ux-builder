@@ -47,6 +47,7 @@ The audit's report.html grouped findings by check. RPT-03 orders it journey → 
 ## Edge Cases
 
 - **One screen in several journeys**: its findings are shown under each step that visits it, and counted once in *Rules broken*.
+- **One stylesheet rule on several pages**: it is one finding, shown once under *On several pages* with its pages listed, not under each step.
 
 ## Test Scenarios
 

@@ -47,8 +47,10 @@ export function rulesBroken(r) {
 
 /* The sections the findings are shown in: { journeys: [{ id, story, steps:
    [{ n, alternate, screen, title, pages, findings }] }], screens: [{ key,
-   screen, title, pages, findings }], other: bool }. With journeys, screens
-   are those no journey visits ("Other screens"); without, every screen. */
+   screen, title, pages, findings }], shared: [finding], other: bool }. With
+   journeys, screens are those no journey visits ("Other screens"); without,
+   every screen. shared are the findings on several pages (a stylesheet's
+   rule), shown once, before the screens. */
 export function sections(r) {
   const pages = r.pages?.length ? r.pages : [...new Set(r.findings.map((f) => f.url))].map((url) => ({ url, screen: null }));
   const keyOf = (p) => p.screen ?? p.url;
@@ -58,7 +60,9 @@ export function sections(r) {
     if (!screens.has(k)) screens.set(k, { key: k, screen: p.screen ?? null, title: p.screenTitle ?? null, pages: [], findings: [] });
     screens.get(k).pages.push(p.url);
   }
+  const shared = r.findings.filter((f) => f.urls);
   for (const f of r.findings) {
+    if (f.urls) continue;
     const p = pages.find((x) => x.url === f.url);
     const k = p ? keyOf(p) : f.url;
     if (!screens.has(k)) screens.set(k, { key: k, screen: null, title: null, pages: [f.url], findings: [] });
@@ -66,7 +70,7 @@ export function sections(r) {
   }
   const journeys = (r.journeys ?? []).map((j) => ({ ...j, steps: j.steps.map((s) => ({ ...s, pages: screens.get(s.screen)?.pages ?? [], findings: screens.get(s.screen)?.findings ?? [] })) }));
   const visited = new Set(journeys.flatMap((j) => j.steps.map((s) => s.screen)).filter(Boolean));
-  return { journeys, screens: [...screens.values()].filter((s) => !journeys.length || !s.screen || !visited.has(s.screen)), other: journeys.length > 0 };
+  return { journeys, screens: [...screens.values()].filter((s) => !journeys.length || !s.screen || !visited.has(s.screen)), shared, other: journeys.length > 0 };
 }
 
 /* The screenshot that stands for a page: its declared theme in light at the
@@ -92,8 +96,9 @@ export function html(r) {
 <p class="head"><span class="sev ${f.severity}">${f.severity}</span>${ruleIdOf(f) ? ` <code class="rid">${esc(ruleIdOf(f))}</code>` : ""}${f.rule?.title ? ` <b>${esc(f.rule.title)}</b>` : ""} <span class="meta">check <code>${esc(checkOf(f))}</code></span></p>
 ${f.rule?.statement ? `<p class="statement">${esc(f.rule.statement)}</p>` : ""}
 <p><b>Found:</b> ${esc(f.message)}</p>
-<p><b>Evidence:</b> ${f.selector ? `<code>${esc(f.selector)}</code>` : f.rule_selector ? `<code>${esc(f.rule_selector)}</code>` : "the page"}${f.selector || f.box ? ` · box <b>${f.id}</b> in the screenshot` : ""}${f.runs?.length ? ` <span class="chips">${f.runs.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : ""}</p>
+<p><b>Evidence:</b> ${f.selector ? `<code>${esc(f.selector)}</code>` : f.rule_selector ? `<code>${esc(f.rule_selector)}</code>` : "the page"}${f.urls ? ` on ${f.urls.length} pages` : ""}${f.selector || f.box ? ` · box <b>${f.id}</b> in the screenshot` : ""}${f.runs?.length ? ` <span class="chips">${f.runs.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : ""}</p>
 ${f.fix ? `<p><b>Fix:</b> ${esc(f.fix)}</p>` : ""}
+${f.urls ? `<details><summary>Its ${f.urls.length} pages</summary><p class="meta">${f.urls.map((u) => `<code>${esc(pathOf(u))}</code>`).join(", ")}</p></details>` : ""}
 ${(f.rule?.sources ?? f.sources)?.length ? `<p class="meta">Sources: ${sources(f.rule?.sources ?? f.sources)}</p>` : ""}
 </div></div>`;
   const shots = (urls) => urls.map((u) => {
@@ -102,7 +107,7 @@ ${(f.rule?.sources ?? f.sources)?.length ? `<p class="meta">Sources: ${sources(f
     return `<figure><a href="${esc(main.screenshot)}"><img src="${esc(main.screenshot)}" alt="${esc(`${pathOf(u)}, ${runLabel(main)}, with the findings' numbered boxes`)}" loading="lazy"></a><figcaption><code>${esc(pathOf(u))}</code> · ${esc(runLabel(main))}${others.length ? ` · also: ${others.map((x) => `<a href="${esc(x.screenshot)}">${esc(runLabel(x))}</a>`).join(", ")}` : ""}</figcaption></figure>`;
   }).join("\n");
   const list = (fs) => (fs.length ? [...fs].sort((a, b) => SEV[a.severity] - SEV[b.severity] || a.id - b.id).map(finding).join("\n") : `<p class="meta">No findings on this screen.</p>`);
-  const { journeys, screens, other } = sections(r);
+  const { journeys, screens, shared, other } = sections(r);
   const broken = rulesBroken(r);
   const v = r.verdicts;
   const badge = (st) => `<span class="badge ${esc(st)}">${esc(STATUS[st] ?? st)}</span>`;
@@ -119,6 +124,8 @@ ${m.fixes.length ? `<ul>${m.fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul
   const journeyHtml = journeys.map((j) => `<section class="journey" id="j-${esc(j.id)}"><h2>Journey ${esc(j.id)}${j.story ? ` <span class="meta">${esc(j.story)}</span>` : ""}</h2>
 ${j.steps.map((st) => `<article class="step"><h3>${stepTitle(st)}</h3>${st.pages.length ? `${shots(st.pages)}\n${list(st.findings)}` : `<p class="meta">No audited page is this screen: mark the page with data-piq-screen="${esc(st.screen)}" or give the screen its path in the blueprint, and audit it.</p>`}</article>`).join("\n")}
 </section>`).join("\n");
+  const sharedHtml = shared.length ? `<section class="screens" id="several-pages"><h2>On several pages</h2><p class="meta">Rules in the app's stylesheets, each counted once however many pages load it.</p>
+<article class="step">${list(shared)}</article></section>` : "";
   const screenHtml = screens.length ? `<section class="screens"><h2>${other ? "Other screens" : "Screens"}</h2>${other ? `<p class="meta">Screens no journey visits, and pages that map to no screen.</p>` : ""}
 ${screens.map((sc) => `<article class="step"><h3>${sc.screen ? `${esc(sc.title ?? sc.screen)} <code>${esc(sc.screen)}</code>` : `<code>${esc(pathOf(sc.key))}</code>`}</h3>${shots(sc.pages)}\n${list(sc.findings)}</article>`).join("\n")}</section>` : "";
   return `<!doctype html>
@@ -161,6 +168,7 @@ ${modV}
 ${broken.map((b) => `<tr><td><code>${esc(b.ruleId)}</code>${b.title ? `<br>${esc(b.title)}` : ""}</td><td>${esc(b.statement)}${b.sources.length ? `<br><span class="meta">${sources(b.sources)}</span>` : ""}</td><td class="n">${b.findings.length}</td><td>${b.findings.map(link).join(" ")}</td></tr>`).join("\n")}
 </tbody></table></div>` : `<p class="meta">None: no rule is broken.</p>`}</section>
 ${r.resolved?.length ? `<section><h2>Resolved since the baseline</h2><p class="meta">Remove these from the baseline file.</p><ul>${r.resolved.map((b) => `<li><code>${esc(b.rule)}</code> ${esc(b.selector ?? b.message ?? "")} <span class="meta">${esc(b.url)}</span></li>`).join("")}</ul></section>` : ""}
+${sharedHtml}
 ${journeyHtml}
 ${screenHtml}
 <section id="checks"><h2>Checks</h2><div style="overflow-x:auto"><table><thead><tr><th>Check</th><th>What it holds the app to</th><th class="n">Findings</th></tr></thead><tbody>
@@ -182,7 +190,7 @@ export function summaryText(r, { limit = 25 } = {}) {
   }
   for (const f of r.findings.filter((x) => x.severity !== "info").slice(0, limit)) {
     lines.push(`  #${f.id} ${f.severity.padEnd(7)} ${(ruleIdOf(f) ?? checkOf(f)).padEnd(26)} ${f.selector ?? f.rule_selector ?? ""}`.trimEnd());
-    lines.push(`      ${f.message}${f.runs.length ? ` [${f.runs.length === r.runs.length ? "every theme" : f.runs.join(", ")}]` : ""}`);
+    lines.push(`      ${f.message}${f.runs.length ? ` [${f.runs.length === r.runs.length ? "every theme" : f.runs.join(", ")}]` : ""}${f.urls ? ` on ${f.urls.length} pages` : ""}`);
     if (f.fix) lines.push(`      Fix: ${f.fix}`);
   }
   const rest = r.findings.filter((x) => x.severity !== "info").length - limit;
