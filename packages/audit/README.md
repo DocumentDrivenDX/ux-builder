@@ -208,8 +208,11 @@ and widths it was seen in. "Fix every error in `docs/ux-builder/audit-report/rep
 
 ## UX assessment
 
-`ux-builder-audit assess` helps a coding agent assess a HELIX-governed app's
-UX (FEAT-009, CONTRACT-006). The agent does the reasoning, guided by the
+`ux-builder-audit assess` helps a coding agent assess an app's UX against its
+HELIX documents (FEAT-009, CONTRACT-006). When they are missing it strongly
+recommends creating them first; the app's owner can choose to go on without
+them (`assess init --without-helix`), and the assessment then says at the top
+of its report that it is less definitive. The agent does the reasoning, guided by the
 skill `skill/ux-builder-assess/SKILL.md` shipped in this package; the
 commands do the deterministic work. An assessment writes only under its
 output path (`docs/ux-builder/assessments/<run>/` by default: beside the manifest at `docs/ux-builder/ux-assessment.yml`; an app without `docs/ux-builder/`, or one that still keeps `ux-assessment.yml` at its top until `ux-builder-design migrate`, keeps both there and its runs in `ux-assessment/<run>/`. Paths inside the manifest are relative to the app, wherever the manifest is) and never changes the app's

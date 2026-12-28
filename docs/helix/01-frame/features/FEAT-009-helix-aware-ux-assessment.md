@@ -178,6 +178,19 @@ refuse (malformed YAML, a root outside the repository, a duplicate flow, a
 assessment with HELIX's reason. Keys the assessment does not use are
 ignored and never rewritten.
 
+HLX-07. *[Added 2026-12-28, owner]* When the app's HELIX documents are
+missing, creating them before a full assessment is a strong recommendation:
+the person is told which are missing (vision, requirements, feature
+specifications, user stories) and that the assessment is less definitive
+without them, before anything is assessed. With no documents, `init` and
+`validate` stop with that recommendation unless the app's owner chose to go
+on (`helix.assessWithout: true`, never set for them); each journey then
+states the person's `goal` in place of a story, no finding cites a
+requirement, and no change is proposed to a document. With some documents
+missing, the assessment runs with those there. In both, every record says
+which are missing (`run.json` `helix.basis`) and the report says at its top
+that the assessment is limited, and why.
+
 HLX-03. The catalogue is bound in HELIX's order: the marker's `graph:` (or
 `catalog:`) pointer; a `workflows/graph.yml` vendored in the repository; an
 installed HELIX plugin; or an explicit path in the manifest. The run
@@ -450,8 +463,11 @@ the evidence a finding needs is kept.
 
 ## Edge Cases and Error Handling
 
-- **No `.helix.yml`**: the assessment stops at CTX-03 and says so; a
-  non-HELIX manifest is a later extension.
+- **No `.helix.yml`**: the assessment stops at CTX-03 and strongly
+  recommends creating the documents first (HLX-07); it goes on without them
+  only when the app's owner chose to.
+- **`docs/helix/` without a `.helix.yml`**: the documents exist and are not
+  named; it asks for the marker, and never offers to go on without them.
 - **Two HELIX flows and no choice in the manifest or `defaults.flow`**:
   ambiguous scope; it stops and lists the candidates (HLX-02).
 - **A document without `ddx:` frontmatter, or in a folder the catalogue does

@@ -1,6 +1,6 @@
 ---
 name: ux-builder-assess
-description: Assess a HELIX-governed app's UX with @ux-builder/audit — trace its journeys to its HELIX stories and tests, record a baseline, walk the journeys and inspect each screen state in place, and propose evidence-backed changes without editing code or governing documents. Use when asked to assess, review or audit an app's UX, usability or journeys, or to plan moving a prototype toward version one.
+description: Assess an app's UX with @ux-builder/audit — recommend creating its HELIX documents first when they are missing, trace its journeys to its HELIX stories and tests, record a baseline, walk the journeys and inspect each screen state in place, and propose evidence-backed changes without editing code or governing documents. Use when asked to assess, review or audit an app's UX, usability or journeys, to plan bringing an app up to the UX guidelines, or to plan moving a prototype toward version one.
 ---
 
 

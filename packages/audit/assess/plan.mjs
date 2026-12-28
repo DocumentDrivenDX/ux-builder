@@ -37,8 +37,8 @@ export function plan({ manifest, resolved, out, run, agent, model, env = process
     const t = trace.journeys.find((x) => x.id === j.id) ?? { criteria: [] };
     const applies = j.states?.length ? j.states : STATES;
     return {
-      id: j.id, story: j.story, role: j.role, fixture: j.fixture ?? null, entry: j.entry, priority: j.priority,
-      goal: stories.get(j.story)?.title ?? null, source: stories.get(j.story)?.path ?? null,
+      id: j.id, story: j.story ?? null, role: j.role, fixture: j.fixture ?? null, entry: j.entry, priority: j.priority,
+      goal: stories.get(j.story)?.title ?? j.goal ?? null, source: stories.get(j.story)?.path ?? null,
       criteria: t.criteria.map((c) => ({ id: c.id, text: criteria.get(c.id)?.text ?? null, link: c.link })),
       expected: t.criteria.map((c) => criteria.get(c.id)?.text).filter(Boolean),
       reuses: [...new Set(t.criteria.flatMap((c) => c.tests.map((x) => x.file)))],
@@ -106,7 +106,7 @@ function aiPart(j, catalogue) {
 }
 
 /* What makes two runs comparable (RUN-03): the app, its flow and its journeys. */
-export const scopeOf = (resolved) => ({ app: resolved.app.name, flow: resolved.helix?.flow ?? null, journeys: (resolved.journeys ?? []).map((j) => j.id).sort() });
+export const scopeOf = (resolved) => ({ app: resolved.app.name, flow: resolved.helix?.assessWithout ? "none" : resolved.helix?.flow ?? null, journeys: (resolved.journeys ?? []).map((j) => j.id).sort() });
 
 /* A finding's stable ID: the same problem in a rerun has the same ID (RUN-04). */
 export const findingId = (f) => "F-" + createHash("sha256").update([f.finding_type, f.journey_id, f.state_id, f.key ?? f.title].join("\u0000")).digest("hex").slice(0, 10);

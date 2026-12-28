@@ -114,7 +114,11 @@ function backlogProposal({ helix, docs, dir, run, backlog, proposals }) {
   return { target: { kind: "new", id: "improvement-backlog", type: "improvement-backlog", path, template: { source: type.template ? relative(repo, type.template).split(sep).join("/") : null, catalog: helix.catalog.source, version: helix.catalog.version } }, patch: "proposals/improvement-backlog.patch", findings: ids };
 }
 
+/* A proposal is a patch to a HELIX document, so it needs one. */
+const needsHelix = (helix) => { if (helix.none) { const e = new Error("the app has no HELIX documents to propose a change to; its findings stay in backlog.json and the report, ranked"); e.code = "missing"; throw e; } };
+
 export function propose({ manifest, resolved, helix, out, run, finding: fid, target, newType, kind, criterion, test, testFile, keeps, title }) {
+  needsHelix(helix);
   const dir = runDir(manifest, resolved, out, run);
   const backlog = existsSync(join(dir, "backlog.json")) ? read(join(dir, "backlog.json")) : null;
   const finding = backlog?.findings.find((f) => f.id === fid);
@@ -178,7 +182,7 @@ export function checkWrites({ manifest, resolved, helix, out, run }) {
   const repo = helix.marker.repo;
   const before = new Set(rec.app?.changed ?? []);
   const outRel = relative(repo, dir.replace(/\/[^/]+$/, "")).split(sep).join("/");
-  const inScope = (p) => p.startsWith(helix.flow.rootRel.replace(/\/?$/, "/")) || p.startsWith((relative(repo, resolved.run.cwd).split(sep).join("/") || ".").replace(/^\.$/, "").replace(/(.)$/, "$1/"));
+  const inScope = (p) => (!helix.none && p.startsWith(helix.flow.rootRel.replace(/\/?$/, "/"))) || p.startsWith((relative(repo, resolved.run.cwd).split(sep).join("/") || ".").replace(/^\.$/, "").replace(/(.)$/, "$1/"));
   // The reports page (US-158) is the assessment's own output, as its run directory is.
   const app = appOfReport(dir), page = app ? relative(repo, landingPath(app)).split(sep).join("/") : null;
   return changedSince(repo, rec.app?.commit ?? "HEAD").filter((p) => !before.has(p) && !p.startsWith(outRel + "/") && p !== page && inScope(p));
@@ -186,6 +190,7 @@ export function checkWrites({ manifest, resolved, helix, out, run }) {
 
 /* Whether a proposal's target is as it was when the proposal was written. */
 export function applyCheck({ manifest, resolved, helix, out, run, proposal }) {
+  needsHelix(helix);
   const dir = runDir(manifest, resolved, out, run);
   const all = read(join(dir, "proposals.json"));
   const p = proposal === "improvement-backlog" ? all.backlog : all.proposals.find((x) => x.id === proposal);

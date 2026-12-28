@@ -9,12 +9,12 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { stringify } from "yaml";
-import { bind, HelixError, instances } from "./helix.mjs";
+import { basisOf, bind, HelixError, instances, LESS_DEFINITIVE } from "./helix.mjs";
 
 const fill = (what) => `<fill-in: ${what}>`;
 const TEST_SCRIPTS = ["test", "test:unit", "test:e2e", "e2e", "test:integration"];
 
-export function propose(dir) {
+export function propose(dir, { without = false } = {}) {
   const pkg = (() => { try { return JSON.parse(readFileSync(join(dir, "package.json"), "utf8")); } catch { return null; } })();
   const notes = [];
   let helix = {}, stories = [], flowNote = null;
@@ -28,6 +28,10 @@ export function propose(dir) {
     if (!(e instanceof HelixError)) throw e;
     helix = { flow: fill(e.code === "ambiguous" ? e.message : "the HELIX flow (no usable .helix.yml was found)") };
     notes.push(e.message);
+    if (without && e.code === "no-marker") {
+      helix = { assessWithout: true };
+      notes.push(LESS_DEFINITIVE(basisOf(null)));
+    }
   }
   const scripts = pkg?.scripts ?? {};
   const tests = TEST_SCRIPTS.filter((s) => scripts[s]).map((s) => ({ id: s.replace(/[:]/g, "-"), command: s === "test" ? "npm test" : `npm run ${s}` }));
@@ -44,7 +48,7 @@ export function propose(dir) {
       environment: "local",
     },
     roles: [{ id: fill("a test role, e.g. reviewer"), auth: "none" }],
-    journeys: (stories.length ? stories : [{ id: fill("a story ID") }]).map((s) => ({
+    journeys: helix.assessWithout ? [{ id: fill("a short name, e.g. invite-a-user"), goal: fill("what the person is trying to do"), priority: fill("critical, important or secondary"), role: fill("a role id"), entry: fill("the route the journey starts at") }] : (stories.length ? stories : [{ id: fill("a story ID") }]).map((s) => ({
       id: `J-${s.id.toLowerCase()}`, story: s.id, priority: fill("critical, important or secondary"), role: fill("a role id"), entry: fill("the route the journey starts at"),
     })),
     ...(tests.length ? { tests } : {}),
@@ -53,7 +57,7 @@ export function propose(dir) {
   const head = [
     "# UX assessment manifest (FEAT-009, CONTRACT-006). Proposed by ux-builder-audit assess init.",
     "# Fill in every <fill-in: …>, delete journeys you will not assess, then run: ux-builder-audit assess validate",
-    "# It binds the app's HELIX documents through the marker; it never copies their requirements.",
+    ...(helix.assessWithout ? [] : ["# It binds the app's HELIX documents through the marker; it never copies their requirements."]),
     ...(flowNote ? [`# ${flowNote}`] : []),
     ...notes.map((n) => `# Note: ${n}`),
     "",

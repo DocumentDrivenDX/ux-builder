@@ -221,9 +221,30 @@ export const revisionOf = (abs) => { try { return execFileSync("git", ["-C", dir
 /* Everything above for a manifest's helix section. */
 export function bind(manifestDir, helix = {}) {
   const file = findMarker(manifestDir, helix.marker);
-  if (!file) throw new HelixError("no-marker", `no .helix.yml between ${manifestDir} and the git root; the assessment needs HELIX documents`);
+  if (!file) throw new HelixError("no-marker", `no .helix.yml between ${manifestDir} and the git root`);
   const marker = readMarker(file);
   const flow = resolveFlow(marker, helix.flow);
   const catalog = bindCatalog(marker, helix.catalog ?? "auto");
   return { marker, flow, catalog, types: loadTypes(catalog), templates: loadTemplates(catalog) };
 }
+
+/* What an assessment stands on (FEAT-009 HLX-07). The documents every
+   assessment reads, as a person would name them. */
+export const NEEDED = { "product-vision": "a product vision", prd: "product requirements", "feature-specification": "feature specifications", "user-stories": "user stories" };
+
+/* { helix: "full" | "partial" | "none", missing: [type] } for the flow's
+   documents, or for an app without HELIX documents (null). */
+export function basisOf(docs) {
+  const missing = Object.keys(NEEDED).filter((t) => !(docs ?? []).some((d) => d.type === t));
+  return { helix: !docs ? "none" : missing.length ? "partial" : "full", missing };
+}
+
+const listed = (missing) => missing.map((t) => NEEDED[t]).join(", ");
+/* What the person is told before the assessment, and what its report says at the top. */
+export const RECOMMEND = (b) => `Strongly recommended: create the missing HELIX documents (${listed(b.missing)}) with the helix skill, have the app's owner confirm them, then assess.`;
+export const LESS_DEFINITIVE = (b) => (b.helix === "none"
+  ? "Without HELIX documents the assessment is less definitive: it can say whether the app follows UX rules, not whether it does what it is meant to do, because no approved requirement says what that is."
+  : `With HELIX documents missing (${listed(b.missing)}) the assessment is less definitive: what they would say the app must do is not checked.`);
+
+/* The binding of an app assessed without HELIX documents: nothing to read, and the repository (or the app's folder) to watch for changes. */
+export const unbound = (dir) => ({ none: true, marker: { file: null, repo: gitRoot(dir) ?? dir }, flow: { id: null, root: null, rootRel: null }, types: [], templates: [], catalog: { source: "none", path: null, version: null, commit: null }, documents: 0, basis: basisOf(null) });

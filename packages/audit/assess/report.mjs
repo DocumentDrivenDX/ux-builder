@@ -17,6 +17,7 @@
    compare() classifies findings
    across two runs of one scope; gate() is the CI exit. */
 
+import { LESS_DEFINITIVE, RECOMMEND } from "./helix.mjs";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { HEURISTICS } from "./heuristics.mjs";
@@ -140,15 +141,16 @@ function markdown(dir, r) {
   summary.push(`- Findings: ${findings.length} (${PRIORITIES.map((p) => `${p} ${c[p]}`).join(", ")}); ${heur.length} of them recommendations from UX heuristics rather than existing obligations. Severity is on Nielsen's 0 to 4 scale (4 a catastrophe, 1 cosmetic).`);
   summary.push(`- Coverage: ${cov.filter((e) => e.status === "assessed").length} of ${cov.length} journey × state pairs assessed; ${cov.filter((e) => e.status === "blocked").length} blocked, ${cov.filter((e) => e.status === "not-assessed").length} not assessed, ${cov.filter((e) => e.status === "not-applicable").length} not applicable.`);
   if (r.baseline) summary.push(`- Baseline: ${r.baseline.tests.map((t) => `${t.id} ${t.status}`).join(", ") || "no tests declared"}; audit ${r.baseline.audit ? `${r.baseline.audit.findings.usability} usability and ${r.baseline.audit.findings.sdkAdoption} SDK-adoption findings` : "not run"}.`);
-  summary.push(`- Inputs: HELIX flow \`${run.helix?.flow ?? "?"}\` (root \`${run.helix?.root ?? "?"}\`, catalogue ${run.helix?.catalog?.source ?? "?"}${run.helix?.catalog?.version ? ` ${run.helix.catalog.version}` : ""}); app commit \`${run.app?.commit?.slice(0, 10) ?? "?"}\`${run.app?.dirty ? " (with uncommitted changes)" : ""}; @ux-builder/ui ${run.versions?.ui ?? "not installed"}, audit ${run.versions?.audit ?? "?"}${run.agent ? `; agent ${run.agent.name}${run.agent.model ? ` (${run.agent.model})` : ""}` : ""}.`);
-  summary.push("- Kept as: a ux-builder usability assessment report, run output listed on reports.html rather than a HELIX document; propose a finding's fix to HELIX with `assess propose`.");
+  const basis = run.helix?.basis, limited = basis && basis.helix !== "full";
+  summary.push(`- Inputs: ${basis?.helix === "none" ? "no HELIX documents" : `HELIX flow \`${run.helix?.flow ?? "?"}\` (root \`${run.helix?.root ?? "?"}\`, catalogue ${run.helix?.catalog?.source ?? "?"}${run.helix?.catalog?.version ? ` ${run.helix.catalog.version}` : ""})`}; app commit \`${run.app?.commit?.slice(0, 10) ?? "?"}\`${run.app?.dirty ? " (with uncommitted changes)" : ""}; @ux-builder/ui ${run.versions?.ui ?? "not installed"}, audit ${run.versions?.audit ?? "?"}${run.agent ? `; agent ${run.agent.name}${run.agent.model ? ` (${run.agent.model})` : ""}` : ""}.`);
+  summary.push("- Kept as: a ux-builder usability assessment report, run output listed on reports.html rather than a HELIX document" + (basis?.helix === "none" ? "." : "; propose a finding's fix to HELIX with `assess propose`."));
   if (r.video) summary.push(`- Walkthrough videos: ${r.video.videos.length} recorded${r.video.notRecorded.length ? `, ${r.video.notRecorded.length} not recorded` : ""}; [watch them in the player](video/index.html)${r.video.videos.some((v) => v.files.mp4) ? ", or share the MP4s in `video/`" : ""}.`);
   if (stagesOff.length) summary.push(`- Stages that did not complete (reported apart from findings): ${stagesOff.map((s) => `${s.stage} ${s.status}${s.reason ? ` — ${s.reason}` : ""}`).join("; ")}.`);
   sec("summary", "Summary", summary);
 
   if (r.plan) {
     const L = ["| Journey | Story | " + (r.plan.journeys[0]?.states ?? []).map((s) => s.state).join(" | ") + " |", "|---|---|" + (r.plan.journeys[0]?.states ?? []).map(() => "---").join("|") + "|"];
-    for (const j of r.plan.journeys) L.push(`| ${j.id} | ${j.story} | ` + j.states.map((s) => { const e = cov.find((x) => x.journey === j.id && x.state === s.state); return e ? (e.status === "assessed" ? `assessed: ${e.outcome}` : e.status) : "missing"; }).join(" | ") + " |");
+    for (const j of r.plan.journeys) L.push(`| ${j.id} | ${j.story ?? j.goal ?? "none"} | ` + j.states.map((s) => { const e = cov.find((x) => x.journey === j.id && x.state === s.state); return e ? (e.status === "assessed" ? `assessed: ${e.outcome}` : e.status) : "missing"; }).join(" | ") + " |");
     L.push("", "Reasons for pairs not assessed:", "");
     for (const e of cov.filter((x) => x.status !== "assessed")) L.push(`- ${e.journey} × ${e.state}: ${e.status} — ${e.reason}`);
     sec("checked", "What was checked", L);
@@ -219,7 +221,7 @@ function markdown(dir, r) {
   if (r.metrics) sec("metrics", "Task metrics (agent-measured)", metricsLines(r.metrics));
 
   const index = (list) => ordered(list).map((f) => `- [${f.priority} · severity ${severityOf(f)} · ${f.title} (${f.id})](#${f.id}) — ${f.journey_id} · ${f.state_id}`);
-  if (obligations.length) sec("obligations", "Findings against the app's requirements", index(obligations));
+  if (obligations.length) sec("obligations", basis?.helix === "none" ? "Findings from checks and from walking the app" : "Findings against the app's requirements", index(obligations));
   if (heur.length) sec("recommendations", "Recommendations (UX heuristics, not existing obligations)", index(heur));
 
   const bl = r.proposals?.backlog;
@@ -248,7 +250,7 @@ function markdown(dir, r) {
   // ux-builder: frontmatter (RPT-08): the type, and the journeys and stories it reports on.
   const stories = [...new Set([...journeys.map((j) => j.story), ...findings.flatMap((f) => (f.source_refs ?? []).map((x) => /^US-\d+/.exec(x)?.[0]))].filter(Boolean))].sort();
   const front = ["---", "ux-builder:", `  id: ${run.id ?? "run"}`, "  type: usability-assessment-report", "  status: draft", ...(stories.length ? ["  stories:", ...stories.map((s) => `    - ${s}`)] : []), ...(journeys.length ? ["  journeys:", ...journeys.map((j) => `    - ${j.id}`)] : []), "---", ""];
-  const head = [`# UX assessment: ${run.config?.scope?.app ?? "app"} — ${run.id}`, "", `${CAVEAT} This report says what was checked, what was seen, what remains uncertain, why each change matters and how to verify it.`, ""];
+  const head = [`# UX assessment: ${run.config?.scope?.app ?? "app"} — ${run.id}`, "", `${CAVEAT} This report says what was checked, what was seen, what remains uncertain, why each change matters and how to verify it.`, "", ...(limited ? [`**Limited assessment.** ${LESS_DEFINITIVE(basis)} ${RECOMMEND(basis)}`, ""] : [])];
   const body = (s) => [`## ${s.title}`, "", ...s.lines, ""];
   return [...front, ...head, ...S.flatMap(body)].join("\n");
 }

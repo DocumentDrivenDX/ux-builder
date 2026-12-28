@@ -33,9 +33,11 @@ const MANIFEST = reportsOf(process.cwd()).manifest;
 
 const USAGE = `Usage: ux-builder-audit assess <subcommand> [options]
 
-  init [--out ux-assessment.yml]
+  init [--out ux-assessment.yml] [--without-helix]
       Propose a manifest from the repository's HELIX marker, package.json and
-      Playwright configuration. Refuses to overwrite.
+      Playwright configuration. Refuses to overwrite. An app without HELIX
+      documents: recommends creating them first and writes nothing, unless its
+      owner chose to go on without them (--without-helix).
   validate [--manifest ux-assessment.yml]
       Check the manifest; print each problem with its path.
   collect [--manifest f] [--run R-id] [--out dir]
@@ -284,16 +286,25 @@ const SUB = {
     const crit = r.traceability.journeys.flatMap((j) => j.criteria);
     console.log(`${r.run.id}: ${r.requirements.documents.length} documents, ${r.requirements.criteria.length} criteria; journeys' criteria ${crit.filter((c) => c.link === "explicit").length} explicit, ${crit.filter((c) => c.link === "uncovered").length} uncovered; ${p.length} problem${p.length === 1 ? "" : "s"} recorded`);
     console.log(`Wrote ${r.dir}/requirements.json, traceability.json, run.json`);
+    await limits(r);
     return 0;
   },
   async init(args) {
-    const { values: o } = parseArgs({ args, options: { out: { type: "string", default: MANIFEST } } });
+    const { values: o } = parseArgs({ args, options: { out: { type: "string", default: MANIFEST }, "without-helix": { type: "boolean" } } });
     const { mkdirSync } = await import("node:fs");
     const { dirname } = await import("node:path");
     const { existsSync, writeFileSync } = await import("node:fs");
     if (existsSync(o.out)) { console.error(`${o.out} exists; not overwriting it.`); return 1; }
     const { propose } = await import("./init.mjs");
-    const { text, manifest } = propose(process.cwd());
+    const { basisOf, findMarker, LESS_DEFINITIVE, RECOMMEND } = await import("./helix.mjs");
+    const marked = !!findMarker(process.cwd());
+    if (!marked && existsSync("docs/helix")) { console.error("docs/helix/ is there but no .helix.yml names it: add one (the helix skill does this), so the assessment uses its documents. Nothing was written."); return 1; }
+    if (!marked && !o["without-helix"]) {
+      console.error(`This app has no HELIX documents (no .helix.yml).\n\n${RECOMMEND(basisOf(null))}\n\n${LESS_DEFINITIVE(basisOf(null))}\n\nIf the app's owner chooses to go on without them: ux-builder-audit assess init --without-helix\nNothing was written.`);
+      return 1;
+    }
+    if (marked && o["without-helix"]) { console.error("This app has a .helix.yml: run assess init without --without-helix, so the assessment uses its documents."); return 1; }
+    const { text, manifest } = propose(process.cwd(), { without: o["without-helix"] });
     mkdirSync(dirname(o.out), { recursive: true });
     writeFileSync(o.out, text);
     console.log(`Wrote ${o.out}: ${manifest.journeys.length} candidate journey${manifest.journeys.length === 1 ? "" : "s"}. Fill in every <fill-in: …>, then run: ux-builder-audit assess validate`);
@@ -305,10 +316,12 @@ const SUB = {
     if (typeof m === "number") return m;
     const { validate } = await import("./manifest.mjs");
     const { problems, helix } = validate(m);
-    if (o.json) console.log(JSON.stringify({ problems, helix: helix && { marker: helix.marker.file, flow: helix.flow.id, root: helix.flow.rootRel, catalog: helix.catalog, documents: helix.documents } }, null, 2));
+    if (o.json) console.log(JSON.stringify({ problems, helix: helix && { basis: helix.basis, marker: helix.marker.file, flow: helix.flow.id, root: helix.flow.rootRel, catalog: helix.catalog, documents: helix.documents } }, null, 2));
     else {
       for (const p of problems) console.log(`${p.path.padEnd(28)} ${p.message}`);
-      if (helix) console.log(`HELIX: flow "${helix.flow.id}" (root ${helix.flow.rootRel}), catalogue ${helix.catalog.source}${helix.catalog.version ? ` ${helix.catalog.version}` : ""}, ${helix.documents} documents`);
+      if (helix?.none) console.log("HELIX: no documents; assessing without them, as the manifest says");
+      else if (helix) console.log(`HELIX: flow "${helix.flow.id}" (root ${helix.flow.rootRel}), catalogue ${helix.catalog.source}${helix.catalog.version ? ` ${helix.catalog.version}` : ""}, ${helix.documents} documents`);
+      await limits(helix);
       console.log(problems.length ? `${o.manifest}: ${problems.length} problem${problems.length === 1 ? "" : "s"}` : `${o.manifest}: valid`);
     }
     return problems.length ? 1 : 0;
@@ -425,6 +438,13 @@ async function loaded(file) {
   if (!existsSync(file)) { console.error(`${file} not found; propose one with: ux-builder-audit assess init`); return 2; }
   const { load } = await import("./manifest.mjs");
   try { return load(file); } catch (e) { console.error(`${file}: ${e.message.split("\n")[0]}`); return 2; }
+}
+
+/* Told every time, not only when chosen: what HELIX documents are missing, and what that costs (HLX-07). */
+async function limits(x) {
+  if (!x?.basis || x.basis.helix === "full") return;
+  const { LESS_DEFINITIVE, RECOMMEND } = await import("./helix.mjs");
+  console.error(`Limited assessment. ${LESS_DEFINITIVE(x.basis)} ${RECOMMEND(x.basis)}`);
 }
 
 /* A manifest that validates, with its HELIX binding, or the exit code: a

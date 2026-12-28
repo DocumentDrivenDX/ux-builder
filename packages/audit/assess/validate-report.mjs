@@ -110,6 +110,7 @@ export function validateReport(dir) {
   const findings = got.backlog?.findings ?? [];
   const conflicted = new Set((got.alignment?.conflicts ?? []).flatMap((c) => c.ids ?? []));
   const catalogue = findings.some((f) => f.component_mapping?.length) ? catalogueFor(dir, got.run) : null;
+  const noHelix = got.run?.helix?.basis?.helix === "none";
   const seen = new Set();
   const aiJourneys = new Map((got.plan?.journeys ?? []).filter((j) => j.ai).map((j) => [j.id, (j.ai.heuristics ?? []).map((h) => h.rule)]));
   if (got.backlog && !Array.isArray(got.backlog.user_validation)) add("backlog.json", "/", 'needs "user_validation": the claims only representative users can confirm (an empty list if none)');
@@ -122,6 +123,7 @@ export function validateReport(dir) {
     for (const [k, ref] of (f.evidence_refs ?? []).entries()) if (!resolves(ref)) add("backlog.json", `${at}/evidence_refs/${k}`, `${ref} is not in the package`);
     const hit = (f.source_refs ?? []).filter((id) => conflicted.has(id));
     if (hit.length && !(f.qualified ?? []).includes("alignment")) add("backlog.json", at, `${f.id} relies on ${hit.join(", ")}, which the alignment review found in conflict; mark it qualified: [alignment]`);
+    if (noHelix && f.source_refs?.length) add("backlog.json", `${at}/source_refs`, `${f.id} cites ${f.source_refs.join(", ")}, but the app was assessed without HELIX documents; state it as "Proposed criterion: …"`);
     const proposed = /^Proposed criterion:/.test(f.expected_behavior_or_proposed_requirement ?? "");
     if (!f.source_refs?.length && !proposed) add("backlog.json", at, `${f.id} cites no requirement and proposes no criterion`);
     if (f.finding_type === "heuristic" && !proposed) add("backlog.json", `${at}/expected_behavior_or_proposed_requirement`, `${f.id} is a heuristic concern: state it as "Proposed criterion: …", a recommendation, not an existing obligation`);

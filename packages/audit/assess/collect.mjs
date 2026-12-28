@@ -14,12 +14,12 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, resolve, sep } from "node:path";
-import { criteriaOf, instances, revisionOf } from "./helix.mjs";
+import { criteriaOf, instances, NEEDED, revisionOf } from "./helix.mjs";
 import { reportsOf } from "@ux-builder/ui/blueprint/paths";
 
 const own = createRequire(import.meta.url);
 // The HELIX types an assessment reads (HLX-05): required, then optional.
-export const READS = { required: ["product-vision", "prd", "feature-specification", "user-stories"], optional: ["concerns", "design-system", "contract", "test-plan", "story-test-plan"] };
+export const READS = { required: Object.keys(NEEDED), optional: ["concerns", "design-system", "contract", "test-plan", "story-test-plan"] };
 // As tools/check-coverage.mjs: where test citations are not looked for.
 const SKIP = new Set(["node_modules", "dist", "fixtures", "storybook-static", "test-results", "build", "coverage", ".git"]);
 const CODE = /\.(m?[jt]sx?|cjs|py|rb|go|java|kt|swift)$/;
@@ -74,7 +74,7 @@ export function collect({ manifest, resolved, helix, out, run = runId(), now = n
   const repo = helix.marker.repo;
   const dir = resolve(manifest.dir, out ?? resolved.evidence?.out ?? reportsOf(manifest.dir).assessments, run);
   mkdirSync(dir, { recursive: true });
-  const docs = instances(helix.flow, helix.types, { include: resolved.helix?.include, exclude: resolved.helix?.exclude, repo, templates: helix.templates });
+  const docs = helix.none ? [] : instances(helix.flow, helix.types, { include: resolved.helix?.include, exclude: resolved.helix?.exclude, repo, templates: helix.templates });
   const known = new Set([...helix.types.map((t) => t.id), ...(helix.templates ?? []).map((t) => t.id)]);
   const ids = new Set(docs.map((d) => d.id).filter(Boolean));
   const problems = [];
@@ -108,7 +108,7 @@ export function collect({ manifest, resolved, helix, out, run = runId(), now = n
     const all = criteria.filter((c) => c.story === j.story).map((c) => c.id);
     const wanted = j.criteria?.length ? j.criteria : all;
     return {
-      id: j.id, story: j.story,
+      id: j.id, story: j.story ?? null,
       criteria: wanted.map((id) => {
         const tests = [...(cited.get(id) ?? [])].map((f) => ({ file: relative(repo, f).split(sep).join("/"), via: "covers" }));
         for (const t of j.tests ?? []) tests.push({ file: t.file, ...(t.title ? { title: t.title } : {}), via: "manifest" });
@@ -127,7 +127,7 @@ export function collect({ manifest, resolved, helix, out, run = runId(), now = n
     manifest: { path: relative(repo, manifest.file).split(sep).join("/"), version: manifest.data.version, hash: sha(manifest.text) },
     // What was already changed when the run began, so check-writes reports only the run's own (DOC-03).
     app: { name: resolved.app.name, commit: git(repo, "rev-parse", "HEAD"), dirty: !!git(repo, "status", "--porcelain"), changed: [...new Set([...(git(repo, "diff", "--name-only", "HEAD") ?? "").split("\n"), ...(git(repo, "ls-files", "--others", "--exclude-standard") ?? "").split("\n")].filter(Boolean))] },
-    helix: { marker: relative(repo, helix.marker.file).split(sep).join("/"), flow: helix.flow.id, root: helix.flow.rootRel, catalog: { source: helix.catalog.source, path: helix.catalog.path, version: helix.catalog.version, commit: helix.catalog.commit } },
+    helix: { basis: helix.basis, marker: helix.none ? null : relative(repo, helix.marker.file).split(sep).join("/"), flow: helix.flow.id, root: helix.flow.rootRel, catalog: { source: helix.catalog.source, path: helix.catalog.path, version: helix.catalog.version, commit: helix.catalog.commit } },
     documents: documents.map(({ id, path, revision, hash }) => ({ id, path, revision, hash })),
     versions: versions(resolved.run.cwd),
     ...(prior?.agent ? { agent: prior.agent } : {}),
@@ -135,5 +135,5 @@ export function collect({ manifest, resolved, helix, out, run = runId(), now = n
     config: { journeys: journeys.map((j) => j.id), include: resolved.helix?.include ?? [], exclude: resolved.helix?.exclude ?? [] },
   };
   write(dir, "run.json", record);
-  return { dir, run: record, requirements: { documents, criteria, problems }, traceability: { journeys } };
+  return { dir, basis: helix.basis, run: record, requirements: { documents, criteria, problems }, traceability: { journeys } };
 }

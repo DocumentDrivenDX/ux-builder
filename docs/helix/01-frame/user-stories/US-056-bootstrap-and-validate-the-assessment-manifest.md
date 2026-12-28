@@ -42,6 +42,7 @@ ADR-026 decisions 1 and 2; CONTRACT-006 (manifest). The manifest binds the app's
 - [ ] **US-056-AC3** — Given a manifest whose credentials are an environment-variable name or a storage-state file path, when it is validated, then it passes; given one holding a value that looks like a secret, then validation fails naming the field, without printing the value.
 - [ ] **US-056-AC4** — Given a marker HELIX would refuse (unparseable, a root outside the repository, a duplicate flow, an unknown `defaults.flow`, a missing root) or two flows and no choice, when the manifest is validated, then it stops with HELIX's reason, or lists the candidate flows; given a valid marker, the result records the flow, its root and the catalogue source and version that bound.
 - [ ] **US-056-AC5** — Given a manifest whose environment is `production`, a journey entry outside `run.origins`, an `allow` naming a consequential action, or a `writes` other than `report-only`, when it is validated, then each is an error with its path; a valid manifest's `restrictions.deny` always includes payments, outbound messages, production approvals and deleting real data.
+- [ ] **US-056-AC6** — Given an app without HELIX documents, when `assess init` or `assess validate` runs, then it stops, names the missing documents, strongly recommends creating them first and says the assessment is less definitive without them; given its owner chose to go on (`helix.assessWithout`), then journeys with a `goal` validate, the assessment runs, and its report says at the top that it is limited, and why; given an app with some of the documents, then it runs and says the same of those missing.
 
 ## Edge Cases
 
@@ -56,6 +57,7 @@ ADR-026 decisions 1 and 2; CONTRACT-006 (manifest). The manifest binds the app's
 | Validate | US-056-AC2 | Manifest naming a missing story and command | assess validate | Each problem with its path; exit 1 |
 | Secrets | US-056-AC3 | Manifest with an env reference; one with a token | validate | First passes; second fails without echoing |
 | Restrictions | US-056-AC5 | Production environment; entry off-origin; allow payment | validate | Three errors; deny defaults present |
+| No documents | US-056-AC6 | No `.helix.yml`; then `assessWithout`; then some documents only | init, validate, collect, plan, report | Recommendation and nothing written; then a limited report; then the missing ones named |
 | Marker | US-056-AC4 | Malformed and two-flow markers; a valid one | validate | HELIX reasons; candidates; recorded binding |
 
 ## Dependencies

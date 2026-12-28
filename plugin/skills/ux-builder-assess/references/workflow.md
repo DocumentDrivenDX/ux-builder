@@ -57,6 +57,41 @@ explaining each in a sentence. Run only what they choose.
    (`blocked: restricted`). If the risky step is reached with no approval on
    screen, do not take it.
 
+## An app without HELIX documents
+
+The full assessment checks the app against what its HELIX documents say it
+must do. Look for them before anything else: `.helix.yml`, and what
+`assess validate` says. When they are missing, wholly or in part, **stop
+and tell the person before you assess**, in plain words:
+
+1. Which documents are missing: a product vision, product requirements,
+   feature specifications, user stories.
+2. That you **strongly recommend creating them first**, and why: they say
+   what the app is meant to do, so the assessment can check whether it does.
+3. That without them the assessment is **less definitive**: it can say
+   whether the app follows UX rules, not whether it does its job, and its
+   ranking of problems rests on your reading of what matters.
+
+Then ask which they want, with creating the documents first as the
+recommended choice. Never choose for them, and never go on because the
+question went unanswered.
+
+- **Create the documents first.** Use the `helix` skill (if it is not
+  installed, say so and how to get it). Draft from the app, its code and
+  what the person tells you, mark what you inferred, and have the owner
+  confirm the drafts before you assess: requirements copied from what the
+  app already does, and never confirmed, only prove that it does what it does.
+- **Go on without them.** `assess init --without-helix` writes
+  `helix: { assessWithout: true }` and journeys with a `goal` in place of a
+  story: ask the person for each goal. Skip the alignment review and
+  `assess propose` (there is no document to propose to), cite no story, and
+  state each finding as "Proposed criterion: …". Say again that the
+  assessment is limited when you hand over the report; the report says so at
+  its top, and so must any summary or plan you make from it.
+
+When only some are missing, the assessment runs with what is there and says
+what is not checked; make the same recommendation first.
+
 ## AI journeys
 
 A manifest journey with `ai: true` is an AI journey (FEAT-011). It declares
@@ -143,7 +178,8 @@ assessment.
 
 1. **Context.** `npx ux-builder-audit doctor` first: if it says the installed
    `@ux-builder` packages are incoherent (exit 1), install versions that agree
-   before assessing. Then `npx ux-builder-audit assess validate`. If there is no
+   before assessing. Then `npx ux-builder-audit assess validate`. If HELIX
+   documents are missing, follow *An app without HELIX documents* first. If there is no
    manifest, `npx ux-builder-audit assess init` proposes one; ask the owner to
    fill its placeholders. Stop on any problem.
 2. **Traceability.** `npx ux-builder-audit assess collect --run <R-id>`, then

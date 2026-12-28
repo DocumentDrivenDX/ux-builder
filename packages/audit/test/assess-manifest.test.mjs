@@ -5,7 +5,8 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -54,6 +55,71 @@ describe("US-056: bootstrap and validate the assessment manifest", () => {
     const again = run(["init"], r.dir);
     assert.equal(again.status, 1);
     assert.match(again.stderr, /exists/);
+  });
+
+  // @covers US-056-AC6
+  test("AC6: an app without HELIX documents: recommended first, never chosen for the owner, and limited when they go on", () => {
+    const dir = mkdtempSync(join(tmpdir(), "no-helix-"));
+    try {
+      const git = (...a) => spawnSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", ...a]);
+      git("init", "-q");
+      writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "admin", scripts: { dev: "node -v" } }));
+      git("add", "."); git("commit", "-qm", "app");
+      const said = /Strongly recommended: create the missing HELIX documents \(a product vision, product requirements, feature specifications, user stories\)[\s\S]*less definitive/;
+      const first = run(["init"], dir);
+      assert.equal(first.status, 1);
+      assert.match(first.stderr, said);
+      assert.equal(existsSync(join(dir, "ux-assessment.yml")), false, "nothing written until the owner chooses");
+      // Chosen: goals in place of stories, and no story to look for.
+      assert.equal(run(["init", "--without-helix"], dir).status, 0);
+      const m = parse(readFileSync(join(dir, "ux-assessment.yml"), "utf8"));
+      assert.deepEqual(m.helix, { assessWithout: true });
+      assert.match(m.journeys[0].goal, /^<fill-in: /);
+      const filled = { ...m, run: { ...m.run, baseUrl: "http://127.0.0.1:4173/" }, roles: [{ id: "admin", auth: "none" }], journeys: [{ id: "invite", goal: "Invite a new user", priority: "critical", role: "admin", entry: "/users" }] };
+      const at = (d) => Object.fromEntries(check({ dir }, d).problems.map((p) => [p.path, p.message]));
+      assert.deepEqual(at(filled), {});
+      assert.match(at({ ...filled, helix: {} })["/helix"], said, "validate recommends too");
+      assert.match(at({ ...filled, journeys: [{ ...filled.journeys[0], goal: undefined, story: "US-001" }] })["/journeys/0"], /needs "goal"/);
+      assert.match(at({ ...filled, journeys: [{ ...filled.journeys[0], story: "US-001" }] })["/journeys/0/story"], /no HELIX documents/);
+      check({ dir }, filled);
+      for (const args of [["validate"], ["collect", "--run", "R-1"], ["plan", "--run", "R-1"]]) {
+        const r = run(args, dir);
+        assert.equal(r.status, 0, r.stderr);
+        if (args[0] !== "plan") assert.match(r.stderr, /Limited assessment\. Without HELIX documents/);
+      }
+      const at1 = join(dir, "ux-assessment/R-1"), rec = (f) => JSON.parse(readFileSync(join(at1, f), "utf8"));
+      assert.deepEqual(rec("run.json").helix.basis, { helix: "none", missing: ["product-vision", "prd", "feature-specification", "user-stories"] });
+      assert.equal(rec("plan.json").journeys[0].goal, "Invite a new user");
+      assert.equal(run(["report", at1], dir).status, 0);
+      const md = readFileSync(join(at1, "report.md"), "utf8");
+      assert.ok(md.indexOf("**Limited assessment.**") > 0 && md.indexOf("**Limited assessment.**") < md.indexOf("## Summary"), "at the top");
+      assert.match(readFileSync(join(at1, "report.html"), "utf8"), /<b>Limited assessment\.<\/b>/);
+      assert.equal(run(["validate-report", at1], dir).status, 0);
+      assert.equal(run(["check-writes", "--run", "R-1"], dir).status, 0);
+      const p = run(["propose", "--run", "R-1", "--finding", "F-1", "--new", "user-stories", "--criterion", "c", "--test", "t"], dir);
+      assert.equal(p.status, 1);
+      assert.match(p.stderr, /no HELIX documents to propose/);
+      // Documents that are there but not named are never passed over.
+      mkdirSync(join(dir, "docs/helix"), { recursive: true });
+      assert.match(at(filled)["/helix"], /add a \.helix\.yml/);
+      rmSync(join(dir, "ux-assessment.yml"));
+      assert.match(run(["init", "--without-helix"], dir).stderr, /add one/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  // @covers US-056-AC6
+  test("AC6: an app with HELIX documents is assessed with them; one with only some is told which are missing", () => {
+    const r = repo();
+    assert.match(Object.fromEntries(check(r, { ...good(), helix: { flow: "helix", assessWithout: true } }).problems.map((p) => [p.path, p.message]))["/helix/assessWithout"], /remove assessWithout/);
+    const { story, ...noStory } = good().journeys[0];
+    assert.deepEqual(check(r, { ...good(), journeys: [noStory] }).problems, [{ path: "/journeys/0", message: 'needs "story"' }]);
+    assert.equal(run(["init", "--without-helix", "--out", "other.yml"], r.dir).status, 1);
+    const all = check(r, good()).helix.basis;
+    const part = repo({ omit: ["docs/helix/01-frame/prd.md"] });
+    const some = check(part, good()).helix.basis;
+    assert.equal(some.helix, "partial");
+    assert.deepEqual(some.missing, ["product-vision", "prd", "feature-specification", "user-stories"].filter((t) => t === "prd" || all.missing.includes(t)));
+    assert.match(run(["validate"], part.dir).stderr, /Limited assessment\. With HELIX documents missing \([^)]*product requirements/);
   });
 
   // @covers US-056-AC2

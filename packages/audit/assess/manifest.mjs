@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { layoutOf, manifestApp, reportsOf } from "@ux-builder/ui/blueprint/paths";
 import { rolesOf, riskyStep, SCENARIOS } from "./ai.mjs";
-import { bind, criteriaOf, globOutsideRoot, HelixError, instances } from "./helix.mjs";
+import { basisOf, bind, criteriaOf, gitRoot, globOutsideRoot, HelixError, instances, LESS_DEFINITIVE, RECOMMEND, unbound } from "./helix.mjs";
 
 const own = createRequire(import.meta.url);
 const SCHEMA = JSON.parse(readFileSync(own.resolve("../schema/assessment-manifest.schema.json"), "utf8"));
@@ -205,10 +205,26 @@ export function validate(m) {
       const crit = new Set(criteriaOf(s).map((c) => c.id));
       for (const [k, c] of (j.criteria ?? []).entries()) if (!crit.has(c)) add(from ? ["journeys", i, "blueprint"] : ["journeys", i, "criteria", k], `${c} is not a criterion of ${j.story}${from}`);
     }
-    helix = { ...helix, documents: docs.length };
+    for (const [i, j] of journeys.entries()) if (j && typeof j === "object" && !j.blueprint && !j.story) add(["journeys", i], 'needs "story"');
+    helix = { ...helix, documents: docs.length, basis: basisOf(docs) };
+    if (d.helix?.assessWithout) add("/helix/assessWithout", `the app has HELIX documents (flow "${helix.flow.id}", ${helix.flow.rootRel}); remove assessWithout, so the assessment uses them`);
   } catch (e) {
     if (!(e instanceof HelixError)) throw e;
-    add("/helix", e.code === "ambiguous" ? e.message : `HELIX ${e.code}: ${e.message}`);
+    if (e.code !== "no-marker") add("/helix", e.code === "ambiguous" ? e.message : `HELIX ${e.code}: ${e.message}`);
+    else if (existsSync(join(gitRoot(m.dir) ?? m.dir, "docs/helix"))) add("/helix", `HELIX no-marker: ${e.message}, but docs/helix/ is there; add a .helix.yml that names it (the helix skill does this), so the assessment uses its documents`);
+    // No HELIX documents (HLX-07): recommend creating them; go on without only when the owner chose to.
+    else if (d.helix?.assessWithout !== true) add("/helix", `HELIX no-marker: ${e.message}. ${RECOMMEND(basisOf(null))} To go on without them, the app's owner sets helix: { assessWithout: true }. ${LESS_DEFINITIVE(basisOf(null))}`);
+    else {
+      helix = unbound(m.dir);
+      for (const [i, j] of journeys.entries()) {
+        if (!j || typeof j !== "object") continue;
+        for (const k of ["story", "criteria"]) if (d.journeys[i][k] !== undefined) add(["journeys", i, k], `there are no HELIX documents to find this ${k === "story" ? "story" : "story's criteria"} in; say what the person is trying to do in goal instead`);
+        if (!j.goal) add(["journeys", i], 'needs "goal": without HELIX documents, what the person is trying to do, in one sentence');
+        // A blueprint journey's story names a document the app does not have.
+        const { story, criteria, ...rest } = j;
+        journeys[i] = rest;
+      }
+    }
   }
   const resolved = { ...d, journeys, blueprintFile: bp.data ? bp.file : null, run: { ...d.run, cwd, origins }, limits: { ...LIMITS, ...d.limits }, restrictions: { ...d.restrictions, allow: (d.restrictions?.allow ?? []).filter((a) => !DENY.includes(a)), deny: [...new Set([...DENY, ...(d.restrictions?.deny ?? [])])], excludeIntegrations: d.restrictions?.excludeIntegrations ?? [] } };
   problems.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));

@@ -27,6 +27,7 @@
       "type": "object", "additionalProperties": false,
       "properties": {
         "marker": { "type": "string", "minLength": 1 },
+        "assessWithout": { "const": true, "description": "The app's owner chose to assess an app that has no HELIX documents, knowing the result is less definitive (FEAT-009 HLX-07). Never set for them" },
         "flow": { "type": "string", "minLength": 1 },
         "catalog": { "type": "string", "minLength": 1 },
         "include": { "type": "array", "items": { "type": "string", "minLength": 1 } },
@@ -73,7 +74,7 @@
       "items": {
         "type": "object", "additionalProperties": false, "required": ["priority", "role"],
         "allOf": [
-          { "if": { "required": ["blueprint"] }, "else": { "required": ["id", "story", "entry"] } },
+          { "if": { "required": ["blueprint"] }, "else": { "required": ["id", "entry"] } },
           { "if": { "required": ["ai"], "properties": { "ai": { "const": true } } }, "then": { "required": ["scenarios"] } }
         ],
         "properties": {
@@ -88,7 +89,8 @@
               "risky": { "$ref": "#/$defs/scenario" }
             }
           },
-          "story": { "type": "string" },
+          "story": { "type": "string", "description": "A HELIX story ID; required when the app has HELIX documents" },
+          "goal": { "type": "string", "minLength": 1, "description": "What the person is trying to do; required, in place of story, with helix.assessWithout" },
           "criteria": { "type": "array", "items": { "type": "string" } },
           "priority": { "type": "string" },
           "role": { "type": "string" },
