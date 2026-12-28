@@ -221,6 +221,19 @@ describe("theme CSS", () => {
   });
 });
 
+describe("vk-synaptiq text buttons", () => {
+  test("the label is 4.5:1 or more on every ground and surface, at rest, hovered and pressed", () => {
+    for (const ap of ["light", "dark"]) {
+      const t = resolvedJson(src, "vk-synaptiq", ap), fg = solid(t["piq-button-ghost-fg"]);
+      if (ap === "dark") assert.equal(fg, t["piq-color-accent"], "Sky, as links are");
+      for (const g of ["ground", "surface", "surface-sunken"]) for (const layer of ["0%", t["piq-state-layer-hover"], t["piq-state-layer-press"]]) {
+        const bg = solid(`color-mix(in srgb, ${fg} ${layer}, ${solid(t[`piq-color-${g}`])})`);
+        assert.ok(ratio(fg, bg) >= 4.5, `${ap} ${fg} on ${g} at ${layer}: ${ratio(fg, bg).toFixed(2)}:1`);
+      }
+    }
+  });
+});
+
 describe("adding a theme", () => {
   test("a new theme file composes with no code change", () => {
     const s = loadWith("themes/praxis-plain.theme.json", () => ({ name: "praxis-plain", title: "Praxis Plain", brand: "vk-praxis", anatomy: src.themes.get("vk-plain").anatomy }));

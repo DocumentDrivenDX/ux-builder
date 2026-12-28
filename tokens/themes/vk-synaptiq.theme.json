@@ -273,8 +273,8 @@
           "$description": "Arctic, 57% of the way to the accent (#7190A8), for 3:1 on white and on the page (Figma color/control-edge, 2026-12-23)."
         },
         "ghost-fg": {
-          "$value": "{color.accent}",
-          "$description": "Text buttons read as links: the deepened-Arctic accent (Sky in dark)."
+          "$value": "color-mix(in srgb, {color.accent} 75%, {color.text-strong})",
+          "$description": "Text buttons read as links, in the deepened-Arctic accent a quarter of the way to Iron (#446075): at least 4.5:1 on the sunken grey and tinted panels, hovered and pressed too. The accent alone is 4.3:1 there. Sky in dark."
         }
       },
       "pill": {
@@ -924,6 +924,10 @@
           "secondary-border": {
             "$value": "1px solid {color.highlight}",
             "$description": "Arctic as it is, already over 3:1 on dark."
+          },
+          "ghost-fg": {
+            "$value": "{color.accent}",
+            "$description": "Sky as it is, 7:1 or more on every dark ground."
           }
         }
       }
