@@ -1,12 +1,11 @@
-/* state: machine (ELK) and lifecycle (own: the main path on one row, every other transition in
+/* state: machine (layered.mjs) and lifecycle (own: the main path on one row, every other transition in
    its own lane below it) (visuals PRD §5.4). States are pills; the initial state has a filled dot
    leading in; final states have a double outline; failure and cancel paths are muted and dashed. */
 
-import { BASE, boxes, layout, routes } from "./elk.mjs";
+import { layered } from "./layered.mjs";
 import { TOKENS, TYPE, WEIGHT, badges, drawEdge, drawGroup, drawNode, labelSize, wrappedLabelSize, sizeNode, stepsOf } from "../grammar.mjs";
 import { fit, placeLabels } from "./route.mjs";
 
-const elkSize = ({ w, h }) => ({ width: w, height: h });
 const DOT = 7, MARGIN = 32, GAP = 72, LANE = 30, LOOP = 24;
 
 const labelOf = (t) => `${t.event}${t.guard ? ` [${t.guard}]` : ""}${t.action ? ` / ${t.action}` : ""}`;
@@ -41,27 +40,27 @@ async function machine(v, { theme, m }) {
   const sizes = new Map(v.nodes.map((n) => [n.id, sizeNode(m, n, { minWidth: 96 })]));
   const finals = new Set(v.state.final ?? []);
   const edges = v.state.transitions.map(edgeOf);
-  const children = (parent) => v.nodes.filter((n) => (n.parent ?? null) === parent).map((n) => {
-    const kids = children(n.id);
-    return kids.length ? { id: n.id, layoutOptions: { "elk.padding": "[top=40,left=16,bottom=16,right=16]" }, children: kids }
-      : { id: n.id, width: sizes.get(n.id).w, height: sizes.get(n.id).h };
-  });
+  const composite = new Set(v.nodes.filter((n) => v.nodes.some((c) => c.parent === n.id)).map((n) => n.id));
   // A self-transition loops over its state with its label above the loop; where that would run off the
   // top of the drawing, the top margin grows to hold it and the layout runs again.
   const loops = edges.filter((e) => e.from === e.to);
-  const run = (topPad) => layout({ id: "root", layoutOptions: { ...BASE, "elk.direction": "RIGHT", "elk.layered.cycleBreaking.strategy": "MODEL_ORDER", "elk.padding": `[top=${topPad},left=72,bottom=32,right=32]` }, children: children(null),
-    edges: edges.map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: [{ text: e.label, ...elkSize(labelSize(m, e.label)) }] })) });
-  let out = await run(32);
-  const need = loops.length ? Math.max(...loops.map((e) => LOOP + labelSize(m, e.label).h + 6 - boxes(out).get(e.from).y)) : 0;
-  if (need > 0) out = await run(32 + Math.ceil(need));
-  const placed = boxes(out), routed = routes(out);
+  const above = (id) => { const e = loops.find((l) => l.from === id); if (!e) return undefined; const s = labelSize(m, e.label); return { w: s.w + 8, h: LOOP + s.h + 8 }; };
+  const run = (top) => layered({
+    nodes: v.nodes.filter((n) => !composite.has(n.id)).map((n) => ({ id: n.id, parent: n.parent, ...sizes.get(n.id), above: above(n.id) })),
+    groups: v.nodes.filter((n) => composite.has(n.id)).map((n) => ({ id: n.id, parent: n.parent, pad: { top: 40, side: 16, bottom: 16 }, minWidth: Math.ceil(m.width(n.label, TYPE.group, WEIGHT.bold) + 24) })),
+    edges: edges.filter((e) => e.from !== e.to).map((e) => ({ id: e.id, from: e.from, to: e.to, label: labelSize(m, e.label) })),
+    margin: { top, left: 72, bottom: 32, right: 32 },
+  });
+  let out = run(32);
+  const need = loops.length ? Math.max(...loops.map((e) => LOOP + labelSize(m, e.label).h + 6 - out.boxes.get(e.from).y)) : 0;
+  if (need > 0) out = run(32 + Math.ceil(need));
+  const { boxes: placed, routes: routed } = out;
   const items = [];
   const stepIds = stepsOf(v.steps);
   // Composite states are regions behind everything: containers outermost first, then transitions, then the states inside.
-  const composite = new Set(v.nodes.filter((n) => v.nodes.some((c) => c.parent === n.id)).map((n) => n.id));
   const depthOf = (n) => (n.parent ? 1 + depthOf(v.nodes.find((x) => x.id === n.parent)) : 1);
   const leaves = v.nodes.filter((n) => !composite.has(n.id));
-  // ELK draws a self-loop a few pixels tall, under its own label chip. Draw a loop with room, the chip above it.
+  // A self-transition is a loop with room, its chip above it.
   const loopChips = new Map();
   for (const e of loops) {
     const b = placed.get(e.from), x0 = b.x + b.w * 0.35, x1 = b.x + b.w * 0.65, size = labelSize(m, e.label);

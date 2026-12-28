@@ -1,4 +1,4 @@
-/* flow/zoned (visuals PRD §5.1): own placement, ported from HELIX documentor's deploy.py, because ELK
+/* flow/zoned (visuals PRD §5.1): own placement, ported from HELIX documentor's deploy.py, because a layered layout
    cannot match it (ADR-042). Tiers are bands top to bottom; a tier's zones share the width by how
    many boxes each holds, and a zone's boxes share its width. Every line between adjacent tiers takes
    its own lane in the gap between them, lanes ordered so their runs cross as few ends as swaps

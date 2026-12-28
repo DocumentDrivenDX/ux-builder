@@ -104,6 +104,7 @@ test.describe("The site's Reference and Proof pages", () => {
     await expect(page.getByRole("table", { name: "Licences" }).locator("tbody tr")).toHaveCount(new Set(rules.flatMap((r) => r.sources.map((s) => s.licence))).size);
     await expect(page.getByText("ux-builder-78483e2c").last()).toBeVisible();
     await expect(page.getByText(/waived counsel's review/)).toBeVisible();
+    await expect(page.getByText(/approved the rules restated from Apple's and Google's guidelines/)).toBeVisible();
     for (const who of ["Apple or Google", "Microsoft"]) await expect(page.getByText(new RegExp(`not affiliated with or endorsed by ${who}`))).toBeVisible();
     expect(errors).toEqual([]);
   });

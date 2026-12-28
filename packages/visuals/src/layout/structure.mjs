@@ -1,13 +1,14 @@
-/* structure: entities (ELK layered; cards with a field grid, references as crow's-foot lines
-   entering at their field) and tree (ELK mrtree) (visuals PRD §5.3). Keys are marked with a
+/* structure: entities (layered.mjs; cards with a field grid, references as crow's-foot lines
+   entering at their field) and tree (own placement) (visuals PRD §5.3). Keys are marked with a
    short tag (PK, FK, UK), never with colour alone. An exact multiplicity (umf.visual 1.1.0) that
    no crow's foot states, such as 2..5, is written beside the end of the line, never widened. */
 
-import { BASE, boxes, layout, routes } from "./elk.mjs";
+import { layered } from "./layered.mjs";
 import { TOKENS, TYPE, WEIGHT, badges, drawEdge, drawNode, labelSize, wrappedLabelSize, sizeNode, stepsOf } from "../grammar.mjs";
 import { fit, placeLabels } from "./route.mjs";
 import { BOUNDS } from "../schema/validate.mjs";
 
+const EDGE = 24, SIBLING = 24, GENERATION = 48;
 const HEAD = 34, ROW = 22, PAD = 12, TAG = { pk: "PK", fk: "FK", uk: "UK" };
 
 /* The marker for one end: its cardinality, or the cardinality whose bounds a multiplicity states
@@ -29,9 +30,7 @@ export async function layoutStructure(v, ctx) {
 async function tree(v, { theme, m }) {
   const sizes = new Map(v.nodes.map((n) => [n.id, sizeNode(m, n)]));
   const edges = v.nodes.filter((n) => n.parent).map((n) => ({ id: `${n.parent}>${n.id}`, from: n.parent, to: n.id }));
-  const out = await layout({ id: "root", layoutOptions: { ...BASE, "elk.algorithm": "mrtree", "elk.direction": "DOWN", "elk.spacing.nodeNode": "24", "elk.mrtree.edgeRoutingMode": "AVOID_OVERLAP" },
-    children: v.nodes.map((n) => ({ id: n.id, width: sizes.get(n.id).w, height: sizes.get(n.id).h })), edges: edges.map((e) => ({ id: e.id, sources: [e.from], targets: [e.to] })) });
-  const placed = boxes(out);
+  const { boxes: placed, width, height } = tidy(v.nodes, sizes);
   const items = [];
   // Parent to children as an orthogonal comb: down from the parent, across, down into each child.
   for (const e of edges) {
@@ -43,7 +42,29 @@ async function tree(v, { theme, m }) {
     items.push(item);
   }
   for (const n of v.nodes) { const b = placed.get(n.id); items.push(drawNode(theme, m, n, sizes.get(n.id), b.x, b.y)); }
-  return fit({ width: out.width, height: out.height, items });
+  return fit({ width, height, items });
+}
+
+/* A tree placed top down: each parent centred over its children, each generation on its own row, and
+   subtrees side by side in the order they are given. */
+function tidy(nodes, sizes) {
+  const ids = new Set(nodes.map((n) => n.id)), kids = new Map(nodes.map((n) => [n.id, nodes.filter((c) => c.parent === n.id).map((c) => c.id)]));
+  const rows = [], boxes = new Map();
+  const depth = (id, d) => { rows[d] = Math.max(rows[d] ?? 0, sizes.get(id).h); for (const c of kids.get(id)) depth(c, d + 1); };
+  const span = (id) => Math.max(sizes.get(id).w, kids.get(id).reduce((sum, c) => sum + span(c), 0) + SIBLING * Math.max(0, kids.get(id).length - 1));
+  const place = (id, x, d) => {
+    const { w, h } = sizes.get(id), wide = span(id), below = kids.get(id);
+    let at = x + (wide - (below.reduce((sum, c) => sum + span(c), 0) + SIBLING * Math.max(0, below.length - 1))) / 2;
+    for (const c of below) { place(c, at, d + 1); at += span(c) + SIBLING; }
+    const ends = below.map((c) => boxes.get(c)), first = ends[0], last = ends.at(-1);
+    const mid = first ? (first.x + first.w / 2 + last.x + last.w / 2) / 2 : x + wide / 2;
+    boxes.set(id, { x: Math.min(Math.max(x, mid - w / 2), x + wide - w), y: EDGE + rows.slice(0, d).reduce((sum, r) => sum + r + GENERATION, 0), w, h });
+  };
+  const roots = nodes.filter((n) => !ids.has(n.parent)).map((n) => n.id);
+  let x = EDGE;
+  for (const r of roots) depth(r, 0);
+  for (const r of roots) { place(r, x, 0); x += span(r) + SIBLING; }
+  return { boxes, width: x - SIBLING + EDGE, height: 2 * EDGE + rows.reduce((sum, r) => sum + r + GENERATION, 0) - GENERATION };
 }
 
 function cardSize(m, node, fields) {
@@ -85,32 +106,20 @@ async function entities(v, { theme, m }) {
   const fieldsOf = new Map((v.structure.entities ?? []).map((e) => [e.node, e.fields]));
   const sizes = new Map(v.nodes.map((n) => [n.id, cardSize(m, n, fieldsOf.get(n.id) ?? [])]));
   const refs = v.structure.references ?? [];
-  const out = await layout({ id: "root", layoutOptions: { ...BASE, "elk.direction": "RIGHT", "elk.layered.spacing.nodeNodeBetweenLayers": "96" },
-    children: v.nodes.map((n) => ({ id: n.id, width: sizes.get(n.id).w, height: sizes.get(n.id).h })),
-    edges: refs.map((r) => ({ id: r.id, sources: [r.from.node], targets: [r.to.node], labels: r.label ? [{ text: r.label, width: labelSize(m, r.label).w, height: labelSize(m, r.label).h }] : [] })) });
-  const placed = boxes(out), routed = routes(out);
+  // A line enters (and leaves) at its field's row.
   const rowY = (end) => {
-    const b = placed.get(end.node), i = fieldIndex(fieldsOf.get(end.node), end);
-    return i < 0 ? null : b.y + HEAD + i * ROW + ROW / 2;
+    const i = fieldIndex(fieldsOf.get(end.node), end);
+    return i < 0 ? undefined : HEAD + i * ROW + ROW / 2;
   };
-  // Enter (and leave) at the field's row: move the last horizontal leg to that row.
-  const fieldRoute = (r, points) => {
-    let pts = points.map((p) => [...p]);
-    for (const [end, idx] of [["to", pts.length - 1], ["from", 0]]) {
-      const y = r[end].field !== undefined || r[end].fieldId !== undefined ? rowY(r[end]) : null;
-      if (y === null || pts.length < 2) continue;
-      const tip = pts[idx], next = pts[end === "to" ? idx - 1 : idx + 1];
-      if (tip[1] !== next[1]) continue;
-      if (pts.length === 2) {
-        const midX = (pts[0][0] + pts[1][0]) / 2;
-        pts = end === "to" ? [pts[0], [midX, pts[0][1]], [midX, y], [pts[1][0], y]] : [[pts[0][0], y], [midX, y], [midX, pts[1][1]], pts[1]];
-      } else { tip[1] = y; next[1] = y; }
-    }
-    return pts;
-  };
+  const out = layered({
+    nodes: v.nodes.map((n) => ({ id: n.id, w: sizes.get(n.id).w, h: sizes.get(n.id).h })),
+    edges: refs.map((r) => ({ id: r.id, from: r.from.node, to: r.to.node, fromY: rowY(r.from), toY: rowY(r.to), label: r.label ? labelSize(m, r.label) : undefined })),
+    margin: { top: EDGE, left: EDGE, bottom: EDGE, right: EDGE }, column: 96,
+  });
+  const { boxes: placed, routes: routed } = out;
   const items = [];
   const stepIds = stepsOf(v.steps);
-  const lines = refs.map((r) => ({ r, points: fieldRoute(r, routed.get(r.id).points) }));
+  const lines = refs.map((r) => ({ r, points: routed.get(r.id).points }));
   const chips = placeLabels(lines.map(({ r, points }) => ({ id: r.id, points, size: r.label ? labelSize(m, r.label) : null, wrapped: r.label ? wrappedLabelSize(m, r.label) : null })), v.nodes.map((n) => placed.get(n.id)));
   for (const { r, points } of lines) {
     const item = drawEdge(theme, m, { id: r.id, from: r.from.node, to: r.to.node, label: r.label }, points, chips.get(r.id), { cls: "uxb-reference", headless: true });

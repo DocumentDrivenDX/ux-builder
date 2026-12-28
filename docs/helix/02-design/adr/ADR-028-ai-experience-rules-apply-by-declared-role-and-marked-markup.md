@@ -95,7 +95,8 @@ citation (SD-005 *Sources*). Three questions arise:
    - Microsoft Learn's preview, AI-generated agent pages may support a rule
      but never be its only source.
    - ADR-025's counsel waiver extends to these sources. The counsel brief
-     lists them, and counsel's answer is a tracked bead.
+     lists them, and counsel's answer is a tracked bead. Apple's and Google's
+     were approved on 2026-12-28 (ADR-025 *Amendment*).
 
 ## Alternatives Considered
 

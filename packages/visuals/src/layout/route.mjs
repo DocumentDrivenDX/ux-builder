@@ -1,10 +1,10 @@
-/* Route clean-up shared by the ELK layouts: orthogonal polylines with no hairline jogs, and edge
+/* Route clean-up shared by the graph layouts: orthogonal polylines with no hairline jogs, and edge
    labels placed on their own line at its quietest free point (visuals PRD §5.1 "labeled at their
    quietest point, never crossing a node or its text"). */
 
 const EPS = 0.5;
 
-/** Join ELK sections into one orthogonal polyline: every point kept, an elbow where two differ on both axes, collinear points dropped. */
+/** Join sections into one orthogonal polyline: every point kept, an elbow where two differ on both axes, collinear points dropped. */
 export function orthogonal(sections) {
   const pts = [];
   for (const section of sections) for (const p of section) {

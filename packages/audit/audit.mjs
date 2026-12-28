@@ -7,8 +7,8 @@
    Opens each page in Chromium and switches the app through every theme and
    appearance it ships, as a user would (the top-level ThemeProvider answers
    a "piq:set-theme" event; an app without one is switched by its
-   data-theme attributes). In each it runs the checks in collect.js and axe's
-   colour-contrast rule, and takes a screenshot with the findings marked.
+   data-theme attributes). In each it runs the checks in collect.js and
+   contrast.js, and takes a screenshot with the findings marked.
    Findings that recur across themes are merged: a colour that is the same
    in every theme and a token in none is hard-coded.
 
@@ -43,7 +43,7 @@ export const RULES = {
   "outside-theme": "Everything visible is inside the themed element.",
   brand: "The page's favicon and logo follow the theme.",
   fonts: "The theme's fonts are loaded, from the SDK.",
-  contrast: "Text meets WCAG AA contrast (axe color-contrast).",
+  contrast: "Text meets WCAG AA contrast (1.4.3).",
   reflow: "The page does not scroll sideways at the audited width (WCAG 1.4.10 at 320px).",
   "target-size": "Pointer targets are at least the theme's minimum target size (WCAG 2.5.8).",
   "focus-obscured": "A focused control is never hidden behind sticky or fixed content (WCAG 2.4.11).",
@@ -166,7 +166,7 @@ async function overlayShot(page, marked, path) {
    and appearance, and inspect() checks each state. */
 export async function audit({ urls, themes, appearances = ["light", "dark"], widths, ignore = [], rules = {}, contrast = true, out = null, wait = null, cwd = process.cwd(), viewport = { width: 1280, height: 900 }, baseline = null, blueprint = null, modalities = null, sizeClasses = null, log = () => {} }) {
   if (!urls?.length) throw new Error("audit: give at least one URL");
-  const sdk = prepare(cwd, { contrast });
+  const sdk = prepare(cwd);
   const { manifest, interaction } = sdk;
   // The modalities choose the widths and the rule families (FEAT-014 MOD-08).
   // Assumed, the audit runs as before: every check, at the widths given.

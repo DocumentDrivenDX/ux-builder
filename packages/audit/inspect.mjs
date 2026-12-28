@@ -14,13 +14,13 @@
    (stateAffecting): focus-obscured (moves focus, may scroll; both are put
    back) and modal-escape (presses Escape in each open modal; a dialog it
    closes cannot be reopened from outside, so it is reported). The in-page
-   checks add and remove probe elements within one evaluation, and contrast
-   adds axe's script once. */
+   checks add and remove probe elements within one evaluation. */
 
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { collect, installAppOwned } from "./collect.js";
+import { contrastChecks } from "./contrast.js";
 
 const own = createRequire(import.meta.url);
 export const STATE_AFFECTING = ["focus-obscured", "modal-escape"];
@@ -135,10 +135,10 @@ export const sdkRulesIn = (page, uiCss) => page.evaluate((css) => {
 
 /* Everything inspect() needs from the SDK, read once: the app's installed
    @ux-builder/ui and @ux-builder/tokens (else this package's), the
-   interaction limits, and axe. */
-export function prepare(cwd = process.cwd(), { contrast = true } = {}) {
+   and the interaction limits. */
+export function prepare(cwd = process.cwd()) {
   const files = sdkFiles(cwd);
-  return { ...files, limits: files.interaction?.limits ?? { compactDestinations: 5, lineLength: 75 }, axeSource: contrast !== false ? readFileSync(own.resolve("axe-core/axe.min.js"), "utf8") : null };
+  return { ...files, limits: files.interaction?.limits ?? { compactDestinations: 5, lineLength: 75 } };
 }
 
 /* The size-class checks, run in the page at the current width (SDK-20):
@@ -472,14 +472,14 @@ const restore = (page, s) => page.evaluate((s) => {
      cwd             where to find the app's @ux-builder/ui (default: here)
      theme, appearance   default: the outermost [data-theme] element's
      ignore, rules   as audit(); rules[check] = false turns a check off
-     contrast        axe's colour-contrast (default true)
+     contrast        text contrast, WCAG 1.4.3 (default true)
      layout          the size-class checks: reflow, target-size, nav-per-breakpoint, focus-obscured (default true)
      stateAffecting  true, or a list of STATE_AFFECTING checks to run (default none)
      blueprint       the app's blueprint (parsed), for ai-declared and the screens' declared AI
    Returns { findings, marked, skipped, stateAffecting: { ran, restored, notes } }:
    findings in audit()'s shape, marked boxes whose ids index findings. */
 export async function inspect(page, { sdk = null, cwd = process.cwd(), theme, appearance, ignore = [], rules = {}, contrast = true, layout = true, stateAffecting = false, sdkRules = null, blueprint = null } = {}) {
-  sdk ??= prepare(cwd, { contrast });
+  sdk ??= prepare(cwd);
   const asked = stateAffecting === true ? STATE_AFFECTING : Array.isArray(stateAffecting) ? stateAffecting : [];
   const applies = { "focus-obscured": layout && rules["focus-obscured"] !== false, "modal-escape": rules["modal-contract"] !== false };
   const run = STATE_AFFECTING.filter((c) => applies[c] && asked.includes(c));
@@ -503,17 +503,11 @@ export async function inspect(page, { sdk = null, cwd = process.cwd(), theme, ap
     if (box) marked.push({ ...box, ids: [findings.length] });
     findings.push(rest);
   }
-  if (contrast !== false && sdk.axeSource) {
-    if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: sdk.axeSource });
+  if (contrast !== false && rules.contrast !== false) {
     // A logo's text is exempt (WCAG 1.4.3, logotypes).
-    const v = await page.evaluate(async (exclude) => {
-      const { violations } = await window.axe.run({ exclude: [["#__piq_audit_overlay"], [".piq-logo"], ...exclude.map((s) => [s])] }, { runOnly: ["color-contrast"], resultTypes: ["violations"] });
-      return violations.flatMap((x) => x.nodes).map((n) => { const el = document.querySelector(n.target.join(" ")); return { target: n.target, data: n.any?.[0]?.data ?? {}, sdk: !!el && !globalThis.__piqAppOwned(el), preview: el?.closest("[data-preview]")?.dataset.preview ?? null }; });
-    }, all);
-    for (const n of v) {
-      const d = n.data;
+    for (const c of await page.evaluate(contrastChecks, { exclude: ["#__piq_audit_overlay", ".piq-logo", ...all] })) {
       // Inside an SDK widget it is the SDK's to fix: reported, not failed.
-      findings.push({ rule: "contrast", severity: n.sdk ? "warning" : "error", selector: n.target.join(" "), ...(n.preview ? { preview: n.preview } : {}), message: `contrast ${d.contrastRatio ?? "?"}:1 (needs ${d.expectedContrastRatio ?? "4.5:1"}): ${d.fgColor ?? ""} on ${d.bgColor ?? ""}${n.sdk ? " — in an SDK widget: the SDK's to fix, report it to the design-system team" : ""}`, property: "contrast", value: `${d.fgColor} on ${d.bgColor}`, owner: n.sdk ? "sdk" : "app", ...(d.contrastRatio != null ? { measured: { ratio: d.contrastRatio, required: d.expectedContrastRatio ?? "4.5:1" } } : {}) });
+      findings.push({ rule: "contrast", severity: c.sdk ? "warning" : "error", selector: c.selector, ...(c.preview ? { preview: c.preview } : {}), message: `contrast ${c.ratio}:1 (needs ${c.required}): ${c.fg} on ${c.bg}${c.sdk ? " — in an SDK widget: the SDK's to fix, report it to the design-system team" : ""}`, property: "contrast", value: `${c.fg} on ${c.bg}`, owner: c.sdk ? "sdk" : "app", measured: { ratio: c.ratio, required: c.required } });
     }
   }
   const notes = [];

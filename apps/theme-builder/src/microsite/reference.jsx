@@ -286,11 +286,11 @@ export function Sources() {
       </table>
       <p className="uxm-cite"><code>npm run rules</code> (<code>tools/check-rules.mjs</code>) enforces it: a quotation only from an open licence, at most 25 words, credited in the notices.</p>
 
-      <H2 id="counsel">Counsel's review</H2>
-      <Notice tone="warning" title="Counsel's review was waived for the first release">
+      <H2 id="counsel">Review of the sources</H2>
+      <Notice tone="warning" title="Apple's and Google's sources are approved; the review of the others is waived for release">
         {notices.amendment.map((p, i) => <Fragment key={i}>{i ? " " : ""}<Code>{p.replace(/^\*\[[^\]]*\]\*:\s*/, "")}</Code></Fragment>)}
       </Notice>
-      <p>From <a href={notices.adr}>ADR-025, <i>Amendment</i></a>; the brief is <a href={notices.brief}><code>docs/legal/counsel-brief-interaction-rules.md</code></a>. Counsel's answer is tracked as bead <code>{notices.bead}</code>.</p>
+      <p>From <a href={notices.adr}>ADR-025, <i>Amendment</i></a>; the brief is <a href={notices.brief}><code>docs/legal/counsel-brief-interaction-rules.md</code></a>. The open review is tracked as bead <code>{notices.bead}</code>.</p>
 
       <H2 id="disclaimer">Not affiliated</H2>
       <p className="uxr-disclaimer">{notices.disclaimer}</p>

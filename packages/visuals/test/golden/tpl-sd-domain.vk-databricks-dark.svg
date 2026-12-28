@@ -1,99 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1359 167" width="1359" height="167" role="img" aria-labelledby="tpl-sd-domain-title" aria-describedby="tpl-sd-domain-desc" class="uxb-visual uxb-visual--structure-entities" data-visual="tpl-sd-domain" style="font-family:&quot;DM Sans&quot;, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1167 185" width="1167" height="185" role="img" aria-labelledby="tpl-sd-domain-title" aria-describedby="tpl-sd-domain-desc" class="uxb-visual uxb-visual--structure-entities" data-visual="tpl-sd-domain" style="font-family:&quot;DM Sans&quot;, system-ui, sans-serif">
 <title id="tpl-sd-domain-title">Domain Model</title>
 <desc id="tpl-sd-domain-desc">What does the import domain hold?</desc>
-<rect x="0" y="0" width="1359" height="167" style="fill:#09090B"/>
+<rect x="0" y="0" width="1167" height="185" style="fill:#09090B"/>
 <g id="tpl-sd-domain--client--import_session" class="uxb-reference">
-<path d="M164 53 L401 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="261" y="44" width="43" height="18" rx="4" style="fill:#09090B"/>
-<text x="282.5" y="57.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">owns</text>
-<path d="M170 59 L170 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M175 59 L175 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 46 L389 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 60 L389 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 53 L389 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<circle cx="382" cy="53" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M164 82.33 L172 82.33 Q180 82.33 180 90.33 L180 101 Q180 109 188 109 L337 109" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="237" y="100" width="43" height="18" rx="4" style="fill:#09090B"/>
+<text x="258.5" y="113.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">owns</text>
+<path d="M170 88.33 L170 76.33" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M175 88.33 L175 76.33" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 102 L325 109" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 116 L325 109" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 109 L325 109" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<circle cx="318" cy="109" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--import_session--import_file" class="uxb-reference">
-<path d="M541 47 L795 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="637" y="38" width="62" height="18" rx="4" style="fill:#09090B"/>
-<text x="668" y="51.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">contains</text>
-<path d="M547 53 L547 41" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M552 53 L552 41" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 40 L783 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 54 L783 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 47 L783 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M779 41 L779 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M477 115.33 L485 115.33 Q493 115.33 493 123.33 L493 134 Q493 142 501 142 L667 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="549" y="133" width="62" height="18" rx="4" style="fill:#09090B"/>
+<text x="580" y="146.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">contains</text>
+<path d="M483 121.33 L483 109.33" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M488 121.33 L488 109.33" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 135 L655 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 149 L655 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 142 L655 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M651 136 L651 148" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--import_session--source_row" class="uxb-reference">
-<path d="M541 59 L553 59 Q561 59 561 67 L561 105 Q561 113 569 113 L795 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="649" y="104" width="59" height="18" rx="4" style="fill:#09090B"/>
-<text x="678.5" y="117.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">accepts</text>
-<path d="M547 65 L547 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M552 65 L552 53" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 106 L783 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 120 L783 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M795 113 L783 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<circle cx="776" cy="113" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M477 102.67 L485 102.67 Q493 102.67 493 94.67 L493 84 Q493 76 501 76 L667 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="551" y="67" width="59" height="18" rx="4" style="fill:#09090B"/>
+<text x="580.5" y="80.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">accepts</text>
+<path d="M483 108.67 L483 96.67" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M488 108.67 L488 96.67" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 69 L655 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 83 L655 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M667 76 L655 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<circle cx="648" cy="76" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--client--mapping_profile" class="uxb-reference">
-<path d="M164 65 L176 65 Q184 65 184 73 L184 111 Q184 119 192 119 L401 119" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="270" y="110" width="45" height="18" rx="4" style="fill:#09090B"/>
-<text x="292.5" y="123.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">saves</text>
-<path d="M170 71 L170 59" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M175 71 L175 59" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 112 L389 119" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 126 L389 119" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M401 119 L389 119" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<circle cx="382" cy="119" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M164 69.67 L172 69.67 Q180 69.67 180 61.67 L180 51 Q180 43 188 43 L337 43" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="236" y="34" width="45" height="18" rx="4" style="fill:#09090B"/>
+<text x="258.5" y="47.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">saves</text>
+<path d="M170 75.67 L170 63.67" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M175 75.67 L175 63.67" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 36 L325 43" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 50 L325 43" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M337 43 L325 43" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<circle cx="318" cy="43" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--import_file--validation_result" class="uxb-reference">
-<path d="M935 47 L1195 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="1031" y="38" width="68" height="18" rx="4" style="fill:#09090B"/>
-<text x="1065" y="51.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">produces</text>
-<path d="M941 53 L941 41" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M946 53 L946 41" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 40 L1183 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 54 L1183 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 47 L1183 47" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<circle cx="1176" cy="47" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M807 142 L1003 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="871" y="133" width="68" height="18" rx="4" style="fill:#09090B"/>
+<text x="905" y="146.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">produces</text>
+<path d="M813 148 L813 136" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M818 148 L818 136" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 135 L991 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 149 L991 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 142 L991 142" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<circle cx="984" cy="142" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--source_row--match_evidence" class="uxb-reference">
-<path d="M935 113 L1195 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<rect x="1033" y="104" width="65" height="18" rx="4" style="fill:#09090B"/>
-<text x="1065.5" y="117.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">supports</text>
-<path d="M941 119 L941 107" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M946 119 L946 107" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 106 L1183 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 120 L1183 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<path d="M1195 113 L1183 113" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
-<circle cx="1176" cy="113" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M807 76 L1003 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<rect x="873" y="67" width="65" height="18" rx="4" style="fill:#09090B"/>
+<text x="905.5" y="80.2" text-anchor="middle" style="fill:#FAFAFA;font-size:12px;font-weight:400">supports</text>
+<path d="M813 82 L813 70" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M818 82 L818 70" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 69 L991 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 83 L991 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<path d="M1003 76 L991 76" style="fill:none;stroke:#9F9FA9;stroke-width:1.5px"/>
+<circle cx="984" cy="76" r="4.5" style="fill:#09090B;stroke:#9F9FA9;stroke-width:1.5px"/>
 </g>
 <g id="tpl-sd-domain--client" class="uxb-entity">
-<rect x="24" y="40" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="36" y="62" style="fill:#FFFFFF;font-size:13px;font-weight:600">Client</text>
+<rect x="24" y="57" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="36" y="79" style="fill:#FFFFFF;font-size:13px;font-weight:600">Client</text>
 </g>
 <g id="tpl-sd-domain--import_session" class="uxb-entity">
-<rect x="401" y="34" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="413" y="56" style="fill:#FFFFFF;font-size:13px;font-weight:600">Import Session</text>
+<rect x="337" y="90" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="349" y="112" style="fill:#FFFFFF;font-size:13px;font-weight:600">Import Session</text>
 </g>
 <g id="tpl-sd-domain--import_file" class="uxb-entity">
-<rect x="795" y="28" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="807" y="50" style="fill:#FFFFFF;font-size:13px;font-weight:600">Import File</text>
+<rect x="667" y="123" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="679" y="145" style="fill:#FFFFFF;font-size:13px;font-weight:600">Import File</text>
 </g>
 <g id="tpl-sd-domain--source_row" class="uxb-entity">
-<rect x="795" y="94" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="807" y="116" style="fill:#FFFFFF;font-size:13px;font-weight:600">Source Row</text>
+<rect x="667" y="57" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="679" y="79" style="fill:#FFFFFF;font-size:13px;font-weight:600">Source Row</text>
 </g>
 <g id="tpl-sd-domain--mapping_profile" class="uxb-entity">
-<rect x="401" y="100" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="413" y="122" style="fill:#FFFFFF;font-size:13px;font-weight:600">Mapping Profile</text>
+<rect x="337" y="24" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="349" y="46" style="fill:#FFFFFF;font-size:13px;font-weight:600">Mapping Profile</text>
 </g>
 <g id="tpl-sd-domain--validation_result" class="uxb-entity">
-<rect x="1195" y="28" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="1207" y="50" style="fill:#FFFFFF;font-size:13px;font-weight:600">Validation Result</text>
+<rect x="1003" y="123" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="1015" y="145" style="fill:#FFFFFF;font-size:13px;font-weight:600">Validation Result</text>
 </g>
 <g id="tpl-sd-domain--match_evidence" class="uxb-entity">
-<rect x="1195" y="94" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
-<text x="1207" y="116" style="fill:#FFFFFF;font-size:13px;font-weight:600">Match Evidence</text>
+<rect x="1003" y="57" width="140" height="38" rx="8" style="fill:#18181B;stroke:#9F9FA9;stroke-width:1.5px"/>
+<text x="1015" y="79" style="fill:#FFFFFF;font-size:13px;font-weight:600">Match Evidence</text>
 </g>
 </svg>

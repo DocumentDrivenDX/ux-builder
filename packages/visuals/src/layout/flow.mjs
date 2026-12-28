@@ -1,14 +1,13 @@
-/* flow: network, pipeline, zoned and lanes (visuals PRD §5.1). ELK lays out network and pipeline;
+/* flow: network, pipeline, zoned and lanes (visuals PRD §5.1). layered.mjs lays out network and pipeline;
    zoned and lanes are our own placement (zoned.mjs, lanes.mjs). */
 
-import { BASE, boxes, layout, routes } from "./elk.mjs";
+import { layered } from "./layered.mjs";
 import { GROUP_PAD, TYPE, WEIGHT, badges, drawEdge, drawGroup, drawNode, labelSize, wrappedLabelSize, sizeNode, stepsOf } from "../grammar.mjs";
 import { fit, placeLabels, placeTopLabel } from "./route.mjs";
 import { layoutZoned } from "./zoned.mjs";
 import { layoutLanes } from "./lanes.mjs";
 
-const LINE_ROOM = 36, BUSY = 4;
-const pad = (p) => `[top=${p.top},left=${p.side},bottom=${p.bottom},right=${p.side}]`;
+const LINE_ROOM = 36, BUSY = 4, MARGIN = { top: 24, left: 24, bottom: 24, right: 24 };
 
 export async function layoutFlow(v, ctx) {
   if (v.form === "zoned") return layoutZoned(v, ctx);
@@ -16,8 +15,8 @@ export async function layoutFlow(v, ctx) {
   const { theme, m } = ctx;
   const form = v.form;
   const sizes = new Map(v.nodes.map((n) => [n.id, sizeNode(m, n)]));
-  // A box many lines leave or enter on one side is widened along that side, so ELK spaces their ends
-  // apart instead of packing them into a bundle (ELK spreads a side's ends evenly across it).
+  // A box many lines leave or enter on one side is widened along that side, which spaces their
+  // ends apart instead of packing them into a bundle (a side's ends are spread evenly along it).
   const across = "h";
   for (const n of v.nodes) {
     const out = (v.edges ?? []).filter((e) => e.from === n.id && e.to !== n.id).length;
@@ -26,39 +25,37 @@ export async function layoutFlow(v, ctx) {
     if (Math.max(out, into) >= BUSY) s[across] = Math.max(s[across], Math.max(out, into) * LINE_ROOM + 24);
   }
   const groups = v.groups ?? [];
-  const childrenOf = (parent) => [
-    ...groups.filter((g) => (g.parent ?? null) === parent).map(groupNode),
-    ...v.nodes.filter((n) => (n.group ?? null) === parent).map((n) => ({ id: n.id, width: sizes.get(n.id).w, height: sizes.get(n.id).h })),
-  ];
-  function groupNode(g) {
-    // Wide enough for its label and room to step past a line coming in from above.
-    const min = Math.ceil(m.width(g.label, TYPE.group, WEIGHT.bold) + 2 * 12 + 48);
-    return { id: g.id, layoutOptions: { ...spacing, "elk.padding": pad(GROUP_PAD), "elk.nodeSize.constraints": "[MINIMUM_SIZE]", "elk.nodeSize.minimum": `(${min}, 0)` }, children: childrenOf(g.id) };
+  // Edges with the same ends and kind travel as one line under one chip naming each.
+  const bundles = new Map();
+  for (const e of v.edges ?? []) {
+    const key = `${e.from}>${e.to}>${e.kind ?? ""}`;
+    if (!bundles.has(key)) bundles.set(key, []);
+    bundles.get(key).push(e);
   }
-  const options = { ...BASE, "elk.direction": "RIGHT" };
-  // ELK reads spacing per graph level: regions and tiers get the same room between lines as the root.
-  const spacing = Object.fromEntries(Object.entries(BASE).filter(([k]) => k.includes("spacing")));
-  let top = childrenOf(null);
-  if (form === "pipeline") options["elk.layered.cycleBreaking.strategy"] = "MODEL_ORDER";
-  if (form === "pipeline") options["elk.layered.thoroughness"] = "40";
-
-  // A pipeline's return line loops under or over the row. Its label is not given to ELK, which would
+  const lead = new Map(), text = new Map();
+  for (const list of bundles.values()) {
+    for (const e of list) lead.set(e.id, list[0]);
+    const labels = list.map((e) => e.label).filter(Boolean);
+    if (labels.length) text.set(list[0].id, labels.join(" · "));
+  }
+  // A pipeline's return line loops under or over the row. The layout is not told of its label, which would
   // open a gap in the row for it; the chip is placed on the line afterwards, like any other.
   const back = form === "pipeline" ? backEdges(v) : new Set();
-  const edges = (v.edges ?? []).map((e) => ({ id: e.id, sources: [e.from], targets: [e.to], labels: e.label && !back.has(e.id) ? [{ text: e.label, ...dims(labelSize(m, e.label)) }] : [] }));
-  let out = await layout({ id: "root", layoutOptions: options, children: top, edges });
-  // Given a width the drawing is wider than, a pipeline wraps: ELK cuts the row into two rows, then
-  // three, … that snake back, aiming at the shape of that width, and the first that fits is drawn. When
-  // none fits the narrowest is drawn, and draw() warns that the width is exceeded.
+  // Given a width the drawing is wider than, a pipeline wraps into rows read like lines of text. When no
+  // wrap fits, the narrowest is drawn, and draw() warns that the width is exceeded.
+  const graph = {
+    nodes: v.nodes.map((n) => ({ id: n.id, parent: n.group, ...sizes.get(n.id) })),
+    // Wide enough for its label and room to step past a line coming in from above.
+    groups: groups.map((g) => ({ id: g.id, parent: g.parent, pad: GROUP_PAD, minWidth: Math.ceil(m.width(g.label, TYPE.group, WEIGHT.bold) + 2 * 12 + 48) })),
+    edges: [...bundles.values()].map(([e]) => ({ id: e.id, from: e.from, to: e.to, label: text.has(e.id) && !back.has(e.id) ? labelSize(m, text.get(e.id)) : undefined })),
+    margin: MARGIN,
+  };
+  let out = layered(graph);
   if (form === "pipeline" && ctx.width && out.width > ctx.width) {
-    const row = out.height;
-    for (let rows = 2; rows <= Math.min(6, v.nodes.length); rows++) {
-      const wrapped = await layout({ id: "root", layoutOptions: { ...options, "elk.layered.wrapping.strategy": "MULTI_EDGE", "elk.aspectRatio": String(ctx.width / (row * rows)), "elk.layered.wrapping.correctionFactor": "1" }, children: top, edges });
-      if (wrapped.width < out.width && !runsThroughNode(wrapped, v)) out = wrapped;
-      if (out.width <= ctx.width) break;
-    }
+    const wrapped = layered({ ...graph, width: ctx.width });
+    if (wrapped.width < out.width) out = wrapped;
   }
-  const placed = boxes(out), routed = routes(out);
+  const { boxes: placed, routes: routed } = out;
 
   const items = [];
   const depthOf = (g) => (g.parent ? 1 + depthOf(groups.find((x) => x.id === g.parent)) : 1);
@@ -74,23 +71,12 @@ export async function layoutFlow(v, ctx) {
     labelBoxes.push({ x: at - 4, y: b.y + 4, w: width + 8, h: 22 });
     items.push(drawGroup(m, g, { x: b.x, y: b.y, w: b.w, h: b.h }, depthOf(g), at));
   }
-  // Edges with the same ends and kind travel as one line under one chip naming each.
-  const bundles = new Map();
-  for (const e of v.edges ?? []) {
-    const key = `${e.from}>${e.to}>${e.kind ?? ""}`;
-    if (!bundles.has(key)) bundles.set(key, []);
-    bundles.get(key).push(e);
-  }
-  const lead = new Map(), text = new Map();
-  for (const list of bundles.values()) {
-    for (const e of list) lead.set(e.id, list[0]);
-    const labels = list.map((e) => e.label).filter(Boolean);
-    if (labels.length) text.set(list[0].id, labels.join(" · "));
-  }
   const obstacles = [...v.nodes.map((n) => placed.get(n.id)), ...labelBoxes];
   const chips = placeLabels([...bundles.values()].map(([e]) => ({ id: e.id, points: routed.get(e.id).points, size: text.has(e.id) ? labelSize(m, text.get(e.id)) : null, wrapped: text.has(e.id) ? wrappedLabelSize(m, text.get(e.id)) : null })), obstacles);
   const stepIds = stepsOf(v.steps);
-  for (const e of v.edges ?? []) {
+  // The line that carries the chip is drawn last of its bundle, so no other runs over the words.
+  const leads = (e) => (lead.get(e.id).id === e.id ? 1 : 0);
+  for (const e of [...(v.edges ?? [])].sort((a, b) => leads(a) - leads(b))) {
     const first = lead.get(e.id), isLead = first.id === e.id;
     const drawn = isLead && text.has(e.id) ? { ...e, label: text.get(e.id) } : { ...e, label: isLead ? e.label : undefined };
     const item = drawEdge(theme, m, drawn, routed.get(first.id).points, isLead ? chips.get(e.id) : null);
@@ -127,24 +113,6 @@ function backEdges(v) {
   for (const n of v.nodes) if (!state.has(n.id)) walk(n.id);
   return found;
 }
-
-/* Whether any line of a laid-out graph passes through a node that is not one of its ends. */
-function runsThroughNode(out, v) {
-  const at = boxes(out), ends = new Map((v.edges ?? []).map((e) => [e.id, new Set([e.from, e.to])]));
-  for (const [id, { points }] of routes(out)) {
-    for (const n of v.nodes) {
-      if (ends.get(id)?.has(n.id)) continue;
-      const b = at.get(n.id);
-      for (let i = 1; i < points.length; i++) {
-        const [[x1, y1], [x2, y2]] = [points[i - 1], points[i]];
-        if (Math.max(x1, x2) > b.x + 1 && Math.min(x1, x2) < b.x + b.w - 1 && Math.max(y1, y2) > b.y + 1 && Math.min(y1, y2) < b.y + b.h - 1) return true;
-      }
-    }
-  }
-  return false;
-}
-
-const dims = ({ w, h }) => ({ width: w, height: h });
 
 /* Whether a region's box would overlap a node or a region that is neither inside it nor around it. */
 function collides(box, group, groups, placed, nodes) {

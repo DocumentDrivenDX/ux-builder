@@ -92,7 +92,7 @@ risky), stops at the approval, and reports what a person would find hard.
 | Voice | "Does our copy make the AI sound like a person?" | A lint warning |
 | Adaptive Cards | "An agent sends Adaptive Cards. Will they work, and are they well made?" | Cards rendered with SDK components in the app's theme; the card rules; `checkCard` |
 | Assessment | "Is this AI journey usable when things go wrong?" | AI heuristics; normal, error-prone and risky scenarios |
-| Provenance | "Can we use these sources?" | Paraphrased, cited, licence recorded; counsel's review open |
+| Provenance | "Can we use these sources?" | Paraphrased, cited, licence recorded; Apple's and Google's approved 2026-12-28, review of the others open |
 
 ### Terms
 
@@ -296,7 +296,8 @@ AIP-01. Every AI rule cites at least one source and paraphrases it.
 
 AIP-02. The operator's waiver of counsel's review (ADR-025 *Amendment*)
 extends to these sources. The counsel brief lists them, and counsel's answer
-is tracked as bead `ux-builder-78483e2c` until resolved.
+is tracked as bead `ux-builder-78483e2c` until resolved. Apple's and Google's were
+approved by Erik LaBianca on 2026-12-28.
 
 AIP-03. Microsoft Learn's agent pages are marked *preview* and
 *AI-generated*. They support a rule, but do not stand as its only source.
@@ -354,8 +355,9 @@ SD-005's order (`ux-builder-9402b67e`, `-ed8a47cf`, `-eab73205`, `-2cdcb19a`,
 
 - The rules restate sources in our own words. Sources' licences checked
   2026-10-21: Microsoft terms (Design article, Learn, HAX), PAIR CC BY-NC-SA
-  4.0, the paper CC BY-NC-ND 4.0, Apple terms. Counsel has not reviewed
-  them; the operator waived that for now (AIP-02).
+  4.0, the paper CC BY-NC-ND 4.0, Apple terms. Apple's and
+  Google's are approved (2026-12-28); the others are not reviewed, and the
+  operator waived that for now (AIP-02).
 - The audit cannot judge what a model says. It checks the UI around the
   output, never the output's truth.
 

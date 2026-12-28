@@ -42,5 +42,6 @@ US-066 was reserved for the theme builder's assessment proposal P-3 (build a
 theme on a phone-width screen). The operator dropped it on 2026-10-23
 (AR-2026-10-22 D-10): the builder runs locally on a developer's machine
 (ADR-019). The ID is not reused.
-Other open items: counsel's review of the rule sources (`ux-builder-78483e2c`)
+Other open items: the review of the rule sources (`ux-builder-78483e2c`;
+Apple's and Google's were approved on 2026-12-28, the others are still open)
 and the follow-ups from AR-2026-10-21. `ddx bead ready` lists what can start.

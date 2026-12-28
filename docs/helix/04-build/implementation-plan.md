@@ -29,7 +29,8 @@ B-007 to B-012 built 2026-10-21: increments 2 and 3 (US-060, US-061,
 US-063, US-064, US-065) are built and every FEAT-009 criterion is cited by a
 test. B-017 built 2026-10-21 (AR-2026-10-21 C1 to C8).
 The legal review ADR-025 asks for is prepared as `docs/legal/counsel-brief-interaction-rules.md`;
-counsel's answer is still to come.
+Apple's and Google's sources were approved on 2026-12-28, and the review of
+the others is still to come.
 
 ## Later features *[Added 2026-10-22]*
 
