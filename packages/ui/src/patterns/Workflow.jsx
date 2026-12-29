@@ -20,10 +20,12 @@ const formData = (form) => {
    is { id, title, content, validate? }: content is a node or a function of
    { data, errors } (data holds every answer so far, so a later step can show
    an earlier one instead of asking again, WCAG 3.3.7); validate(data)
-   returns { field: message } for what is wrong. review(data) draws the last
-   step. Fields need name attributes. */
-export function Wizard({ title, steps = [], review, onSaveDraft, onFinish, saveDraftLabel = "Save draft", backLabel = "Back", nextLabel = "Continue", finishLabel = "Submit", reviewTitle = "Check your answers", className }) {
-  const all = review ? [...steps, { id: "review", title: reviewTitle, content: ({ data }) => review(data) }] : steps;
+   returns { field: message } for what is wrong. review(data, { goTo }) draws
+   the last step; goTo(index) returns to a step (a Change link). onFinish(data,
+   { goTo }) gets every answer; busy shows the finish button working while the
+   app sends them. Fields need name attributes. */
+export function Wizard({ title, steps = [], review, onSaveDraft, onFinish, busy = false, saveDraftLabel = "Save draft", backLabel = "Back", nextLabel = "Continue", finishLabel = "Submit", reviewTitle = "Check your answers", className }) {
+  const all = review ? [...steps, { id: "review", title: reviewTitle, content: ({ data }) => review(data, { goTo: go }) }] : steps;
   const [at, setAt] = useState(0);
   const [errors, setErrors] = useState({});
   const [attempt, setAttempt] = useState(0);
@@ -40,7 +42,7 @@ export function Wizard({ title, steps = [], review, onSaveDraft, onFinish, saveD
     const now = read();
     const problems = Object.fromEntries(Object.entries(step.validate?.(now) ?? {}).filter(([, m]) => m));
     if (Object.keys(problems).length) { setData(now); setErrors(problems); setAttempt((n) => n + 1); return; }
-    if (last) { onFinish?.(now); return; }
+    if (last) { if (!busy) onFinish?.(now, { goTo: go }); return; }
     go(at + 1);
   }
   const idOf = (name) => form.current?.elements.namedItem(name)?.id ?? name;
@@ -60,7 +62,7 @@ export function Wizard({ title, steps = [], review, onSaveDraft, onFinish, saveD
         </section>
       ))}
       <div className="piq-wizard__actions">
-        <Button type="submit" onClick={(e) => { e.preventDefault(); next(e); }}>{last ? finishLabel : nextLabel}</Button>
+        <Button type="submit" busy={last && busy} onClick={(e) => { e.preventDefault(); next(e); }}>{last ? finishLabel : nextLabel}</Button>
         {at > 0 && <Button variant="secondary" onClick={() => go(at - 1)}>{backLabel}</Button>}
         {onSaveDraft && <Button variant="text" onClick={() => onSaveDraft(read())}>{saveDraftLabel}</Button>}
       </div>
@@ -95,8 +97,10 @@ export function TaskList({ title, sections = [], statusLabels = STATUS, complete
    each, and what submitting will do said before the submit button (WCAG
    3.3.4). Once the app reports the result, a confirmation panel shows it
    with its reference. sections: [{ id, title, answers: [{ label, value }],
-   href }]; result: { title, reference, text }. */
-export function ReviewConfirm({ title = "Check your answers", sections = [], consequence, submitLabel = "Submit", onSubmit, changeLabel = "Change", result, className }) {
+   href }]; result: { title, reference, text }. onChange(section, event) takes
+   a Change link's click instead of the browser. A null title or submitLabel
+   leaves out the heading or the button (inside a Wizard, which has both). */
+export function ReviewConfirm({ title = "Check your answers", sections = [], consequence, submitLabel = "Submit", onSubmit, onChange, changeLabel = "Change", result, className }) {
   const panel = useRef(null);
   useEffect(() => { if (result) panel.current?.focus(); }, [result]);
   if (result) {
@@ -110,18 +114,18 @@ export function ReviewConfirm({ title = "Check your answers", sections = [], con
   }
   return (
     <div className={`piq-review${className ? ` ${className}` : ""}`}>
-      <h2 className="piq-review__title">{title}</h2>
+      {title && <h2 className="piq-review__title">{title}</h2>}
       {sections.map((s) => (
         <section key={s.id} className="piq-review__section" aria-labelledby={`${s.id}-review`}>
           <div className="piq-review__head">
             <h3 id={`${s.id}-review`} className="piq-review__section-title">{s.title}</h3>
-            <a href={s.href} className="piq-review__change">{changeLabel}<span className="piq-visually-hidden"> {s.title}</span></a>
+            <a href={s.href} className="piq-review__change" onClick={(e) => { if (onChange) { e.preventDefault(); onChange(s, e); } }}>{changeLabel}<span className="piq-visually-hidden"> {s.title}</span></a>
           </div>
           <DescriptionList items={s.answers} />
         </section>
       ))}
       {consequence && <p className="piq-review__consequence">{consequence}</p>}
-      <Button onClick={() => onSubmit?.()}>{submitLabel}</Button>
+      {submitLabel && <Button onClick={() => onSubmit?.()}>{submitLabel}</Button>}
     </div>
   );
 }
