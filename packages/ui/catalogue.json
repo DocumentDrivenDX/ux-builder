@@ -2304,6 +2304,10 @@
           "default": null
         },
         {
+          "name": "onOpen",
+          "default": null
+        },
+        {
           "name": "moveLabel",
           "default": "\"Move to\""
         },
@@ -3304,7 +3308,7 @@
     {
       "name": "ExportDialog",
       "type": "component",
-      "purpose": "Taking records out: a modal dialog to choose the format and the fields, then the export runs; a long one shows its progress outside the dialog, so the user can close it and keep working, and announces when the file is ready with a link to it. formats and fields: [{ value, label }]; onExport({ format, fields }); progress (0-100 while running, else null); ready: { href, label }.",
+      "purpose": "Taking records out: a modal dialog to choose the format and the fields, then the export runs; a long one shows its progress outside the dialog, so the user can close it and keep working, and announces when the file is ready with a link to it. formats and fields: [{ value, label }]; onExport({ format, fields }); progress (0-100 while running, else null); ready: { href, label }; description: a line above the choices saying what will be exported (which rows, as filtered).",
       "props": [
         {
           "name": "open",
@@ -3317,6 +3321,10 @@
         {
           "name": "title",
           "default": "\"Export\""
+        },
+        {
+          "name": "description",
+          "default": null
         },
         {
           "name": "formats",
@@ -4802,6 +4810,10 @@
           "default": null
         },
         {
+          "name": "onChange",
+          "default": null
+        },
+        {
           "name": "changeLabel",
           "default": "\"Change\""
         },
@@ -5542,6 +5554,10 @@
           "default": null
         },
         {
+          "name": "busy",
+          "default": "false"
+        },
+        {
           "name": "saveDraftLabel",
           "default": "\"Save draft\""
         },
@@ -5731,12 +5747,36 @@
           "default": null
         },
         {
+          "name": "onOpen",
+          "default": null
+        },
+        {
           "name": "people",
           "default": "[]"
         },
         {
           "name": "title",
           "default": "\"Review queue\""
+        },
+        {
+          "name": "approveLabel",
+          "default": "\"Approve\""
+        },
+        {
+          "name": "rejectLabel",
+          "default": "\"Reject\""
+        },
+        {
+          "name": "commentLabel",
+          "default": "\"Comment\""
+        },
+        {
+          "name": "commentHint",
+          "default": "\"Say why, so the author can fix it.\""
+        },
+        {
+          "name": "busy",
+          "default": "false"
         },
         {
           "name": "emptyTitle",
@@ -5919,7 +5959,7 @@
     {
       "name": "Conversation",
       "type": "component",
-      "purpose": "A conversation with an assistant: the messages as a log, a composer, Stop while a reply streams, Retry when one fails, suggestions, and each reply's reasoning, tool calls, sources, approvals, artifacts and generated components. Finished replies are announced once each, never token by token.",
+      "purpose": "A conversation with an assistant: the messages as a log, a composer, Stop while a reply streams, Retry when one fails, suggestions, and each reply's reasoning, tool calls, sources, approvals, artifacts and generated components. With attachments ({ items, onAttach, onRemove, accept, disabled, waiting }), the person can also attach files (a button, paste or drop); the app uploads them and gives back each one's status, and a user message's attachments show as chips.",
       "props": [
         {
           "name": "messages",
@@ -5995,6 +6035,22 @@
         },
         {
           "name": "className",
+          "default": null
+        },
+        {
+          "name": "attachments",
+          "default": null
+        },
+        {
+          "name": "onOpenFile",
+          "default": null
+        },
+        {
+          "name": "draftRequest",
+          "default": null
+        },
+        {
+          "name": "progress",
           "default": null
         }
       ],

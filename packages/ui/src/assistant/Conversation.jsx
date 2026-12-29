@@ -95,9 +95,12 @@ function useReplyingPhrase(replying, active) {
     const t = setInterval(() => setI((n) => (n + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length), ROTATE_MS);
     return () => clearInterval(t);
   }, [active, list.length]);
-  return bare(list[i % list.length] ?? STRINGS.replying);
+  const phrase = list[i % list.length] ?? STRINGS.replying;
+  return Array.isArray(replying) ? { phrase: bare(phrase), dots: true } : { phrase, dots: false };
 }
-function ReplyingState({ phrase }) {
+function ReplyingState({ phrase, dots }) {
+  // One phrase stands as it is written; the dots are a list's.
+  if (!dots) return <p className="piq-message__state" data-state="replying">{phrase}</p>;
   return (
     <p className="piq-message__state" data-state="replying">
       <span key={phrase} className="piq-message__phrase">{phrase}</span>
@@ -208,7 +211,7 @@ export function Conversation({
 
   const streaming = messages.some((m) => m.role === "assistant" && m.status === "streaming");
   const blocked = disabledReason || (streaming ? s.busy : null);
-  const phrase = useReplyingPhrase(s.replying, streaming);
+  const replyingNow = useReplyingPhrase(s.replying, streaming);
   const replyingStatus = Array.isArray(s.replying) ? (strings?.replyingStatus ?? STRINGS.replying) : s.replying;
   const decided = { ...decisions, ...own };
   const latest = useMemo(() => latestRequests(messages), [messages]);
@@ -338,7 +341,7 @@ export function Conversation({
         <div className="piq-message__content" data-piq-ai="generated" aria-describedby={disclosureId}>
           {group(parts).map((p, i) => renderPart(m, p, i, ctx))}
         </div>
-        {status === "streaming" && !progress && <ReplyingState phrase={phrase} />}
+        {status === "streaming" && !progress && <ReplyingState {...replyingNow} />}
         {status === "stopped" && <p className="piq-message__state">{s.stopped}</p>}
         {status === "error" && (
           <div className="piq-message__error">
