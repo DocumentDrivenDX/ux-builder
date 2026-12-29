@@ -10,25 +10,34 @@ import { sizeAtLeast, useSizeClass } from "./Regions.jsx";
    moves by dragging it to a column or by its "Move to" menu, so dragging is
    never the only way (WCAG 2.5.7). Below the medium size class one column
    shows at a time, with tabs to switch. columns: [{ id, title }]; cards:
-   [{ id, title, status, content? }]; onMove(card, status). */
-export function Board({ label, columns = [], cards = [], onMove, moveLabel = "Move to", className }) {
+   [{ id, title, status, content?, href?, movable? }]; onMove(card, status).
+   A card with movable false (or every card, without onMove) has no drag and
+   no menu. A card with an href has its title as a link; onOpen(card, event)
+   takes the click instead of the browser. */
+export function Board({ label, columns = [], cards = [], onMove, onOpen, moveLabel = "Move to", className }) {
   const root = useRef(null);
   const size = useSizeClass(root);
   const [dragging, setDragging] = useState(null);
   const of = (id) => cards.filter((c) => c.status === id);
   const heading = (col) => `${col.title} (${of(col.id).length})`;
 
+  const movable = (c) => !!onMove && c.movable !== false;
   const card = (c) => (
-    <li key={c.id} className="piq-board__card" draggable onDragStart={(e) => { setDragging(c.id); e.dataTransfer?.setData("text/plain", c.id); }} onDragEnd={() => setDragging(null)}>
-      <p className="piq-board__card-title">{c.title}</p>
+    <li key={c.id} className="piq-board__card" draggable={movable(c) || undefined} data-dragging={dragging === c.id || undefined}
+      onDragStart={movable(c) ? (e) => { setDragging(c.id); e.dataTransfer?.setData("text/plain", c.id); } : undefined} onDragEnd={() => setDragging(null)}>
+      <p className="piq-board__card-title">
+        {c.href ? <a href={c.href} onClick={(e) => { if (onOpen) { e.preventDefault(); onOpen(c, e); } }}>{c.title}</a> : c.title}
+      </p>
       {c.content}
-      <MenuButton label={moveLabel} size="sm" variant="text" buttonLabel={`${moveLabel}: ${c.title}`}
-        items={columns.filter((x) => x.id !== c.status).map((x) => ({ label: x.title, onSelect: () => onMove?.(c, x.id) }))} />
+      {movable(c) && (
+        <MenuButton label={moveLabel} size="sm" variant="text" buttonLabel={`${moveLabel}: ${c.title}`}
+          items={columns.filter((x) => x.id !== c.status).map((x) => ({ label: x.title, onSelect: () => onMove(c, x.id) }))} />
+      )}
     </li>
   );
   const column = (col, withHeading = true) => (
     <section key={col.id} className="piq-board__column" aria-label={heading(col)}
-      onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const id = e.dataTransfer?.getData("text/plain") || dragging; const c = cards.find((x) => x.id === id); if (c && c.status !== col.id) onMove?.(c, col.id); setDragging(null); }}>
+      onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const id = e.dataTransfer?.getData("text/plain") || dragging; const c = cards.find((x) => x.id === id); if (c && movable(c) && c.status !== col.id) onMove(c, col.id); setDragging(null); }}>
       {withHeading && <h3 className="piq-board__heading">{heading(col)}</h3>}
       <ul className="piq-board__cards">{of(col.id).map(card)}</ul>
     </section>

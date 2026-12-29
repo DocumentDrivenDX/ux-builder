@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "./Button.jsx";
 import { Icon } from "../icons/Icon.jsx";
 
@@ -8,7 +8,15 @@ import { Icon } from "../icons/Icon.jsx";
    a letter jumps to the next item starting with it; Escape closes and returns
    focus to the button. items: [{ label, onSelect?, href?, disabled?,
    checked? }]; an item with checked is a radio item, for a current choice.
-   Not for navigation between pages: that is links (PrimaryNav). */
+   Not for navigation between pages: that is links (PrimaryNav).
+
+   The open menu is shown in the browser's top layer (the Popover API) and
+   placed against its button, below it or above it when there is no room, so a
+   scrolling container (a table's horizontal scroll, a card, a dialog) never
+   clips it. Where the Popover API is missing it falls back to drawing the
+   menu under the button, as before. */
+const canPop = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
+const GAP = 4, EDGE = 8;
 export function MenuButton({ label, items = [], icon, variant = "secondary", size, align = "start", buttonLabel, className, ...rest }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -20,6 +28,34 @@ export function MenuButton({ label, items = [], icon, variant = "secondary", siz
   const close = (refocus = true) => { setOpen(false); setActive(-1); if (refocus) button.current?.focus(); };
   const move = (delta) => setActive((a) => enabled[(enabled.indexOf(a) + delta + enabled.length) % enabled.length]);
 
+  // Into the top layer, against the button; follow it while the page or a container scrolls.
+  useLayoutEffect(() => {
+    const m = menu.current, b = button.current;
+    if (!open || !canPop || !m || !b) return undefined;
+    try { m.showPopover(); } catch { return undefined; }
+    const place = () => {
+      const r = b.getBoundingClientRect();
+      m.style.minWidth = `${Math.round(r.width)}px`; // at least as wide as its button (not the viewport, its containing block here)
+      const w = m.offsetWidth, h = m.offsetHeight;
+      const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+      const rtl = getComputedStyle(b).direction === "rtl";
+      const atEnd = (align === "end") !== rtl;
+      let left = atEnd ? r.right - w : r.left;
+      left = Math.max(EDGE, Math.min(left, vw - w - EDGE));
+      const below = vh - r.bottom - GAP, above = r.top - GAP;
+      const top = h <= below || below >= above ? r.bottom + GAP : Math.max(EDGE, r.top - GAP - h);
+      m.style.left = `${Math.round(left)}px`;
+      m.style.top = `${Math.round(top)}px`;
+    };
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+      try { m.hidePopover(); } catch { /* already closed */ }
+    };
+  }, [open, align]);
   useEffect(() => {
     if (open && active >= 0) menu.current?.querySelectorAll("[data-index]")[active]?.focus();
   }, [open, active]);
@@ -64,7 +100,7 @@ export function MenuButton({ label, items = [], icon, variant = "secondary", siz
         <Icon name="chevron-down" className="piq-menubutton__chevron" />
       </Button>
       {open && (
-        <ul ref={menu} id={id} role="menu" aria-label={name} className="piq-menu piq-menubutton__menu" onKeyDown={onMenuKey}>
+        <ul ref={menu} id={id} role="menu" aria-label={name} className="piq-menu piq-menubutton__menu" popover={canPop ? "manual" : undefined} onKeyDown={onMenuKey}>
           {items.map((it, i) => {
             const props = {
               "data-index": i, tabIndex: -1, className: `piq-menu__item${i === active ? " is-hover" : ""}`,

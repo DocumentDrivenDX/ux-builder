@@ -769,6 +769,7 @@
   all: unset;
   display: inline-flex;
   align-items: center;
+  min-block-size: var(--piq-size-target-minimum);
   gap: var(--piq-space-1);
   cursor: pointer;
 }
@@ -879,6 +880,9 @@ th[aria-sort="descending"] .piq-table__arrow { opacity: 1; }
   max-inline-size: var(--piq-size-measure);
 }
 .piq-menubutton[data-align="end"] > .piq-menubutton__menu { inset-inline-start: auto; inset-inline-end: 0; }
+/* Open in the top layer (MenuButton places it against its button), so no container clips it. */
+.piq-menubutton > .piq-menubutton__menu[popover] { position: fixed; inset: auto; margin: 0; min-inline-size: 0; overflow: visible; max-block-size: calc(100dvh - 16px); overflow-y: auto; }
+.piq-menubutton__menu[popover]:not(:popover-open) { display: none; }
 .piq-menubutton__menu .piq-menu__item {
   box-sizing: border-box;
   inline-size: 100%;

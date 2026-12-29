@@ -24,7 +24,7 @@ export const NewMatterWizard = { render: () => <Wizard title="New matter" steps=
 function GridDemo() { const [rows, setRows] = useState([{ id: 1, task: "Draft", hours: 2, fee: 900 }, { id: 2, task: "Review", hours: 1, fee: 450 }]); return <EditableGrid label="Time entries" columns={[{ key: "task", label: "Task" }, { key: "hours", label: "Hours", numeric: true }, { key: "fee", label: "Fee", numeric: true }]} rows={rows} onChange={setRows} newRow={() => ({ id: Date.now(), task: "", hours: 0, fee: 0 })} />; }
 export const TimeEntries = { render: () => <GridDemo /> };
 
-function QueueDemo() { const [i, setI] = useState(0); return <WorkQueue items={[1, 2, 3].map((n) => ({ id: `i${n}`, title: `Invoice ${n}`, content: <p>Details of invoice {n}.</p> }))} index={i} onIndexChange={setI} people={[{ id: "rl", label: "R. Lee" }]} />; }
+function QueueDemo() { const [i, setI] = useState(0); return <WorkQueue items={[1, 2, 3].map((n) => ({ id: `i${n}`, title: `Invoice ${n}`, content: <p>Details of invoice {n}.</p> }))} index={i} onIndexChange={setI} onApprove={() => setI(i + 1)} onReject={() => setI(i + 1)} onAssign={() => {}} people={[{ id: "rl", label: "R. Lee" }]} />; }
 export const ApprovalQueue = { render: () => <QueueDemo /> };
 
 function BoardDemo() { const [cards, setCards] = useState([{ id: "a", title: "Draft claim", status: "todo" }, { id: "b", title: "Disclosure", status: "doing" }]); return <Board label="Matter tasks" columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "Doing" }, { id: "done", title: "Done" }]} cards={cards} onMove={(c, s) => setCards((x) => x.map((y) => (y.id === c.id ? { ...y, status: s } : y)))} />; }

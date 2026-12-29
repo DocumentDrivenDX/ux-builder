@@ -40,7 +40,8 @@ export function formatFunctions(text) {
   });
 }
 
-const INLINE = /(\*\*[^*\n]+\*\*)|(\[[^\]\n]+\]\([^)\s]+\))|(\*[^*\s][^*\n]*\*)|(_[^_\s][^_\n]*_)/g;
+// Underscores inside a word (a field name like client_id) are not emphasis, as in CommonMark.
+const INLINE = /(\*\*[^*\n]+\*\*)|(\[[^\]\n]+\]\([^)\s]+\))|(\*[^*\s][^*\n]*\*)|((?<![\p{L}\p{N}_])_[^_\s][^_\n]*_(?![\p{L}\p{N}_]))/gu;
 function inline(text, key) {
   const out = [];
   let last = 0, i = 0;

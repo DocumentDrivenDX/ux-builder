@@ -254,7 +254,7 @@ describe("US-037 work queue", () => {
   const ITEMS = Array.from({ length: 12 }, (_, i) => ({ id: `i${i + 1}`, title: `Invoice ${i + 1}`, content: h("p", null, `Details ${i + 1}`) }));
   function Queue(props) {
     const [index, setIndex] = useState(2);
-    return h(WorkQueue, { items: ITEMS, index, onIndexChange: setIndex, people: [{ id: "rl", label: "R. Lee" }], ...props });
+    return h(WorkQueue, { items: ITEMS, index, onIndexChange: setIndex, onApprove: () => {}, onReject: () => {}, onAssign: () => {}, people: [{ id: "rl", label: "R. Lee" }], ...props });
   }
 
   // @covers US-037-AC1

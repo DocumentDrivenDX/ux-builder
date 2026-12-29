@@ -960,6 +960,35 @@
 .piq-message__text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .piq-message__state { display: flex; align-items: center; gap: var(--piq-space-2); margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
 .piq-message__state[data-tone="error"] { color: var(--piq-color-text-strong); }
+/* A reply in progress: its phrase fades in as it changes, and three dots pulse after it. */
+.piq-message__state[data-state="replying"] { gap: 0; }
+.piq-message__phrase { animation: piq-phrase-in 240ms ease-out both; }
+.piq-message__dots { display: inline-flex; }
+.piq-message__dots > span { animation: piq-dot 1.2s ease-in-out infinite both; }
+.piq-message__dots > span:nth-child(2) { animation-delay: 160ms; }
+.piq-message__dots > span:nth-child(3) { animation-delay: 320ms; }
+@keyframes piq-dot { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+@keyframes piq-phrase-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .piq-message__phrase, .piq-message__dots > span { animation: none; opacity: 1; }
+}
+/* Where the assistant's work stands, at the foot of the conversation (ProgressLine). */
+.piq-conversation__progress {
+  display: grid; gap: var(--piq-space-1); margin-top: var(--piq-space-3);
+  padding: var(--piq-space-3); border-radius: var(--piq-radius-card);
+  background: var(--piq-color-surface-sunken); border: var(--piq-border-default);
+}
+.piq-conversation__progress-text { display: flex; align-items: center; gap: var(--piq-space-2); margin: 0; color: var(--piq-color-text-strong); font-weight: var(--piq-font-weight-strong); }
+.piq-conversation__progress-text .piq-message__dots { margin-inline-start: calc(-1 * var(--piq-space-2)); }
+.piq-conversation__progress-line { margin: 0; padding-inline-start: calc(var(--piq-space-2) + var(--piq-space-3)); color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); font-variant-numeric: tabular-nums; }
+.piq-conversation__progress[data-state="problem"] { border-color: var(--piq-color-status-negative); }
+.piq-conversation__progress-pulse {
+  inline-size: var(--piq-space-3); block-size: var(--piq-space-3); flex: none; border-radius: 50%;
+  background: var(--piq-color-accent);
+  animation: piq-progress-pulse 1.4s ease-in-out infinite;
+}
+@keyframes piq-progress-pulse { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .piq-conversation__progress-pulse { animation: none; } }
 .piq-message__error,
 .piq-message__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--piq-space-2); }
 
@@ -967,6 +996,33 @@
 .piq-composer__field { margin: 0; }
 .piq-composer__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--piq-space-2); }
 .piq-composer__status { flex: 1 1 auto; margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
+.piq-composer__attach { margin-inline-end: auto; }
+.piq-composer[data-dragging] { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); border-radius: var(--piq-radius-control); }
+.piq-composer__drop { margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
+
+/* Files on a message: cards with a thumbnail, a name, a size, an upload's progress or why it was refused. */
+.piq-files { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--piq-space-2); margin: 0; padding: 0; list-style: none; }
+/* The thumbnail is the app's image of the file, or its type; remove sits on the thumbnail's corner. */
+.piq-file { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: var(--piq-space-1); inline-size: calc(2 * var(--piq-space-8)); padding: var(--piq-space-1); border: var(--piq-border-default); border-radius: var(--piq-radius-control); background: var(--piq-color-surface); font-size: var(--piq-font-size-small); }
+.piq-file__thumb { display: flex; align-items: center; justify-content: center; block-size: calc(2 * var(--piq-space-7)); margin-block-end: var(--piq-space-1); overflow: hidden; border-radius: var(--piq-radius-control); background: var(--piq-color-surface-sunken, var(--piq-color-background)); }
+.piq-file__thumb > img { display: block; flex: none; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+.piq-file__type { padding: 0 var(--piq-space-1); border: var(--piq-border-default); border-radius: var(--piq-radius-control); color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); font-weight: var(--piq-font-weight-strong); }
+.piq-file__name { overflow: hidden; color: var(--piq-color-text-strong); text-overflow: ellipsis; white-space: nowrap; }
+.piq-file__meta { overflow: hidden; color: var(--piq-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.piq-file > .piq-file__remove { position: absolute; inset-block-start: var(--piq-space-1); inset-inline-end: var(--piq-space-1); border: var(--piq-border-default); background: var(--piq-color-surface); }
+.piq-file__progress,
+.piq-file__error { grid-column: 1 / -1; }
+.piq-file__error { display: flex; align-items: center; gap: var(--piq-space-1); color: var(--piq-color-text-strong); }
+.piq-file[data-status="refused"] { border-color: var(--piq-color-status-negative); }
+.piq-file[data-status="uploading"] .piq-file__thumb > img { opacity: 0.6; }
+/* A card that opens its file: the button covers the card; remove stays above it. */
+.piq-file__open { position: absolute; inset: 0; z-index: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.piq-file__open:focus-visible { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); }
+.piq-file:has(> .piq-file__open):hover { border-color: var(--piq-color-accent); }
+.piq-file:has(> .piq-file__open):hover .piq-file__name { text-decoration: underline; }
+.piq-file > .piq-file__remove { z-index: 1; }
+.piq-file__progress, .piq-file__error { position: relative; z-index: 1; }
+.piq-file[data-status="removed"] .piq-file__name { text-decoration: line-through; }
 
 /* Markdown from the model: its code scrolls within itself, so nothing widens the page. */
 .piq-markdown { display: grid; gap: var(--piq-space-2); min-inline-size: 0; overflow-wrap: anywhere; }
