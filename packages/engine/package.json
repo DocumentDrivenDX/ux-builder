@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.js",
     "./node": "./node.js",
-    "./browser": "./browser.js"
+    "./browser": "./browser.js",
+    "./compose": "./compose.js",
+    "./checks": "./checks.js"
   },
   "scripts": {
     "test": "node --test 'test/*.test.mjs'"
