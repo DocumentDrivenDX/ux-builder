@@ -37,6 +37,7 @@ const STRINGS = {
   attach: "Attach files",
   attached: "Files on this message",
   removeFile: "Remove",
+  openFile: "Preview",
   uploading: "Uploading",
   fileRemoved: "removed",
   dropFiles: "Drop files to attach them",
@@ -56,13 +57,15 @@ const typeLabel = (f) => {
    `thumbnail`, an image URL; without one the card shows the file's type), its
    name, size and `detail` (e.g. "3 pages"), and while it
    is being written, its upload's progress, why it was refused, and a button
-   that takes it off. A sent message's files say when they were removed. */
-function FileChips({ files, onRemove, s, label }) {
+   that takes it off. A sent message's files say when they were removed. With
+   onOpen, the whole card is a button that opens the file (the app shows it). */
+function FileChips({ files, onRemove, onOpen, s, label }) {
   if (!files?.length) return null;
   return (
     <ul className="piq-files" aria-label={label}>
       {files.map((f) => (
         <li key={f.key ?? f.id} className="piq-file" data-status={f.status ?? (f.removed ? "removed" : "ready")}>
+          {onOpen && f.status !== "refused" && !f.removed && <button type="button" className="piq-file__open" aria-label={`${s.openFile} ${f.name}`} onClick={() => onOpen(f)} />}
           <span className="piq-file__thumb" aria-hidden="true">
             {f.thumbnail ? <img src={f.thumbnail} alt="" loading="lazy" decoding="async" draggable={false} /> : <span className="piq-file__type">{typeLabel(f)}</span>}
           </span>
@@ -132,13 +135,14 @@ function latestRequests(messages) {
    components. With attachments ({ items, onAttach, onRemove, accept,
    disabled, waiting }), the person can also attach files (a button, paste
    or drop); the app uploads them and gives back each one's status, and a
-   user message's attachments show as chips. Finished replies are announced once each, never token by
+   user message's attachments show as chips. With onOpenFile(file), a file's
+   card opens it (in the composer and on sent messages). Finished replies are announced once each, never token by
    token. The app owns the messages and the runtime; this shows what it is
    given and reports what the user does. */
 export function Conversation({
   messages = [], onSend, onStop, onRetry, onRegenerate, suggestions = [], onDecide, decisions, onComponentSubmit, onCardAction, onCardDecide, renderArtifact,
   disabledReason, actor, label = "Conversation with the assistant", composerLabel = "Ask the assistant", disclosure = DISCLOSURE, strings, className,
-  attachments,
+  attachments, onOpenFile,
 }) {
   const s = { ...STRINGS, ...strings };
   const uid = useId();
@@ -276,7 +280,7 @@ export function Conversation({
           <p className="piq-message__author">{s.you}</p>
           <div className="piq-message__content">
             {textOf(m) ? <p className="piq-message__text">{textOf(m)}</p> : null}
-            <FileChips files={m.attachments} s={s} label={s.attached} />
+            <FileChips files={m.attachments} onOpen={onOpenFile} s={s} label={s.attached} />
           </div>
         </li>
       );
@@ -334,7 +338,7 @@ export function Conversation({
             onDrop: (e) => { if (!withFiles(e)) return; e.preventDefault(); setDragging(false); attach(e.dataTransfer.files); field.current?.focus(); },
           } : {})}>
           {attachments && dragging && <p className="piq-composer__drop" aria-hidden="true">{s.dropFiles}</p>}
-          <FileChips files={files} onRemove={attachments?.onRemove} s={s} label={s.attached} />
+          <FileChips files={files} onRemove={attachments?.onRemove} onOpen={onOpenFile} s={s} label={s.attached} />
           <TextArea ref={field} label={composerLabel} rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKeyDown}
             onPaste={attachments ? (e) => { const pasted = Array.from(e.clipboardData?.files ?? []); if (pasted.length) { e.preventDefault(); attach(pasted); } } : undefined}
             hint={blocked || undefined} id={fieldId} className="piq-composer__field" />

@@ -998,6 +998,13 @@
 .piq-file__error { display: flex; align-items: center; gap: var(--piq-space-1); color: var(--piq-color-text-strong); }
 .piq-file[data-status="refused"] { border-color: var(--piq-color-status-negative); }
 .piq-file[data-status="uploading"] .piq-file__thumb > img { opacity: 0.6; }
+/* A card that opens its file: the button covers the card; remove stays above it. */
+.piq-file__open { position: absolute; inset: 0; z-index: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.piq-file__open:focus-visible { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); }
+.piq-file:has(> .piq-file__open):hover { border-color: var(--piq-color-accent); }
+.piq-file:has(> .piq-file__open):hover .piq-file__name { text-decoration: underline; }
+.piq-file > .piq-file__remove { z-index: 1; }
+.piq-file__progress, .piq-file__error { position: relative; z-index: 1; }
 .piq-file[data-status="removed"] .piq-file__name { text-decoration: line-through; }
 
 /* Markdown from the model: its code scrolls within itself, so nothing widens the page. */
