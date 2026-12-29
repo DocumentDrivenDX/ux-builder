@@ -136,19 +136,29 @@ function latestRequests(messages) {
    disabled, waiting }), the person can also attach files (a button, paste
    or drop); the app uploads them and gives back each one's status, and a
    user message's attachments show as chips. With onOpenFile(file), a file's
-   card opens it (in the composer and on sent messages). Finished replies are announced once each, never token by
+   card opens it (in the composer and on sent messages). With draftRequest
+   ({ id, text }), the app puts text in the composer for the person to finish
+   and send (each new id once; it never sends it). Finished replies are announced once each, never token by
    token. The app owns the messages and the runtime; this shows what it is
    given and reports what the user does. */
 export function Conversation({
   messages = [], onSend, onStop, onRetry, onRegenerate, suggestions = [], onDecide, decisions, onComponentSubmit, onCardAction, onCardDecide, renderArtifact,
   disabledReason, actor, label = "Conversation with the assistant", composerLabel = "Ask the assistant", disclosure = DISCLOSURE, strings, className,
-  attachments, onOpenFile,
+  attachments, onOpenFile, draftRequest,
 }) {
   const s = { ...STRINGS, ...strings };
   const uid = useId();
   const root = useRef(null), log = useRef(null), field = useRef(null), opener = useRef(null), paneHeading = useRef(null);
   const size = useSizeClass(root);
   const [draft, setDraft] = useState("");
+  const drafted = useRef(null);
+  useEffect(() => {
+    if (!draftRequest?.id || drafted.current === draftRequest.id) return;
+    drafted.current = draftRequest.id;
+    setDraft(draftRequest.text ?? "");
+    // Once the text is in, the cursor waits at its end.
+    requestAnimationFrame(() => { const el = field.current; if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); } });
+  }, [draftRequest?.id, draftRequest?.text]);
   const [announcement, setAnnouncement] = useState("");
   const [own, setOwn] = useState({});
   const [inputs, setInputs] = useState({});
