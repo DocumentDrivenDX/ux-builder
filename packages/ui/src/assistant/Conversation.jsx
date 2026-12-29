@@ -46,7 +46,15 @@ const STRINGS = {
 /* A size as people read it: 412 KB, 3.1 MB. */
 const sizeText = (n) => (!Number.isFinite(n) ? "" : n < 1024 ? `${n} B` : n < 1048576 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MB`);
 
-/* The files on a message: each a chip with its name and size, and while it
+/* A file's type as a short label, for a card with no thumbnail: PDF, DOCX, PNG. */
+const typeLabel = (f) => {
+  const ext = /\.([a-z0-9]{1,5})$/i.exec(f.name ?? "")?.[1];
+  return (ext ?? String(f.mediaType ?? "").split("/").pop() ?? "").toUpperCase().slice(0, 5) || "FILE";
+};
+
+/* The files on a message: each a card with a thumbnail (the app gives
+   `thumbnail`, an image URL; without one the card shows the file's type), its
+   name, size and `detail` (e.g. "3 pages"), and while it
    is being written, its upload's progress, why it was refused, and a button
    that takes it off. A sent message's files say when they were removed. */
 function FileChips({ files, onRemove, s, label }) {
@@ -55,11 +63,14 @@ function FileChips({ files, onRemove, s, label }) {
     <ul className="piq-files" aria-label={label}>
       {files.map((f) => (
         <li key={f.key ?? f.id} className="piq-file" data-status={f.status ?? (f.removed ? "removed" : "ready")}>
+          <span className="piq-file__thumb" aria-hidden="true">
+            {f.thumbnail ? <img src={f.thumbnail} alt="" loading="lazy" decoding="async" draggable={false} /> : <span className="piq-file__type">{typeLabel(f)}</span>}
+          </span>
           <span className="piq-file__name" title={f.name}>{f.name}</span>
-          <span className="piq-file__meta">{f.removed ? s.fileRemoved : sizeText(f.bytes)}</span>
+          <span className="piq-file__meta">{f.removed ? s.fileRemoved : [f.detail, sizeText(f.bytes)].filter(Boolean).join(" · ")}</span>
           {f.status === "uploading" && <ProgressBar className="piq-file__progress" label={`${s.uploading} ${f.name}`} hideLabel value={Number.isFinite(f.progress) ? Math.round(f.progress * 100) : undefined} />}
           {f.status === "refused" && <span className="piq-file__error" role="alert"><Icon name="error" />{f.error}</span>}
-          {onRemove && <Button size="sm" variant="text" aria-label={`${s.removeFile} ${f.name}`} onClick={() => onRemove(f.key)}><Icon name="close" /></Button>}
+          {onRemove && <Button size="sm" variant="text" className="piq-file__remove" aria-label={`${s.removeFile} ${f.name}`} onClick={() => onRemove(f.key)}><Icon name="close" /></Button>}
         </li>
       ))}
     </ul>

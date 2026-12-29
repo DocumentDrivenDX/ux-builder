@@ -983,16 +983,21 @@
 .piq-composer[data-dragging] { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); border-radius: var(--piq-radius-control); }
 .piq-composer__drop { margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
 
-/* Files on a message: chips with a name, a size, an upload's progress or why it was refused. */
-.piq-files { display: flex; flex-wrap: wrap; gap: var(--piq-space-2); margin: 0; padding: 0; list-style: none; }
-.piq-file { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--piq-space-2); max-inline-size: 100%; padding: var(--piq-space-1) var(--piq-space-2); border: 1px solid var(--piq-color-border); border-radius: var(--piq-radius-control); background: var(--piq-color-surface); font-size: var(--piq-font-size-small); }
+/* Files on a message: cards with a thumbnail, a name, a size, an upload's progress or why it was refused. */
+.piq-files { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--piq-space-2); margin: 0; padding: 0; list-style: none; }
+/* The thumbnail is the app's image of the file, or its type; remove sits on the thumbnail's corner. */
+.piq-file { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 2px; inline-size: 8.5rem; padding: var(--piq-space-1); border: 1px solid var(--piq-color-border); border-radius: var(--piq-radius-control); background: var(--piq-color-surface); font-size: var(--piq-font-size-small); }
+.piq-file__thumb { display: flex; align-items: center; justify-content: center; block-size: 6rem; margin-block-end: var(--piq-space-1); overflow: hidden; border-radius: calc(var(--piq-radius-control) - 2px); background: var(--piq-color-surface-sunken, var(--piq-color-background)); }
+.piq-file__thumb > img { display: block; flex: none; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+.piq-file__type { padding: 2px var(--piq-space-1); border: 1px solid var(--piq-color-border); border-radius: var(--piq-radius-control); color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); font-weight: 600; letter-spacing: 0.04em; }
 .piq-file__name { overflow: hidden; color: var(--piq-color-text-strong); text-overflow: ellipsis; white-space: nowrap; }
-.piq-file__meta { color: var(--piq-color-text-muted); white-space: nowrap; }
-.piq-file > .piq-btn { grid-row: 1; grid-column: 3; }
+.piq-file__meta { overflow: hidden; color: var(--piq-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.piq-file > .piq-file__remove { position: absolute; inset-block-start: var(--piq-space-1); inset-inline-end: var(--piq-space-1); border: 1px solid var(--piq-color-border); background: var(--piq-color-surface); }
 .piq-file__progress,
 .piq-file__error { grid-column: 1 / -1; }
 .piq-file__error { display: flex; align-items: center; gap: var(--piq-space-1); color: var(--piq-color-text-strong); }
 .piq-file[data-status="refused"] { border-color: var(--piq-color-status-negative); }
+.piq-file[data-status="uploading"] .piq-file__thumb > img { opacity: 0.6; }
 .piq-file[data-status="removed"] .piq-file__name { text-decoration: line-through; }
 
 /* Markdown from the model: its code scrolls within itself, so nothing widens the page. */
