@@ -769,6 +769,7 @@
   all: unset;
   display: inline-flex;
   align-items: center;
+  min-block-size: var(--piq-size-target-minimum);
   gap: var(--piq-space-1);
   cursor: pointer;
 }
