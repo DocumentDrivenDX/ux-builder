@@ -162,9 +162,10 @@ async function overlayShot(page, marked, path) {
 }
 
 /* Audit pages of a running app. Returns the report; writes screenshots
-   under out when given. Each page is switched through every width, theme
+   under out when given. launch: Playwright's launch options, for a browser
+   other than its own download. Each page is switched through every width, theme
    and appearance, and inspect() checks each state. */
-export async function audit({ urls, themes, appearances = ["light", "dark"], widths, ignore = [], rules = {}, contrast = true, out = null, wait = null, cwd = process.cwd(), viewport = { width: 1280, height: 900 }, baseline = null, blueprint = null, modalities = null, sizeClasses = null, log = () => {} }) {
+export async function audit({ urls, themes, appearances = ["light", "dark"], widths, ignore = [], rules = {}, contrast = true, out = null, wait = null, cwd = process.cwd(), viewport = { width: 1280, height: 900 }, baseline = null, blueprint = null, modalities = null, sizeClasses = null, launch = {}, log = () => {} }) {
   if (!urls?.length) throw new Error("audit: give at least one URL");
   const sdk = prepare(cwd, { contrast });
   const { manifest, interaction } = sdk;
@@ -184,7 +185,7 @@ export async function audit({ urls, themes, appearances = ["light", "dark"], wid
   const known = new Map(manifest.themes.map((t) => [t.name, t]));
   if (out) mkdirSync(join(out, "screens"), { recursive: true });
 
-  const browser = await chromium.launch().catch((e) => {
+  const browser = await chromium.launch(launch).catch((e) => {
     throw new Error(`${e.message.split("\n")[0]}\nInstall the browser once with: npx playwright install chromium`);
   });
   const runs = [];
