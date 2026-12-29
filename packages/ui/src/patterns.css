@@ -972,6 +972,23 @@
 @media (prefers-reduced-motion: reduce) {
   .piq-message__phrase, .piq-message__dots > span { animation: none; opacity: 1; }
 }
+/* Where the assistant's work stands, at the foot of the conversation (ProgressLine). */
+.piq-conversation__progress {
+  display: grid; gap: var(--piq-space-1); margin-top: var(--piq-space-3);
+  padding: var(--piq-space-3); border-radius: var(--piq-radius-card);
+  background: var(--piq-color-surface-sunken); border: 1px solid var(--piq-color-border);
+}
+.piq-conversation__progress-text { display: flex; align-items: center; gap: var(--piq-space-2); margin: 0; color: var(--piq-color-text-strong); font-weight: var(--piq-font-weight-strong); }
+.piq-conversation__progress-text .piq-message__dots { margin-inline-start: calc(-1 * var(--piq-space-2)); }
+.piq-conversation__progress-line { margin: 0; padding-inline-start: calc(var(--piq-space-2) + 0.75em); color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); font-variant-numeric: tabular-nums; }
+.piq-conversation__progress[data-state="problem"] { border-color: var(--piq-color-status-negative); }
+.piq-conversation__progress-pulse {
+  inline-size: 0.75em; block-size: 0.75em; flex: none; border-radius: 50%;
+  background: var(--piq-color-accent);
+  animation: piq-progress-pulse 1.4s ease-in-out infinite;
+}
+@keyframes piq-progress-pulse { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .piq-conversation__progress-pulse { animation: none; } }
 .piq-message__error,
 .piq-message__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--piq-space-2); }
 

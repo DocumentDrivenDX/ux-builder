@@ -106,6 +106,36 @@ function ReplyingState({ phrase }) {
   );
 }
 
+/* Where the assistant's work stands, at the foot of the conversation, where the
+   newest activity is: what it is doing now (with pulsing dots while it works)
+   and lines under it the app gives (a step, how long so far, an estimate).
+   progress: { text, lines?, state?: "working" | "waiting" | "done" | "problem" }.
+   lines may be a function of the time (now, in ms): the line then asks for
+   them again every second, so a clock under it moves without the
+   conversation itself drawing again. */
+function ProgressLine({ progress }) {
+  const state = progress.state ?? "working";
+  const text = bare(progress.text ?? "");
+  const ticking = typeof progress.lines === "function";
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!ticking) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [ticking]);
+  const lines = ticking ? progress.lines(now) : progress.lines ?? [];
+  return (
+    <div className="piq-conversation__progress" data-state={state}>
+      <p className="piq-conversation__progress-text">
+        {state === "working" ? <span className="piq-conversation__progress-pulse" aria-hidden="true" /> : <Icon name={state === "done" ? "check" : state === "problem" ? "error" : "info"} />}
+        <span key={text} className="piq-message__phrase">{text}</span>
+        {state === "working" && <span className="piq-message__dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>}
+      </p>
+      {(lines ?? []).filter(Boolean).map((l, i) => <p key={i} className="piq-conversation__progress-line">{l}</p>)}
+    </div>
+  );
+}
+
 const partsOf = (m) =>(m.parts?.length ? m.parts : m.text != null ? [{ type: "text", text: m.text }] : []);
 const textOf = (m) => partsOf(m).filter((p) => p.type === "text").map((p) => p.text).join("\n\n");
 const componentKey = (part, i) => part.id ?? `${part.component}-${i}`;
@@ -138,13 +168,15 @@ function latestRequests(messages) {
    user message's attachments show as chips. With onOpenFile(file), a file's
    card opens it (in the composer and on sent messages). With draftRequest
    ({ id, text }), the app puts text in the composer for the person to finish
-   and send (each new id once; it never sends it). Finished replies are announced once each, never token by
+   and send (each new id once; it never sends it). With progress ({ text,
+   lines?, state? }), the foot of the conversation says where the work stands
+   (see ProgressLine), in place of the reply's own phrase. Finished replies are announced once each, never token by
    token. The app owns the messages and the runtime; this shows what it is
    given and reports what the user does. */
 export function Conversation({
   messages = [], onSend, onStop, onRetry, onRegenerate, suggestions = [], onDecide, decisions, onComponentSubmit, onCardAction, onCardDecide, renderArtifact,
   disabledReason, actor, label = "Conversation with the assistant", composerLabel = "Ask the assistant", disclosure = DISCLOSURE, strings, className,
-  attachments, onOpenFile, draftRequest,
+  attachments, onOpenFile, draftRequest, progress,
 }) {
   const s = { ...STRINGS, ...strings };
   const uid = useId();
@@ -207,7 +239,7 @@ export function Conversation({
   useLayoutEffect(() => {
     const el = log.current;
     if (el && bottom.current) el.scrollTop = el.scrollHeight;
-  }, [messages]);
+  }, [messages, progress?.text, progress?.lines?.length, progress?.state]);
   const onScroll = () => {
     const el = log.current;
     const now = el.scrollHeight - el.scrollTop - el.clientHeight < 16;
@@ -306,7 +338,7 @@ export function Conversation({
         <div className="piq-message__content" data-piq-ai="generated" aria-describedby={disclosureId}>
           {group(parts).map((p, i) => renderPart(m, p, i, ctx))}
         </div>
-        {status === "streaming" && <ReplyingState phrase={phrase} />}
+        {status === "streaming" && !progress && <ReplyingState phrase={phrase} />}
         {status === "stopped" && <p className="piq-message__state">{s.stopped}</p>}
         {status === "error" && (
           <div className="piq-message__error">
@@ -333,6 +365,7 @@ export function Conversation({
         {actor && <p className="piq-conversation__actor" data-piq-ai-actor={actor} aria-live="polite">{actor === "agent" ? s.actorAgent : s.actorUser}</p>}
         <div ref={log} className="piq-conversation__log" role="log" aria-live="off" aria-label={label} tabIndex={0} onScroll={onScroll}>
           <ol className="piq-conversation__messages">{messages.map(renderMessage)}</ol>
+          {progress?.text ? <ProgressLine progress={progress} /> : null}
         </div>
         {!atBottom && <Button className="piq-conversation__jump" size="sm" variant="secondary" onClick={jump}><Icon name="chevron-down" />{s.jump}</Button>}
         <p className="piq-visually-hidden" aria-live="polite" data-announcer="">{announcement}</p>
