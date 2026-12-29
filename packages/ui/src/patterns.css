@@ -979,6 +979,21 @@
 .piq-composer__field { margin: 0; }
 .piq-composer__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--piq-space-2); }
 .piq-composer__status { flex: 1 1 auto; margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
+.piq-composer__attach { margin-inline-end: auto; }
+.piq-composer[data-dragging] { outline: var(--piq-focus-ring); outline-offset: var(--piq-focus-offset); border-radius: var(--piq-radius-control); }
+.piq-composer__drop { margin: 0; color: var(--piq-color-text-muted); font-size: var(--piq-font-size-small); }
+
+/* Files on a message: chips with a name, a size, an upload's progress or why it was refused. */
+.piq-files { display: flex; flex-wrap: wrap; gap: var(--piq-space-2); margin: 0; padding: 0; list-style: none; }
+.piq-file { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--piq-space-2); max-inline-size: 100%; padding: var(--piq-space-1) var(--piq-space-2); border: 1px solid var(--piq-color-border); border-radius: var(--piq-radius-control); background: var(--piq-color-surface); font-size: var(--piq-font-size-small); }
+.piq-file__name { overflow: hidden; color: var(--piq-color-text-strong); text-overflow: ellipsis; white-space: nowrap; }
+.piq-file__meta { color: var(--piq-color-text-muted); white-space: nowrap; }
+.piq-file > .piq-btn { grid-row: 1; grid-column: 3; }
+.piq-file__progress,
+.piq-file__error { grid-column: 1 / -1; }
+.piq-file__error { display: flex; align-items: center; gap: var(--piq-space-1); color: var(--piq-color-text-strong); }
+.piq-file[data-status="refused"] { border-color: var(--piq-color-status-negative); }
+.piq-file[data-status="removed"] .piq-file__name { text-decoration: line-through; }
 
 /* Markdown from the model: its code scrolls within itself, so nothing widens the page. */
 .piq-markdown { display: grid; gap: var(--piq-space-2); min-inline-size: 0; overflow-wrap: anywhere; }
