@@ -192,3 +192,7 @@ describe("US-022 @ux-builder/audit", () => {
     assert.equal(of(r, "brand").length, 0, "favicon checks skipped");
   });
 });
+
+test("launch: the browser starts with the options given", async () => {
+  await assert.rejects(audit({ urls: ["http://127.0.0.1:9/"], launch: { executablePath: join(tmpdir(), "no-such-browser") } }), /no-such-browser/);
+});
