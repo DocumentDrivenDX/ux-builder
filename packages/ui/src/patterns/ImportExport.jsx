@@ -90,8 +90,9 @@ export function ImportFlow({ title = "Import records", onFile, columns = [], fie
    the user can close it and keep working, and announces when the file is
    ready with a link to it. formats and fields: [{ value, label }];
    onExport({ format, fields }); progress (0-100 while running, else null);
-   ready: { href, label }. */
-export function ExportDialog({ open = false, onClose, title = "Export", formats = [], fields = [], onExport, progress = null, ready, exportLabel = "Export", className }) {
+   ready: { href, label }; description: a line above the choices saying what
+   will be exported (which rows, as filtered). */
+export function ExportDialog({ open = false, onClose, title = "Export", description, formats = [], fields = [], onExport, progress = null, ready, exportLabel = "Export", className }) {
   const [format, setFormat] = useState(formats[0]?.value);
   const [chosen, setChosen] = useState(fields.map((f) => f.value));
   const toggle = (v, on) => setChosen((c) => (on ? [...c, v] : c.filter((x) => x !== v)));
@@ -99,6 +100,7 @@ export function ExportDialog({ open = false, onClose, title = "Export", formats 
     <>
       <Dialog open={open} onClose={onClose} title={title} className={className}
         actions={<><Button disabled={!chosen.length} onClick={() => onExport?.({ format, fields: chosen })}>{exportLabel}</Button><Button variant="secondary" onClick={() => onClose?.()}>Close</Button></>}>
+        {description && <p className="piq-export__description">{description}</p>}
         <RadioGroup label="Format" name="export-format" options={formats} value={format} onChange={(v) => setFormat(v?.target ? v.target.value : v)} />
         <fieldset className="piq-export__fields"><legend className="piq-field__label">Fields</legend>
           {fields.map((f) => <Checkbox key={f.value} label={f.label} checked={chosen.includes(f.value)} onChange={(e) => toggle(f.value, e.target.checked)} />)}
